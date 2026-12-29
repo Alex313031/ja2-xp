@@ -377,7 +377,8 @@ static void ShowUsage(void)
 	puts( "Options:\n"
 				"  --datadir <folder>  Folder of the original game, it contains the folder \"Data\"\n"
 				"  --userdir <folder>  Folder for savegames and settings\n"
-				"  --window            Run in a window\n"
+				"  --fullscreen        Use the whole screen\n"
+				"  --window            Run in a window (default)\n"
 				"  /NOSOUND            No sound and music" );
 }
 
@@ -400,6 +401,10 @@ int main(int argc, char **argv)
 		else if (strcmp(argv[iArg], "--userdir") == 0 && iArg + 1 < argc)
 		{
 			pUserDir = argv[++iArg];
+		}
+		else if (strcmp(argv[iArg], "--fullscreen") == 0)
+		{
+			gfFullScreen = TRUE;
 		}
 		else if (strcmp(argv[iArg], "--window") == 0)
 		{

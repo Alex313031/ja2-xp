@@ -48,8 +48,12 @@ command `ctest --test-dir build/windows-release` runs the small tests in Wine.
 |---|---|
 | `--datadir <folder>` | Folder that contains `Data`, only read and never changed. Default: the folder of the program, then the current one |
 | `--userdir <folder>` | Folder for saved games and settings |
-| `--window` | Window instead of full screen |
+| `--fullscreen` | Full screen |
+| `--window` | Window, this is the default. It starts with 640x480 and can be resized |
 | `/NOSOUND` | No sound and music |
+
+The map scrolls when the mouse touches the outermost pixel of the picture. In a window the mouse can slip out before it
+does, the arrow keys always work.
 
 Without `--userdir` the files are stored where SDL puts them, on Linux in `~/.local/share/ja2-cealed/`,
 on Windows in `%APPDATA%\ja2-cealed\`. Saved games are the same on both.

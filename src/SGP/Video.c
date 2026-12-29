@@ -104,7 +104,7 @@ static SDL_Window*            gpWindow = NULL;
 static SDL_Renderer*          gpRenderer = NULL;
 static SDL_Texture*           gpScreenTexture = NULL;
 
-BOOLEAN                       gfFullScreen = TRUE;
+BOOLEAN                       gfFullScreen = FALSE;
 
 //
 // Globals for mouse cursor

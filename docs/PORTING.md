@@ -51,6 +51,9 @@ Tested by `tests/test_format.c`.
 
 - The game draws into 640x480 with 16 bit (RGB 565) in memory, SDL only shows the finished frame. The window can
   have any size, the aspect ratio stays.
+- The game starts in a window, full screen needs `--fullscreen`. The original used full screen, or a window when it was
+  built with `WINDOWED_MODE`. Today's screens are much larger, full screen stretches and blurs the picture. The mouse is
+  not held inside the window, so scrolling at its edge is less reliable than in full screen.
 - DirectDraw surfaces became plain memory. Code for lost surfaces and Alt+Tab is gone.
 - The 8 bit display mode (`sgp.ini`) is removed.
 - The original clock ran in its own thread. Now the main thread updates it, also inside of loops that wait for it.
