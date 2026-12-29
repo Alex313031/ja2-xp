@@ -777,7 +777,7 @@ BOOLEAN RenderPersonnelPictures( void )
 	if(iStartPersonId==-1)
 	{
    cnt = gTacticalStatus.Team[ pSoldier->bTeam ].bFirstID;
-   for ( pSoldier = MercPtrs[ cnt ]; cnt <= gTacticalStatus.Team[ pSoldier->bTeam ].bLastID; cnt++, pSoldier++ )
+   for ( pSoldier = MercPtrs[ cnt ]; cnt <= gTacticalStatus.Team[ gbPlayerNum ].bLastID; cnt++, pSoldier++ )
 	 {	
 		 if ( pSoldier->bLife >= OKLIFE && pSoldier->bActive )
 		 {
@@ -5530,7 +5530,7 @@ INT32 GetIdOfFirstDisplayedMerc( )
 	{
 		// run through list of soldiers on players current team
 		//cnt = gTacticalStatus.Team[ pSoldier->bTeam ].bFirstID;
-    for ( pSoldier = MercPtrs[ cnt ]; cnt <= gTacticalStatus.Team[ pSoldier->bTeam ].bLastID; cnt++, pSoldier++ )
+    for ( pSoldier = MercPtrs[ cnt ]; cnt <= gTacticalStatus.Team[ gbPlayerNum ].bLastID; cnt++, pSoldier++ )
 		{	
 		   if( ( pSoldier->bActive )&&( pSoldier->bLife > 0 ) )
 			 {
@@ -5559,7 +5559,7 @@ INT32 GetIdOfThisSlot( INT32 iSlot )
 	{
 		// run through list of soldiers on players current team
 		cnt = gTacticalStatus.Team[ pSoldier->bTeam ].bFirstID;
-    for ( pSoldier = MercPtrs[ cnt ]; cnt <= gTacticalStatus.Team[ pSoldier->bTeam ].bLastID; cnt++, pSoldier++ )
+    for ( pSoldier = MercPtrs[ cnt ]; cnt <= gTacticalStatus.Team[ gbPlayerNum ].bLastID; cnt++, pSoldier++ )
 		{	
 		   if( ( pSoldier->bActive )  )
 			 {

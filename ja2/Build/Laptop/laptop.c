@@ -457,7 +457,7 @@ SGPRect LaptopScreenRect={ LAPTOP_UL_X,LAPTOP_UL_Y - 5,LAPTOP_SCREEN_LR_X + 2,LA
 
 
 // the sub pages vistsed or not status within the web browser
-BOOLEAN gfWWWaitSubSitesVisitedFlags[LAPTOP_MODE_SIRTECH - LAPTOP_MODE_WWW ];
+BOOLEAN gfWWWaitSubSitesVisitedFlags[LAPTOP_MODE_BOBBYR_SHIPMENTS - LAPTOP_MODE_WWW ];
 
 //INT32 iBookMarkList[MAX_BOOKMARKS];
 
@@ -5921,14 +5921,18 @@ void HandleWWWSubSites( void )
 	fLoadPendingFlag = TRUE;
 	fConnectingToSubPage = TRUE;
 	
-	// fast or slow load?
-	if( gfWWWaitSubSitesVisitedFlags[ guiCurrentLaptopMode - ( LAPTOP_MODE_WWW + 1 ) ] == TRUE )
+	// the empty browser page itself has no flag
+	if( guiCurrentLaptopMode > LAPTOP_MODE_WWW )
 	{
-		fFastLoadFlag = TRUE;
-	}
+		// fast or slow load?
+		if( gfWWWaitSubSitesVisitedFlags[ guiCurrentLaptopMode - ( LAPTOP_MODE_WWW + 1 ) ] == TRUE )
+		{
+			fFastLoadFlag = TRUE;
+		}
 	
-	// set fact we were here
-	gfWWWaitSubSitesVisitedFlags[ guiCurrentLaptopMode - ( LAPTOP_MODE_WWW + 1 ) ] = TRUE; 
+		// set fact we were here
+		gfWWWaitSubSitesVisitedFlags[ guiCurrentLaptopMode - ( LAPTOP_MODE_WWW + 1 ) ] = TRUE; 
+	}
 
 	//Dont show the dlownload screen when switching between these pages
 	if( ( guiCurrentLaptopMode == LAPTOP_MODE_AIM_MEMBERS ) && ( guiPreviousLaptopMode == LAPTOP_MODE_AIM_MEMBERS_FACIAL_INDEX ) ||
@@ -5963,7 +5967,7 @@ void InitalizeSubSitesList( void )
 	INT32 iCounter = 0;
 
 	// init all subsites list to not visited
-	for( iCounter = LAPTOP_MODE_WWW + 1 ; iCounter <= LAPTOP_MODE_SIRTECH; iCounter++ )
+	for( iCounter = LAPTOP_MODE_WWW + 1 ; iCounter <= LAPTOP_MODE_BOBBYR_SHIPMENTS; iCounter++ )
 	{
 			gfWWWaitSubSitesVisitedFlags[ iCounter - ( LAPTOP_MODE_WWW + 1 ) ] = FALSE;
 	}
