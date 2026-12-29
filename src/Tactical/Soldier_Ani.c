@@ -3229,6 +3229,12 @@ BOOLEAN HandleSoldierDeath( SOLDIERTYPE *pSoldier , BOOLEAN *pfMadeCorpse )
 			  DebugMsg( TOPIC_JA2, DBG_LEVEL_3, String("@@@@@@@ Releasesoldierattacker, code 497 = handle soldier death") );
 			  ReleaseSoldiersAttacker( pSoldier );
       }
+      else if ( pSoldier->bBeingAttackedCount > 1 )
+      {
+        // Died from gas while still being hit. Release the attackers, without the one counted for the death itself
+        pSoldier->bBeingAttackedCount--;
+        ReleaseSoldiersAttacker( pSoldier );
+      }
 		}
 
 		if ( !( *pfMadeCorpse ) )
@@ -3257,6 +3263,12 @@ void HandlePlayerTeamMemberDeathAfterSkullAnimation( SOLDIERTYPE *pSoldier )
   {
 	  DebugMsg( TOPIC_JA2, DBG_LEVEL_3, String("@@@@@@@ Releasesoldierattacker, code 497 = handle soldier death") );
 	  ReleaseSoldiersAttacker( pSoldier );
+  }
+  else if ( pSoldier->bBeingAttackedCount > 1 )
+  {
+    // Died from gas while still being hit. Release the attackers, without the one counted for the death itself
+    pSoldier->bBeingAttackedCount--;
+    ReleaseSoldiersAttacker( pSoldier );
   }
 
 	HandlePlayerTeamMemberDeath( pSoldier );

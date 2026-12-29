@@ -80,6 +80,7 @@ Paths are relative to `src/`.
 | `Strategic/MapScreen.c`, Escape, `Strategic/Assignments.c`, `AssignmentScreenMaskBtnCallback` | When a contract ended, the menu could be closed with Escape or a click beside it. The question was still open then: time stood still and could not be started any more | The menu stays until the player has chosen something. "Cancel" lets the merc go, as before |
 | `SGP/Video.c`, screen updates | DirectDraw calls were repeated until they succeeded, also for errors that never end | No DirectDraw, rectangles are clipped |
 | `MessageBoxScreen.c`, `ExitMsgBox` | The message that captured mercs are held in Alma comes up while the map screen is left. The map screen was never closed then: its buttons covered the sector, and no sector could be opened from the map afterwards | The map screen is closed together with the message |
+| `Tactical/Soldier_Ani.c`, `HandleSoldierDeath`, `HandlePlayerTeamMemberDeathAfterSkullAnimation` | When somebody died from gas while still falling from an explosion, the attack never ended and the game waited forever | The attack is ended, as with any other death |
 
 ## Wrong decisions
 
