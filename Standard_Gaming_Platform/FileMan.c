@@ -1575,33 +1575,6 @@ UINT32 uiSize;
 
 
 
-FILE	*GetRealFileHandleFromFileManFileHandle( HWFILE hFile )
-{
-	INT16 sLibraryID;
-	UINT32 uiFileNum;
-
-	GetLibraryAndFileIDFromLibraryFileHandle( hFile, &sLibraryID, &uiFileNum );
-
-	//if its the 'real file' library
-	if( sLibraryID == REAL_FILE_LIBRARY_ID )
-	{
-		//if its not already closed
-		if( gFileDataBase.RealFiles.pRealFilesOpen[ uiFileNum ].uiFileID != 0 )
-		{
-			return( gFileDataBase.RealFiles.pRealFilesOpen[ uiFileNum ].hRealFileHandle );
-		}
-	}
-	else
-	{
-		//if the file is not opened, dont close it
-		if( gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ uiFileNum ].uiFileID != 0 )
-		{
-			return( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle );
-		}
-	}
-	return( 0 );
-}
-
 UINT32 GetFreeSpaceOnHardDriveWhereGameIsRunningFrom( )
 {
 	return( RealFileGetFreeSpace( ) );

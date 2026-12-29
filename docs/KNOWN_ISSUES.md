@@ -1,0 +1,51 @@
+# Known issues of the original source
+
+These were found during the port and are **not** fixed, because they are not critical and
+fixing them could change the game. Paths are relative to `ja2/Build/`, `SGP/` means
+`Standard_Gaming_Platform/`.
+
+## Gameplay
+
+| Where | Issue |
+|---|---|
+| `TacticalAI/DecideAction.c`, red alert | Enemies without a long range weapon can still "call for spotters" and lose their turn, because the item "nothing" also gets a range |
+| `TacticalAI/NPC.c`, `CalcDesireToTalk` | When two NPCs talk to each other ("Meanwhile" scenes), `bMercOpinion` is read past its end. The value comes from the following fields of the profile, as in 1999 |
+| `Tactical/Soldier_Profile.c`, choice of ammo | `if (usNewAmmo != NOTHING );` has a stray semicolon, the check does nothing |
+| `Tactical/Overhead.c`, `bNumFoughtInBattle` | Loading a game counts the soldiers of a sector again. Only "is it 0" is ever checked |
+| `Tactical/LOS.c`, `MoveBullet` | Direction and level are swapped when the movement costs next to a bullet are read (check for people close to it) |
+| `TileEngine/Exit_Grids.c`, `AttemptToChangeFloorLevel` | The cheat to change the floor level (Ctrl+Page Down) unloads the sector first and then uses its cleared coordinates |
+
+## Graphics
+
+| Where | Issue |
+|---|---|
+| `SGP/vobject_blitters.c`, outline functions with Z buffer | The low byte of the written Z value is the palette index |
+| `SGP/vobject_blitters.c`, obscured functions | The Z buffer is handled differently on even lines and in the clipped versions |
+| `SGP/vobject_blitters.c`, `Blt8BPPDataTo16BPPBufferOutlineShadowClip` | Shades the outline too, the version without clipping does not |
+| `SGP/vobject_blitters.c`, `Blt16BPPBufferPixelateRect` | The first pixel of each line always uses the first entry of the pattern |
+| `TileEngine/renderworld.c`, `IsTileRedundent` | Compares the Z values with sign |
+| `TileEngine/renderworld.c`, shadows of wide objects | Another condition for the Z strip than for the objects |
+| `SGP/Font.c`, Russian version | The character table does not match all fonts |
+
+## Sound
+
+| Where | Issue |
+|---|---|
+| `SGP/soundman.c`, `SoundCleanCache` | Frees the sample that is used most, not least |
+| `SGP/soundman.c`, `SoundStopIndex` | Gets the channel, but uses it as number of the sample |
+
+## Saved games
+
+| Where | Issue |
+|---|---|
+| `Tactical/Squads.c`, `SaveSquadInfoToSavedGameFile` | The unused filler bytes contain random memory. Two saves of the same state are therefore not identical |
+| `TileEngine/SaveLoadMap.c` | Each save appends all blood and opened objects of the sector again, until the game is loaded. The file grows, but the result is the same |
+| `SaveLoadScreen.c`, `LoadSavedGameHeader` | Reports success for a file that does not exist |
+
+## Other
+
+| Where | Issue |
+|---|---|
+| `Strategic/Town_Militia.c` | One text gets more parameters than it uses |
+| Several screens | Global variables with the same name are shared between unrelated screens |
+| Glow around the buttons of the demo map | One pixel off |

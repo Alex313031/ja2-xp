@@ -10,6 +10,7 @@ target_compile_options(ja2_flags INTERFACE
                             # with UINT16 everywhere. The wide character functions of
                             # the C library must not be used, see Compat.h
     -ffp-contract=off       # same float results on CPUs with fused multiply-add
+    "-fmacro-prefix-map=${CMAKE_SOURCE_DIR}/=" # short file names in assert messages
 
     # These are always bugs, especially on 64-bit systems:
     -Werror=implicit-function-declaration
