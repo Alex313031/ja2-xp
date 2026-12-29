@@ -113,6 +113,7 @@ def _creatures(lair):
     check(v('gubQuest[QUEST_CREATURES]') == 2, 'quest', v('gubQuest[QUEST_CREATURES]'))
     # The question whether to leave the mine
     seconds(5)
+    alive = mercs()     # the queen may have killed somebody
     call('InitSectorExitMenu(1,0)')
     frames(10)
     screenshot('exit')
@@ -129,7 +130,7 @@ def _creatures(lair):
         seconds(4)
         check((v('gWorldSectorX'), v('gWorldSectorY'), v('gbWorldSectorZ')) == (*sector(entrance), 0),
               'the mercs are in', v('gWorldSectorX'), v('gWorldSectorY'), v('gbWorldSectorZ'))
-        check(len(mercs()) == 6, 'mercs here', mercs())
+        check(alive and mercs() == alive, 'mercs here', mercs(), 'instead of', alive)
         screenshot('surface')
     map_screen()
     pass_days(30)

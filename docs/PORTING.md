@@ -19,12 +19,23 @@ Paths of source files are relative to `src/`.
 The code expects the behaviour of Visual C++ 6 on x86: signed `char`, wrapping integers, memory accessed
 through different pointer types and a `wchar_t` with 2 bytes. GCC and Clang get this through options.
 
+Optimizing Clang replaces the loop in `SGPwcslen` by a call of `wcslen` of the system, which expects characters with
+4 bytes. `-fno-builtin-wcslen` prevents it.
+
 ## Windows (MinGW-w64)
 
-- SDL2 and the libraries of the compiler are linked into `ja2.exe`, no DLL has to be copied (`CMakeLists.txt`).
-- `SetRect` and `GetCursorPos` of the game have the names of Windows functions, which SDL uses. `SGP/Compat.h` renames them.
+- The libraries of the compiler are linked into `ja2.exe`. `SDL2.dll` is the only DLL, the build copies it next to the
+  program (`CMakeLists.txt`).
+- `SetRect` and `GetCursorPos` of the game have the names of Windows functions, `SGP/Compat.h` renames
+  them, otherwise SDL would call the ones of the game when it is linked into the program.
 - `windows.h` is only included in `SGP/RealFile.c`, where the names that `Compat.h` and `FileMan.h` also define are hidden.
 - `_wstat64` does not find a folder with a slash at the end, but SDL returns folders like that. `HostStat` removes it.
+
+## macOS
+
+- No code of its own, it uses the same as Linux. One file contains the program for Intel and Apple processors.
+- It is a plain program and not an `.app`, because it lies next to the data of the game like on the other systems. It is only
+  signed "ad hoc", so macOS asks before the first start.
 
 ## Microsoft C library (`SGP/Compat.c`)
 

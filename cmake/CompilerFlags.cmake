@@ -9,6 +9,8 @@ target_compile_options(ja2_flags INTERFACE
     -fshort-wchar           # wchar_t has 2 bytes like on Windows. The game mixes it
                             # with UINT16 everywhere. The wide character functions of
                             # the C library must not be used, see Compat.h
+    -fno-builtin-wcslen     # Clang replaces the loop in SGPwcslen by a call of wcslen,
+                            # which expects 4 bytes
     -ffp-contract=off       # same float results on CPUs with fused multiply-add
     "-fmacro-prefix-map=${CMAKE_SOURCE_DIR}/=" # short file names in assert messages
 
@@ -31,6 +33,9 @@ target_compile_options(ja2_flags INTERFACE
 option(JA2_SANITIZE "Build with address and undefined behaviour sanitizers" OFF)
 if(JA2_SANITIZE)
     target_compile_options(ja2_flags INTERFACE
-        -fsanitize=address,undefined -fno-omit-frame-pointer)
+        -fsanitize=address,undefined -fno-omit-frame-pointer
+        # The game calls functions through pointers with another return type. This
+        # only fails on the Web
+        $<$<C_COMPILER_ID:Clang,AppleClang>:-fno-sanitize=function>)
     target_link_options(ja2_flags INTERFACE -fsanitize=address,undefined)
 endif()

@@ -20,7 +20,7 @@ ROOT = HERE.parent.parent
 # Messages of the sanitizers and of the game itself that are always bugs
 ERRORS = re.compile(r'runtime error:|ERROR: AddressSanitizer|MESSAGEBOX:|Assertion Failure')
 # Bugs described in docs/KNOWN_ISSUES.md
-KNOWN = re.compile(r'src/(Tactical/Morale|TacticalAI/NPC)\.c:\d+:\d+: runtime error: index \d+ out of bounds for type .INT8 \[75\]')
+KNOWN = re.compile(r'src/(Tactical/Morale|TacticalAI/NPC)\.c:\d+:\d+: runtime error: index \d+ out of bounds for type .INT8 ?\[75\]')
 
 MEMORY_FOR_ONE_TEST = 1024 * 1024       # kB, game and gdb together needed up to 770 MB
 
