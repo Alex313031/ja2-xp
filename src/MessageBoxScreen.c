@@ -22,6 +22,7 @@
 	#include "Interface_Control.h"
 	#include "Cursor_Control.h"
 	#include "Laptop.h"
+	#include "MapScreen.h"
 	#include "Text.h"
 #endif
 
@@ -931,6 +932,13 @@ UINT32	ExitMsgBox( INT8 ubExitCode )
 	switch( gMsgBox.uiExitScreen )
 	{
 		case GAME_SCREEN:
+
+			// The box came up while leaving mapscreen for tactical, mapscreen has not been shut down yet
+			if ( fInMapMode )
+			{
+				SetPendingNewScreen( GAME_SCREEN );
+				EndMapScreen( FALSE );
+			}
 
       if ( InOverheadMap( ) )
       {
