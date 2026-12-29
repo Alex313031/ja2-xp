@@ -96,8 +96,20 @@ The demo is older than this source. With `JA2_DEMO` the game accepts:
 - maps of version 3 and maps without entry points
 - merc profiles with 696 bytes, not encrypted and in another order
 - missing or differently named pictures: loading screens, main menu, cursors, map border, some buttons
-- fewer item names and animations
+- fewer item names
 - only adult creatures in the cave
+
+Without the following replacements mercs would freeze or assertions fail, because the data is missing:
+
+| Missing in the demo | Replacement |
+|---|---|
+| `gold_key_button.sti` | Not loaded or drawn. The key ring itself works |
+| Code 442 in the animation script for fence jumps, code 772 in the three rifle scripts. They release the merc at the end | `InsertAnimationCode` (`Tactical/Animation_Control.c`) adds them after loading |
+| Scripts for doors, containers and lock picking while crouched, sneaking backwards, jumping over a person, refuelling, attaching a can, a cowering civilian being hit | `gDemoMissingScripts`, copied from the full game |
+| Graphics for the drunk idle animation and the crowbar attack | The "hurt" idle animation, the punch |
+| Graphics for shock waves, tear gas and mustard gas | Similar ones, `gzDemoTileReplacements` (`TileEngine/Tile_Cache.c`) |
+| `explosion 10.wav`, `explosion 12.wav`, `air escaping.wav` | `EXPLOSION_1` for blasts, `SMALL_EXPLODE_1` for gas |
+| Maps of the "Meanwhile" scenes | The scenes are never scheduled |
 
 The original source does not contain the two sectors below Demoville any more. They have the same number of enemies
 as the prison Tixa, which matches the size of the maps.

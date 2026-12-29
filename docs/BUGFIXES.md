@@ -12,6 +12,14 @@ Paths are relative to `ja2/Build/`, `SGP/` means `Standard_Gaming_Platform/`.
 | `TileEngine/Explosion_Control.c`, `SaveExplosionTableToSaveGameFile`, `LoadExplosionTableFromSavedGameFile` | The explosion queue counter has 1 byte, but 4 were read and written. Loading overwrote the 3 bytes behind it | Go through a 4 byte variable, the file stays the same |
 | `TileEngine/worlddef.c`, `RecompileLocalMovementCosts` and variants | Signed grid number, so negative numbers at the map edge passed the check and wrote before `gubWorldMovementCosts` | Unsigned like its name says, the existing check now works |
 | `Tactical/opplist.c`, `DecayIndividualOpplist` | Loop ran past the end of `bOppList` | Loop ends with the array |
+| `Tactical/opplist.c`, `UpdatePublic`, `UpdatePersonal` | When a sighting had just become too old, its value was used as index -1 or 10 of `gubKnowledgeValue` | "Not heard or seen" is tested first |
+| `TacticalAI/DecideAction.c`, red alert, panic trigger | Without a trigger that is due, `sPanicTriggerGridNo[ -1 ]` was read | -1 is tested first |
+| `Tactical/Soldier_Ani.c`, animation code 762 | If the trigger was gone when the enemy pressed it, `SetOffPanicBombs` wrote to `sPanicTriggerGridNo[ -1 ]` | Not called without a trigger |
+| `TacticalAI/AIUtils.c`, `GuySawEnemyThisTurnOrBefore` | The loop included the planning team, whose soldiers are outside of `bOppList` | Loop ends with the last real team |
+| `Tactical/Weapons.c`, `CalcChanceToHitGun` | Missing parentheses: when shooting at a tile without a target, `gbPublicOpplist` was read with the index `NOBODY` | Parentheses |
+| `Laptop/personnel.c`, three loops over the player's mercs | The end of the loop came from the team of the current soldier. After the last merc it went on with the enemies and then past the end of `Menptr` | The end is the last player merc |
+| `Laptop/laptop.c`, `gfWWWaitSubSitesVisitedFlags` | No entries for the page "site not found" and for the shipments of Bobby Ray, and index -1 for the empty browser. The variables next to the table were overwritten | Table covers all pages, no access for the empty browser |
+| `SGP/sgp.c`, `SGP/DEBUG.C`, end of the program | `SGPExit` ran through `atexit`. By then the graphics driver may have shut down already, which crashed when quitting and hid the text of failed assertions | Called before `main` returns or `exit` is called |
 | `TacticalAI/DecideAction.c`, red alert | `inv[ -1 ]` was read for enemies without a long range weapon | Use item 0 (nothing), the same result as in 1999 |
 | `Tactical/Interface_Dialogue.c`, giving an item to an NPC | The dialogue queue kept a pointer to a local variable | The item is copied to `gPendingApproachObject` |
 | `SGP/vobject_blitters.c`, `Blt8BPPDataTo16BPPBufferOutlineShadowClip` | With clipping at the top a pixel value was used as run length | All blitters share one decoder now, it skips correctly |
@@ -37,6 +45,8 @@ Paths are relative to `ja2/Build/`, `SGP/` means `Standard_Gaming_Platform/`.
 
 | Where | Symptom and cause | Fix |
 |---|---|---|
+| `Tactical/Soldier_Control.c`, `EVENT_InitNewSoldierAnim` | The soldier was locked for the new animation before its graphic was loaded. If that failed he stayed locked and could not be used any more | Lock and old graphic are restored |
+| `Tactical/Soldier_Control.c`, `EVENT_SoldierBeginPunchAttack` | If the target had left, or the animation did not start, the attack never ended and the game waited forever | The attack is ended |
 | `SGP/video.c`, screen updates | DirectDraw calls were repeated until they succeeded, also for errors that never end | No DirectDraw, rectangles are clipped |
 
 ## Wrong decisions
@@ -49,7 +59,10 @@ Paths are relative to `ja2/Build/`, `SGP/` means `Standard_Gaming_Platform/`.
 
 | Where | Symptom and cause | Fix |
 |---|---|---|
+| `Tactical/Animation_Control.h`, `MAX_ANIMATIONS` | The demo had 300 entries, but the code also uses the animations 300 to 310 | 320 like in the full game |
 | `Utils/Multi_Language_Graphic_Utils.h` | The values `MLG_COLLAGE` and `MLG_AVAILABLE` were missing, the demo could not be compiled | Added |
+
+The replacements for data that the demo does not have are described in [PORTING.md](PORTING.md#demo).
 
 ## Languages and special versions
 

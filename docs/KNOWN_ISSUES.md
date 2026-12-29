@@ -13,6 +13,7 @@ fixing them could change the game. Paths are relative to `ja2/Build/`, `SGP/` me
 | `Tactical/Soldier_Profile.c`, choice of ammo | `if (usNewAmmo != NOTHING );` has a stray semicolon, the check does nothing |
 | `Tactical/Overhead.c`, `bNumFoughtInBattle` | Loading a game counts the soldiers of a sector again. Only "is it 0" is ever checked |
 | `Tactical/LOS.c`, `MoveBullet` | Direction and level are swapped when the movement costs next to a bullet are read (check for people close to it) |
+| `TileEngine/Explosion_Control.c`, `ubDamageKeyFrame` | Explosions in water do no damage: it would be done in frame 18, but the graphic only has 13 |
 | `TileEngine/Exit_Grids.c`, `AttemptToChangeFloorLevel` | The cheat to change the floor level (Ctrl+Page Down) unloads the sector first and then uses its cleared coordinates |
 
 ## Graphics
