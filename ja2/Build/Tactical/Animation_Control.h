@@ -7,11 +7,7 @@
 
 // Defines
 // #######################################################
-#ifdef JA2DEMO		// the demo data has fewer animations
-#define MAX_ANIMATIONS									300
-#else
 #define MAX_ANIMATIONS									320
-#endif
 #define MAX_FRAMES_PER_ANIM							100
 #define	MAX_RANDOM_ANIMS_PER_BODYTYPE		7
 

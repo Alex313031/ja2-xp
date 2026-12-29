@@ -404,6 +404,10 @@ void GenerateExplosionFromExplosionPointer( EXPLOSIONTYPE *pExplosion )
 
   uiSoundID = uiExplosionSoundID[ ubTypeID ];
 
+#ifdef JA2DEMO
+	// The demo data has only these two explosion sounds
+	uiSoundID = ( uiSoundID == AIR_ESCAPING_1 ) ? SMALL_EXPLODE_1 : EXPLOSION_1;
+#else
   if ( uiSoundID == EXPLOSION_1 )
   {
       // Randomize
@@ -412,6 +416,7 @@ void GenerateExplosionFromExplosionPointer( EXPLOSIONTYPE *pExplosion )
       uiSoundID = EXPLOSION_ALT_BLAST_1;
      }
   }
+#endif
 	
 	PlayJA2Sample( uiSoundID, RATE_11025, SoundVolume( HIGHVOLUME, sGridNo ), 1, SoundDir( sGridNo ) );			
 

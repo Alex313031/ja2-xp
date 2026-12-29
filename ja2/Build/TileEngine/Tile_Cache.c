@@ -141,11 +141,42 @@ INT16 FindCacheStructDataIndex( INT8 *cFilename )
 }
 
 
+#ifdef JA2DEMO
+// Graphics that the demo data doesn't have, and the most similar ones it has. An explosion needs its graphic:
+// without it there is no damage, and the attack never ends. The graphics for explosions have enough frames for
+// ubDamageKeyFrame
+static CHAR8 *gzDemoTileReplacements[][ 2 ] =
+{
+	{ "TILECACHE\\shckwave.STI",	"TILECACHE\\ZGRAV_D.STI" },
+	{ "TILECACHE\\TEAR_EXP.STI",	"TILECACHE\\ZGRAV_D.STI" },
+	{ "TILECACHE\\MUST_EXP.STI",	"TILECACHE\\ZGRAV_D.STI" },
+	{ "TILECACHE\\smkechze.STI",	"TILECACHE\\SMOKE.STI" },
+	{ "TILECACHE\\smalsmke.STI",	"TILECACHE\\SMOKE.STI" },
+	{ "TILECACHE\\tearchze.STI",	"TILECACHE\\TEARGAS.STI" },
+	{ "TILECACHE\\smaltear.STI",	"TILECACHE\\TEARGAS.STI" },
+	{ "TILECACHE\\mustchze.STI",	"TILECACHE\\MUSTARD2.STI" },
+	{ "TILECACHE\\smalmust.STI",	"TILECACHE\\MUSTARD2.STI" },
+	{ "TILECACHE\\spit_gas.STI",	"TILECACHE\\MUSTARD2.STI" },
+	{ "TILECACHE\\MSLE_SPT.STI",	"TILECACHE\\MSLE_SMA.STI" },
+};
+#endif
+
 INT32 GetCachedTile( INT8 *cFilename )
 {
 	UINT32			cnt;
 	UINT32			ubLowestIndex = 0;
 	INT16		  sMostHits = (INT16)15000;
+
+#ifdef JA2DEMO
+	for ( cnt = 0; cnt < sizeof( gzDemoTileReplacements ) / sizeof( gzDemoTileReplacements[ 0 ] ); cnt++ )
+	{
+		if ( _stricmp( gzDemoTileReplacements[ cnt ][ 0 ], cFilename ) == 0 )
+		{
+			cFilename = gzDemoTileReplacements[ cnt ][ 1 ];
+			break;
+		}
+	}
+#endif
 
 	// Check to see if surface exists already
 	for ( cnt = 0; cnt < guiCurTileCacheSize; cnt++ )

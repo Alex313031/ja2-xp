@@ -3007,7 +3007,96 @@ void	InitAnimationSurfacesPerBodytype( )
 	gubAnimSurfaceIndex[ JEEP ][ STANDING ]																			= HUMVEE_BASIC;
 	gubAnimSurfaceIndex[ JEEP ][ WALKING ]																			= HUMVEE_BASIC;
 	gubAnimSurfaceIndex[ JEEP ][ VEHICLE_DIE ]																	= HUMVEE_DIE;
+
+#ifdef JA2DEMO
+	// The demo data has no graphics for drunk soldiers
+	for ( cnt1 = 0; cnt1 < TOTALBODYTYPES; cnt1++ )
+	{
+		for ( cnt2 = 0; cnt2 < MAX_RANDOM_ANIMS_PER_BODYTYPE; cnt2++ )
+		{
+			if ( gRandomAnimDefs[ cnt1 ][ cnt2 ].sAnimID == DRUNK_IDLE )
+			{
+				gRandomAnimDefs[ cnt1 ][ cnt2 ].sAnimID = MERC_HURT_IDLE_ANIM;
+			}
+		}
+	}
+#endif
 }
+
+#ifdef JA2DEMO
+// The animation instructions of the demo are older than the code: the last ones are missing, and some lack a code
+#define NUM_ANIMATIONS_IN_DEMO_FILE			300
+
+typedef struct
+{
+	UINT16		usAnimState;
+	UINT16		usInstructions[ 50 ];
+
+} DEMO_ANI_SCRIPT;
+
+// Same instructions as in the full game. Only animations whose graphics are part of the demo
+static const DEMO_ANI_SCRIPT gDemoMissingScripts[] =
+{
+	{ OPEN_DOOR_CROUCHED,								{ 1, 2, 3, 4, 5, 6, 6, 6, 6, 5, 442, 495, 990 } },
+	{ BEGIN_OPENSTRUCT_CROUCHED,				{ 1, 2, 3, 4, 5, 6, 6, 6, 6, 5, 442, 495, 991 } },
+	{ CLOSE_DOOR_CROUCHED,							{ 1, 2, 3, 4, 5, 6, 495, 5, 4, 3, 2, 1, 442, 499 } },
+	{ OPEN_STRUCT_CROUCHED,							{ 1, 2, 3, 4, 5, 6, 494, 5, 4, 3, 2, 1, 442, 499 } },
+	{ END_OPEN_DOOR_CROUCHED,						{ 5, 4, 3, 2, 1, 442, 499 } },
+	{ END_OPENSTRUCT_CROUCHED,					{ 5, 4, 3, 2, 1, 442, 499 } },
+	{ END_OPEN_LOCKED_DOOR_CROUCHED,		{ 5, 4, 3, 4, 3, 4, 3, 2, 1, 442, 499 } },
+	{ END_OPENSTRUCT_LOCKED_CROUCHED,		{ 5, 4, 3, 4, 3, 4, 3, 2, 1, 442, 499 } },
+	{ CIV_COWER_HIT,										{ 432, 1, 431, 438, 3, 439, 442, 433, 4, 4, 4, 3, 2, 1, 442, 472, 499 } },
+	{ ATTACH_CAN_TO_STRING,							{ 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 5, 6, 7, 7, 6, 8, 7, 6, 5, 4, 5, 6, 6, 7, 8, 7, 8, 7, 6, 8, 7, 6, 5, 4, 3, 2, 3, 4, 3, 2, 1, 442, 499 } },
+	{ SWAT_BACKWARDS,										{ 16, 15, 14, 13, 12, 704, 11, 10, 9, 8, 7, 6, 703, 5, 501, 999 } },
+	{ JUMP_OVER_BLOCKING_PERSON,				{ 1, 703, 2, 3, 4, 5, 6, 7, 8, 704, 9, 10, 11, 12, 501 } },
+	{ REFUEL_VEHICLE,										{ 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 5, 6, 7, 7, 6, 8, 7, 6, 5, 4, 5, 6, 6, 7, 8, 7, 8, 7, 6, 8, 7, 6, 5, 769, 4, 3, 2, 3, 4, 3, 2, 1, 442, 499 } },
+	{ LOCKPICK_CROUCHED,								{ 1, 2, 3, 4, 5, 764, 6, 6, 5, 5, 6, 6, 5, 5, 6, 6, 6, 6, 5, 5, 6, 6, 6, 495, 6, 5, 4, 3, 2, 1, 442, 499 } },
+};
+
+// Inserts a code before another one, unless the animation already has it
+static void InsertAnimationCode( UINT16 usAnimState, UINT16 usCode, UINT16 usBeforeCode )
+{
+	UINT16	*pusScript = gusAnimInst[ usAnimState ];
+	UINT32	cnt;
+
+	for ( cnt = 0; cnt < MAX_FRAMES_PER_ANIM; cnt++ )
+	{
+		if ( pusScript[ cnt ] == usCode )
+		{
+			return;
+		}
+	}
+
+	for ( cnt = 0; cnt < MAX_FRAMES_PER_ANIM - 1; cnt++ )
+	{
+		if ( pusScript[ cnt ] == usBeforeCode )
+		{
+			memmove( &pusScript[ cnt + 1 ], &pusScript[ cnt ], ( MAX_FRAMES_PER_ANIM - 1 - cnt ) * sizeof( UINT16 ) );
+			pusScript[ cnt ] = usCode;
+			return;
+		}
+	}
+}
+
+static void CompleteDemoAnimationInstructions( void )
+{
+	UINT32	cnt;
+
+	// Without these codes the soldier could never do anything else after the animation
+	InsertAnimationCode( SHOOT_RIFLE_STAND,		772, 473 );
+	InsertAnimationCode( SHOOT_RIFLE_PRONE,		772, 473 );
+	InsertAnimationCode( SHOOT_RIFLE_CROUCH,	772, 473 );
+	InsertAnimationCode( HOPFENCE,						442, 444 );
+
+	for ( cnt = 0; cnt < sizeof( gDemoMissingScripts ) / sizeof( gDemoMissingScripts[ 0 ] ); cnt++ )
+	{
+		if ( gusAnimInst[ gDemoMissingScripts[ cnt ].usAnimState ][ 0 ] == 0 )
+		{
+			memcpy( gusAnimInst[ gDemoMissingScripts[ cnt ].usAnimState ], gDemoMissingScripts[ cnt ].usInstructions, sizeof( gDemoMissingScripts[ cnt ].usInstructions ) );
+		}
+	}
+}
+#endif
 
 BOOLEAN LoadAnimationStateInstructions( )
 {
@@ -3023,12 +3112,20 @@ BOOLEAN LoadAnimationStateInstructions( )
 		}
 
 		//Read in block
+#ifdef JA2DEMO
+		if ( !FileRead( hFile, gusAnimInst, NUM_ANIMATIONS_IN_DEMO_FILE * sizeof( gusAnimInst[ 0 ] ), &uiBytesRead ) )
+#else
 		if ( !FileRead( hFile, gusAnimInst, sizeof( gusAnimInst ), &uiBytesRead ) )
+#endif
 		{
 			return( FALSE );
 		}
 
 		FileClose( hFile );
+
+#ifdef JA2DEMO
+		CompleteDemoAnimationInstructions( );
+#endif
 
 		return( TRUE );
 }

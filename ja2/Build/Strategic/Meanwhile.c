@@ -298,6 +298,11 @@ void RecountNPCSaves( void )
 
 void ScheduleMeanwhileEvent( MEANWHILE_DEFINITION *pMeanwhileDef, UINT32 uiTime )
 {
+#ifdef JA2DEMO
+	// The demo doesn't have the maps for these scenes
+	return;
+#endif
+
 	// event scheduled to happen before, ignore
 	if( GetMeanWhileFlag( pMeanwhileDef->ubMeanwhileID )== TRUE )
 	{

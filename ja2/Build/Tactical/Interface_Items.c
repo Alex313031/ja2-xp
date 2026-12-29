@@ -820,10 +820,12 @@ BOOLEAN InitInvSlotInterface( INV_REGION_DESC *pRegionDesc , INV_REGION_DESC *pC
 	FilenameForBPP("INTERFACE\\inventory_figure_female_H.sti", VObjectDesc.ImageFile);
 	CHECKF( AddVideoObject( &VObjectDesc, &(guiBodyInvVO[ 3 ][ 1 ] ) ) );
 
+#ifndef JA2DEMO		// the demo data has no graphic for this
 	// add gold key graphic
 	VObjectDesc.fCreateFlags = VOBJECT_CREATE_FROMFILE;
 	FilenameForBPP("INTERFACE\\gold_key_button.sti", VObjectDesc.ImageFile);
 	CHECKF( AddVideoObject( &VObjectDesc, &guiGoldKeyVO ) );
+#endif
 
 	// Add cammo region 
 	MSYS_DefineRegion( &gSMInvCamoRegion, pCamoRegion->sX, pCamoRegion->sY, (INT16)(pCamoRegion->sX + CAMO_REGION_WIDTH ), (INT16)(pCamoRegion->sY + CAMO_REGION_HEIGHT ), MSYS_PRIORITY_HIGH,
@@ -933,7 +935,9 @@ void ShutdownInvSlotInterface( )
 	DeleteVideoObjectFromIndex( guiBodyInvVO[ 1 ][ 1 ] );
 	DeleteVideoObjectFromIndex( guiBodyInvVO[ 3 ][ 1 ] );
 
+#ifndef JA2DEMO
 	DeleteVideoObjectFromIndex( guiGoldKeyVO );
+#endif
 
 	// Remove regions
 	// Add regions for inventory slots
@@ -980,6 +984,7 @@ void HandleRenderInvSlots( SOLDIERTYPE *pSoldier, UINT8 fDirtyLevel )
 			INVRenderINVPanelItem( pSoldier, (INT16)cnt, fDirtyLevel );
 		}
 
+#ifndef JA2DEMO
 		if ( KeyExistsInKeyRing( pSoldier, ANYKEY, NULL ) )
 		{
 			// blit gold key here?
@@ -994,6 +999,7 @@ void HandleRenderInvSlots( SOLDIERTYPE *pSoldier, UINT8 fDirtyLevel )
 				RestoreExternBackgroundRect( 217, 271, 29, 23 );
 			}
 		}
+#endif
 	}	
 }
 
