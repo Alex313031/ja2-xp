@@ -958,7 +958,10 @@ void HandleAllReachAbleItemsInTheSector( INT16 sSectorX, INT16 sSectorY, INT8 bS
 	}
 	else
 	{
+		//The caves of the demo don't have any
+		#ifndef JA2DEMO
 		AssertMsg( 0, String( "Map %c%d_b%d does not have any entry points!", 'A' + gWorldSectorY - 1, gWorldSectorX, gbWorldSectorZ ) );
+		#endif
 		return;
 	}
 		
