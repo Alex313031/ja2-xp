@@ -4091,7 +4091,7 @@ void ReloadWeapon( SOLDIERTYPE *pSoldier, UINT8 ubHandPos )
 {
 	// NB this is a cheat function, don't award experience
 
-	if ( pSoldier->inv[ ubHandPos ].usItem != NOTHING )
+	if ( Item[ pSoldier->inv[ ubHandPos ].usItem ].usItemClass & IC_WEAPON )
 	{
 		pSoldier->inv[ ubHandPos ].ubGunShotsLeft = Weapon[ pSoldier->inv[ ubHandPos ].usItem ].ubMagSize;
 		// Dirty Bars

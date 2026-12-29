@@ -238,6 +238,13 @@ INT32 HandleItem( SOLDIERTYPE *pSoldier, UINT16 usGridNo, INT8 bLevel, UINT16 us
 		return( ITEM_HANDLE_UNCONSCIOUS );
 	}
 
+	// An attack can't start during an animation that can't be interrupted, and would never end. Only aimed guns wait for it
+	if ( pSoldier->fInNonintAnim && ( Item[ usHandItem ].usItemClass & ( IC_WEAPON | IC_PUNCH | IC_THROWN | IC_GRENADE ) ) &&
+			 ( Item[ usHandItem ].usItemClass != IC_GUN || usHandItem == ROCKET_LAUNCHER ) )
+	{
+		return( ITEM_HANDLE_BROKEN );
+	}
+
 	if (HandItemWorks( pSoldier, HANDPOS ) == FALSE )
 	{
 		return( ITEM_HANDLE_BROKEN );
@@ -1292,7 +1299,7 @@ INT32 HandleItem( SOLDIERTYPE *pSoldier, UINT16 usGridNo, INT8 bLevel, UINT16 us
 	if ( Item[ usHandItem ].ubCursor == INVALIDCURS )
 	{
 		// Found detonator...
-		if ( FindAttachment( &(pSoldier->inv[ usHandItem ] ), DETONATOR) != ITEM_NOT_FOUND || FindAttachment( &(pSoldier->inv[ usHandItem ] ), REMDETONATOR ) )
+		if ( FindAttachment( &(pSoldier->inv[ HANDPOS ] ), DETONATOR) != ITEM_NOT_FOUND || FindAttachment( &(pSoldier->inv[ HANDPOS ] ), REMDETONATOR ) != ITEM_NOT_FOUND )
 		{
 			StartBombMessageBox( pSoldier, usGridNo );
 

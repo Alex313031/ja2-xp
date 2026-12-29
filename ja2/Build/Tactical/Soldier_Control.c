@@ -5044,6 +5044,12 @@ void TurnSoldier( SOLDIERTYPE *pSoldier)
 				pSoldier->fTurningToShoot = FALSE;
 				pSoldier->fTurningFromPronePosition = TURNING_FROM_PRONE_OFF;
 			}
+			// The weapon is not raised if the order to shoot came during an animation that can't be interrupted, so do it now
+			else if ( ( gAnimControl[ pSoldier->usAnimState ].uiFlags & ANIM_STATIONARY ) && !pSoldier->fInNonintAnim && !pSoldier->fRTInNonintAnim &&
+								pSoldier->usPendingAnimation == NO_PENDING_ANIMATION && pSoldier->ubPendingStanceChange == NO_PENDING_STANCE )
+			{
+				InternalSoldierReadyWeapon( pSoldier, pSoldier->bDesiredDirection, FALSE );
+			}
 		}
  }
 
@@ -9110,7 +9116,7 @@ void ReLoadSoldierAnimationDueToHandItemChange( SOLDIERTYPE *pSoldier, UINT16 us
 	
 	// Shutoff burst....
 	// ( we could be on, then change gun that does not have burst )
-	if ( Weapon[ usNewItem ].ubShotsPerBurst == 0 )
+	if ( !( Item[ usNewItem ].usItemClass & IC_WEAPON ) || Weapon[ usNewItem ].ubShotsPerBurst == 0 )
 	{
 		pSoldier->bDoBurst		= FALSE;
 		pSoldier->bWeaponMode = WM_NORMAL;

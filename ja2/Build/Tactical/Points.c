@@ -1650,7 +1650,7 @@ INT8 GetAPsToAutoReload( SOLDIERTYPE * pSoldier )
 			bSlot2 = NO_SLOT;
 
 			// if the ammo for the first gun is the same we have to do special checks
-			if ( ValidAmmoType( pObj->usItem, pSoldier->inv[ bSlot ].usItem ) )
+			if ( bSlot != NO_SLOT && ValidAmmoType( pObj->usItem, pSoldier->inv[ bSlot ].usItem ) )
 			{
 				if ( pSoldier->inv[ bSlot ].ubNumberOfObjects == 1 )
 				{

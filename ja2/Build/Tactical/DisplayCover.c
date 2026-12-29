@@ -598,7 +598,7 @@ void DisplayRangeToTarget( SOLDIERTYPE *pSoldier, INT16 sTargetGridNo )
 	usRange = usRange / 10;
 
 	//if the soldier has a weapon in hand,
-	if( WeaponInHand( pSoldier ) )
+	if( WeaponInHand( pSoldier ) && ( Item[ pSoldier->inv[HANDPOS].usItem ].usItemClass & IC_WEAPON ) )
 	{
 		//display a string with the weapons range, then range to target
 		swprintf( zOutputString, lengthof( zOutputString ), zNewTacticalMessages[ TCTL_MSG__RANGE_TO_TARGET_AND_GUN_RANGE ], Weapon[ pSoldier->inv[HANDPOS].usItem ].usRange / 10, usRange );
