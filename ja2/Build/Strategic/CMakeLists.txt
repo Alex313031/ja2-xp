@@ -1,0 +1,44 @@
+# Source list taken from Strategic.dsp
+ja2_add_module(strategic
+    AI_Viewer.c
+    Assignments.c
+    Auto_Resolve.c
+    Campaign_Init.c
+    Creature_Spreading.c
+    Game_Clock.c
+    Game_Event_Hook.c
+    Game_Events.c
+    Game_Init.c
+    Hourly_Update.c
+    Map_Screen_Helicopter.c
+    Map_Screen_Interface.c
+    Map_Screen_Interface_Border.c
+    Map_Screen_Interface_Bottom.c
+    Map_Screen_Interface_Map.c
+    Map_Screen_Interface_Map_Inventory.c
+    Map_Screen_Interface_TownMine_Info.c
+    mapscreen.c
+    Meanwhile.c
+    Merc_Contract.c
+    Player_Command.c
+    PreBattle_Interface.c
+    Queen_Command.c
+    Quest_Debug_System.c
+    Quests.c
+    QuestText.c
+    Scheduling.c
+    strategic.c
+    Strategic_AI.c
+    Strategic_Event_Handler.c
+    Strategic_Merc_Handler.c
+    Strategic_Mines.c
+    Strategic_Movement.c
+    Strategic_Movement_Costs.c
+    Strategic_Pathing.c
+    Strategic_Status.c
+    Strategic_Town_Loyalty.c
+    strategic_town_reputation.c
+    Strategic_Turns.c
+    strategicmap.c
+    Town_Militia.c
+)

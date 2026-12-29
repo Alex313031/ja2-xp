@@ -1,0 +1,37 @@
+# Source list taken from Standard_Gaming_Platform.dsp
+ja2_add_module(sgp
+    Button_Sound_Control.c
+    Button_System.c
+    Container.c
+    Cursor_Control.c
+    DbMan.c
+    DEBUG.C
+    DirectDraw_Calls.c
+    DirectX_Common.c
+    English.c
+    ExceptionHandling.cpp
+    FileMan.c
+    Font.c
+    himage.c
+    impTGA.c
+    input.c
+    Install.c
+    LibraryDataBase.c
+    line.c
+    MemMan.c
+    mousesystem.c
+    Mutex_Manager.c
+    PCX.C
+    Random.c
+    RegInst.c
+    sgp.c
+    shading.c
+    soundman.c
+    STCI.c
+    timer.c
+    video.c
+    vobject.c
+    vobject_blitters.c
+    vsurface.c
+    WinFont.c
+)

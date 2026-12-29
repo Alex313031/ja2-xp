@@ -1,0 +1,24 @@
+# Source list taken from JA2.dsp
+ja2_add_module(main
+    aniviewscreen.c
+    Credits.c
+    Fade_Screen.c
+    GameInitOptionsScreen.c
+    gameloop.c
+    gamescreen.c
+    GameSettings.c
+    GameVersion.c
+    HelpScreen.c
+    Init.c
+    Intro.c
+    JA2_Splash.c
+    jascreens.c
+    Loading_Screen.c
+    MainMenuScreen.c
+    MessageBoxScreen.c
+    Options_Screen.c
+    SaveLoadGame.c
+    SaveLoadScreen.c
+    SCREENS.C
+    Sys_Globals.c
+)

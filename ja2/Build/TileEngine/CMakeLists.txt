@@ -1,0 +1,38 @@
+# Source list taken from TileEngine.dsp
+ja2_add_module(tileengine
+    Ambient_Control.c
+    Buildings.c
+    environment.c
+    Exit_Grids.c
+    Explosion_Control.c
+    Fog_Of_War.c
+    Interactive_Tiles.c
+    Isometric_Utils.c
+    LightEffects.c
+    lighting.c
+    Map_Edgepoints.c
+    overhead_map.c
+    phys_math.c
+    physics.c
+    pits.c
+    Radar_Screen.c
+    Render_Dirty.c
+    Render_Fun.c
+    renderworld.c
+    SaveLoadMap.c
+    Shade_Table_Util.c
+    Simple_Render_Utils.c
+    Smell.c
+    SmokeEffects.c
+    structure.c
+    sysutil.c
+    Tactical_Placement_GUI.c
+    Tile_Animation.c
+    Tile_Cache.c
+    Tile_Surface.c
+    TileDat.c
+    tiledef.c
+    WorldDat.c
+    worlddef.c
+    worldman.c
+)

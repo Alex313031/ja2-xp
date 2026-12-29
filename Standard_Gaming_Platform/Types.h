@@ -23,6 +23,7 @@
 
 
 #include <wchar.h>			// for wide-character strings
+#include "Compat.h"
 
 // *** SIR-TECH TYPE DEFINITIONS ***
 
@@ -56,7 +57,7 @@ typedef wchar_t *				STR16;
 // flags (individual bits used)
 typedef unsigned char		FLAGS8;
 typedef unsigned short	FLAGS16;
-typedef unsigned long		FLAGS32;
+typedef unsigned int		FLAGS32;
 // other
 typedef unsigned char		BOOLEAN;
 typedef void *					PTR;

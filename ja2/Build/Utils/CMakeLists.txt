@@ -1,0 +1,38 @@
+# Source list taken from Utils.dsp
+ja2_add_module(utils
+    _DutchText.c
+    _EnglishText.c
+    _FrenchText.c
+    _GermanText.c
+    _ItalianText.c
+    _Ja25EnglishText.c
+    _Ja25GermanText.c
+    _PolishText.c
+    _RussianText.c
+    Animated_ProgressBar.c
+    Cinematics.c
+    Cursors.c
+    Debug_Control.c
+    dsutil.c
+    Encrypted_File.c
+    Event_Manager.c
+    Event_Pump.c
+    Font_Control.c
+    MapUtility.c
+    MercTextBox.c
+    message.c
+    Multi_Language_Graphic_Utils.c
+    Multilingual_Text_Code_Generator.c
+    Music_Control.c
+    PopUpBox.c
+    Quantize.cpp
+    Quantize_Wrap.cpp
+    Slider.c
+    Sound_Control.c
+    STIConvert.c
+    Text_Input.c
+    Text_Utils.c
+    Timer_Control.c
+    Utilities.c
+    WordWrap.c
+)
