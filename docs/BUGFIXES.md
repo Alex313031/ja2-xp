@@ -23,6 +23,7 @@ Paths are relative to `ja2/Build/`, `SGP/` means `Standard_Gaming_Platform/`.
 | `Utils/Text_Input.c` | Text typed by the player was used as format string, `%` could crash the game | Printed with `%s` |
 | All callers of `swprintf` and similar functions | No limit for the length of the text | The buffer size is passed (see [PORTING.md](PORTING.md)) |
 | `Utils/Cinematics.c`, `SmkCloseFlic` | A missing video, or one that had already ended, was closed again (`Intro.c`) | The state is checked first |
+| `Strategic/Creature_Spreading.c`, `InitCreatureQuest` | Wrong constants (`DRASSEN_MINE` = 23 instead of `MINE_DRASSEN` = 1) read far past the table of the six mines. Random memory decided which mines the creatures can infest | Right constants |
 | `Credits.c`, `GetAndHandleCreditCodeFromCodeString` | Text colours were read as 4 bytes into variables of 1 byte, which overwrote the variables behind them | Read into a proper variable first |
 | Personality test (`Laptop/IMP_*.c`) | One character was measured through the address of a temporary value | Measure a proper string |
 | Texts of all languages except English, `gzLateLocalizedString` | The last text ("ceramic plates have been smashed") was missing, the game read past the table when a bullet destroyed them | Added |

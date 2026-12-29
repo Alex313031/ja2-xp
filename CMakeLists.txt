@@ -86,7 +86,11 @@ add_subdirectory(ja2/Build/TacticalAI)
 add_executable(ja2 WIN32)
 set_target_properties(ja2 PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 target_link_libraries(ja2 PRIVATE ${JA2_MODULES})
-if(NOT WIN32)
+if(WIN32)
+    enable_language(RC)
+    target_sources(ja2 PRIVATE ja2/Build/Res/ja2.rc)   # icon and version
+    target_link_libraries(ja2 PRIVATE SDL2::SDL2main)
+else()
     target_link_libraries(ja2 PRIVATE m)
 endif()
 

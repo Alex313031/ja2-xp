@@ -25,7 +25,7 @@ fixing them could change the game. Paths are relative to `ja2/Build/`, `SGP/` me
 | `SGP/vobject_blitters.c`, `Blt16BPPBufferPixelateRect` | The first pixel of each line always uses the first entry of the pattern |
 | `TileEngine/renderworld.c`, `IsTileRedundent` | Compares the Z values with sign |
 | `TileEngine/renderworld.c`, shadows of wide objects | Another condition for the Z strip than for the objects |
-| `SGP/Font.c`, Russian version | The character table does not match all fonts |
+| `SGP/Font.c`, `CreateEnglishTransTable` | The table has no Polish letters and only an unfinished part for Russian, both show "A" instead. The published source is not the one of the Polish and Russian versions. A correct table needs the fonts of these versions |
 
 ## Sound
 
@@ -47,6 +47,8 @@ fixing them could change the game. Paths are relative to `ja2/Build/`, `SGP/` me
 | Where | Issue |
 |---|---|
 | `Strategic/Town_Militia.c` | One text gets more parameters than it uses |
+| `TileEngine/Render_Fun.c`, `SetTileRangeRoomNum` | Editor only: a selection beyond the edge of the map writes outside of the table |
+| `SGP/DEBUG.C`, `DbgTopicRegistration` | Writes outside of the table if there are too many debug topics, which never happens |
 | Several screens | Global variables with the same name are shared between unrelated screens |
 | Glow around the buttons of the demo map | One pixel off |
 

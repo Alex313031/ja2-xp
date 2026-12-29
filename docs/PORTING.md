@@ -74,6 +74,8 @@ positions and clipping rectangles. This includes strange results of the original
 - `UINT32` and `INT32` are `int` instead of `long`.
 - Values that hold a number or a pointer became `uintptr_t` or `intptr_t`, for example the user data of buttons
   and message boxes.
+- Calls with missing or surplus parameters were adapted to the called function. They work by luck on PCs, but not on
+  the Web.
 - Variables defined in headers were defined in every module, which only the Microsoft linker accepts. Now they are
   `extern` in the header and defined once.
 
@@ -100,6 +102,19 @@ The demo is older than this source. With `JA2_DEMO` the game accepts:
 The original source does not contain the two sectors below Demoville any more. They have the same number of enemies
 as the prison Tixa, which matches the size of the maps.
 The hidden test for `mainmenu.edt`, which crashes the game on purpose, is not part of the demo version.
+
+## Test version and editor
+
+- Global variables of the editor with the same name as others in the game: the Microsoft linker made one variable out of
+  them. They are `extern` where the value is shared, and `static` where it is not (`EditorTerrain.c`, `Sector_Summary.c`).
+- The debug key `z` in the options screen (`SetErrorMode` of Windows) is removed.
+- Errors before the fonts are loaded show a message box of the system. This code was disabled in the original, without
+  it a missing file at the start ended in endless calls.
+
+## Checks
+
+All images, sounds and maps of the demo and the full game were loaded with the address and undefined behaviour
+sanitizers. The programs in `tests/` and `tools/` are new.
 
 ## Removed functions without callers
 
