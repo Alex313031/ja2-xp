@@ -304,7 +304,7 @@ def start_program():
     for command in ('set pagination off', 'set confirm off', 'set breakpoint pending on', 'set print address off',
                     'handle SIGINT stop nopass', 'handle SIGPIPE nostop pass', 'set debuginfod enabled off',
                     'set exec-wrapper env LD_PRELOAD=' + os.environ['JA2_TEST_PRELOAD'],
-                    'set args %s >%s 2>&1' % (gdb.parameter('args'), log),
+                    'set args %s >>%s 2>&1' % (gdb.parameter('args'), log),
                     # Always the same random numbers
                     'tbreak SGPsrand', 'run'):
         gdb.execute(command, to_string=True)
