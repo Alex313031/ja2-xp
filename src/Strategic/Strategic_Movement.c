@@ -2624,6 +2624,9 @@ void RemovePGroup( GROUP *pGroup )
 	
 	uniqueIDMask[ index ] -= mask;
 
+	if( pGroup == gpBattleGroup )
+		gpBattleGroup = NULL;
+
 	MemFree( pGroup );
 	pGroup = NULL;
 }

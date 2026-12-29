@@ -1238,7 +1238,8 @@ void HandleAnyMercInSquadHasCompatibleStuff( UINT8 ubSquad, OBJECTTYPE *pObject,
 
 	for( iCounter = 0; iCounter < NUMBER_OF_SOLDIERS_PER_SQUAD; iCounter++ )
 	{
-		if(  Squad[ iCurrentTacticalSquad ][ iCounter ] != NULL )
+		// Vehicles have no face
+		if(  Squad[ iCurrentTacticalSquad ][ iCounter ] != NULL && Squad[ iCurrentTacticalSquad ][ iCounter ]->iFaceIndex != -1 )
 		{
 			if ( !fReset )
 			{

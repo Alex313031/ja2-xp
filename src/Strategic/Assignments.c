@@ -5980,6 +5980,12 @@ void AssignmentScreenMaskBtnCallback(MOUSE_REGION * pRegion, INT32 iReason )
 			return;
 		}
 
+		if( fShowContractMenu && gfInContractMenuFromRenewSequence )
+		{
+			// the merc needs an answer, so the menu stays
+			return;
+		}
+
 		// button event, stop showing menus
 		fShowAssignmentMenu = FALSE;
 		

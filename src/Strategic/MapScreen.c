@@ -4998,6 +4998,10 @@ void GetMapKeyboardInput( UINT32 *puiNewEvent )
 						// restore background to glow region
 						RestoreBackgroundForAssignmentGlowRegionList( );
 					}
+					else if( fShowContractMenu == TRUE && gfInContractMenuFromRenewSequence )
+					{
+						// the merc needs an answer, so the menu stays
+					}
 					else if( fShowContractMenu == TRUE )
 					{
 						fShowContractMenu = FALSE;

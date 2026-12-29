@@ -9,6 +9,7 @@ fixing them could change the game. Paths are relative to `src/`.
 |---|---|
 | `TacticalAI/DecideAction.c`, red alert | Enemies without a long range weapon can still "call for spotters" and lose their turn, because the item "nothing" also gets a range |
 | `TacticalAI/NPC.c`, `CalcDesireToTalk` | When two NPCs talk to each other ("Meanwhile" scenes), `bMercOpinion` is read past its end. The value comes from the following fields of the profile, as in 1999 |
+| `Tactical/Morale.c`, `HourlyMoraleUpdate` | Profiles have opinions about the first 75 people only. For a vehicle, or an escorted person like Skyrider, `bMercOpinion` is read past its end. The morale of the team then depends on the letters of a name or on other values of the profiles. The memory belongs to the game, so it does not crash |
 | `Tactical/Soldier_Profile.c`, choice of ammo | `if (usNewAmmo != NOTHING );` has a stray semicolon, the check does nothing |
 | `Tactical/Overhead.c`, `bNumFoughtInBattle` | Loading a game counts the soldiers of a sector again. Only "is it 0" is ever checked |
 | `Tactical/LOS.c`, `MoveBullet` | Direction and level are swapped when the movement costs next to a bullet are read (check for people close to it) |

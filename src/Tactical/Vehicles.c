@@ -232,7 +232,7 @@ INT32 AddVehicleToList( INT16 sMapX, INT16 sMapY, INT16 sGridNo, UINT8 ubType )
 		iCount = ubNumberOfVehicles;
 	}
 
-	if( iCount == 0 )
+	if( iCount == 0 && fFoundEmpty == FALSE )
 	{
 		pVehicleList = MemAlloc( sizeof( VEHICLETYPE ) );
 

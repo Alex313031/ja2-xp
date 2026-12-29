@@ -1278,6 +1278,12 @@ BOOLEAN TacticalCharacterDialogue( SOLDIERTYPE *pSoldier, UINT16 usQuoteNum )
 		return( FALSE );
 	}
 
+	// Vehicles have no face and no voice
+	if ( pSoldier->uiStatusFlags & SOLDIER_VEHICLE )
+	{
+		return( FALSE );
+	}
+
 	if ( AreInMeanwhile( ) )
 	{
 		return( FALSE );

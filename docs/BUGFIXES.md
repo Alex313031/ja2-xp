@@ -44,6 +44,12 @@ Paths are relative to `src/`.
 | `Strategic/Creature_Spreading.c`, `InitCreatureQuest` | Wrong constants (`DRASSEN_MINE` = 23 instead of `MINE_DRASSEN` = 1) read far past the table of the six mines. Random memory decided which mines the creatures can infest | Right constants |
 | `Credits.c`, `GetAndHandleCreditCodeFromCodeString` | Text colours were read as 4 bytes into variables of 1 byte, which overwrote the variables behind them | Read into a proper variable first |
 | `Tactical/Overhead.c`, `WeSawSomeoneThisTurn` | At the end of a turn the list of seen soldiers was read 8 entries (planning mode) past its end | `MAX_NUM_SOLDIERS` as limit, the size of the list |
+| `Tactical/Vehicles.c`, `AddVehicleToList` | If the first vehicle was gone (helicopter shot down) and the player got another one, a new list with one entry was made. All other vehicles were lost, their numbers pointed outside of the list and the game crashed | The free entry is used |
+| `Tactical/Rotting_Corpses.c`, `TurnSoldierIntoCorpse` | With 100 corpses in a sector the next one could not be added, and the memory in front of the list was changed | Check for success |
+| `Strategic/StrategicMap.c`, `CheckAndHandleUnloadingOfCurrentWorld` | A group that travelled on after an automatic battle cleared the number of the sector that was open, although it belonged to another sector. The next "Meanwhile" scene or saved game used sector 0 and ended the game | The open sector stays as it is |
+| `Strategic/Strategic_Movement.c`, `RemovePGroup` | When the last enemy of an attacking group died in an automatic battle, `gpBattleGroup` still pointed to the deleted group | Pointer is cleared |
+| `Strategic/Auto_Resolve.c`, `DoTransitionFromPreBattleInterfaceToAutoResolve` | The right and lower edge of the window were used as width and height, large battles read past the end of the screen | Real size |
+| `Tactical/Interface_Items.c`, `HandleAnyMercInSquadHasCompatibleStuff`, `Tactical/Dialogue_Control.c`, `TacticalCharacterDialogue` | Vehicles have no face (index -1). The memory in front of the faces was changed when a vehicle was in the squad, and when a vehicle without fuel said that it was tired | Vehicles are left out |
 | Personality test (`Laptop/IMP_*.c`) | One character was measured through the address of a temporary value | Measure a proper string |
 | Texts of all languages except English, `gzLateLocalizedString` | The last text ("ceramic plates have been smashed") was missing, the game read past the table when a bullet destroyed them | Added |
 | `Utils/_DutchText.c`, `pPersonnelScreenStrings` | One text was missing, the ones behind it were wrong and the last one was outside of the table | Added |
@@ -60,6 +66,7 @@ Paths are relative to `src/`.
 | `Tactical/Soldier_Control.c`, `TurnSoldier` | When a soldier was told to shoot while still in the animation for being hit, the weapon was not raised. The shot waited forever and blocked the game | The weapon is raised after the animation |
 | `Tactical/Handle_Items.c`, `HandleItem` | The same with rocket launchers, blades, fists and thrown items: the attack was counted, but its animation never started | Such an attack is refused until the soldier can move again |
 | `Tactical/Soldier_Control.c`, `EVENT_SoldierBeginPunchAttack` | If the target had left, or the animation did not start, the attack never ended and the game waited forever | The attack is ended |
+| `Strategic/MapScreen.c`, Escape, `Strategic/Assignments.c`, `AssignmentScreenMaskBtnCallback` | When a contract ended, the menu could be closed with Escape or a click beside it. The question was still open then: time stood still and could not be started any more | The menu stays until the player has chosen something. "Cancel" lets the merc go, as before |
 | `SGP/Video.c`, screen updates | DirectDraw calls were repeated until they succeeded, also for errors that never end | No DirectDraw, rectangles are clipped |
 
 ## Wrong decisions

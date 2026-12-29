@@ -4674,6 +4674,10 @@ BOOLEAN CheckAndHandleUnloadingOfCurrentWorld()
 
 	if( guiCurrentScreen == AUTORESOLVE_SCREEN )
 	{ //The user has decided to let the game autoresolve the current battle.
+		if( gWorldSectorX != sBattleSectorX || gWorldSectorY != sBattleSectorY || gbWorldSectorZ != sBattleSectorZ )
+		{ //The loaded sector has nothing to do with this battle, so it stays loaded.
+			return FALSE;
+		}
 		if( gWorldSectorX == sBattleSectorX && gWorldSectorY == sBattleSectorY && gbWorldSectorZ == sBattleSectorZ )
 		{
 			for( i = gTacticalStatus.Team[ OUR_TEAM ].bFirstID; i <= gTacticalStatus.Team[ OUR_TEAM ].bLastID; i++ )
