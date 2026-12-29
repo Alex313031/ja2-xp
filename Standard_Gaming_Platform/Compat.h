@@ -101,32 +101,58 @@ int32_t SGPwcstol( const wchar_t *pString, wchar_t **ppEnd, int iBase );	// Only
 // start of the format. The rest of the format is ignored.
 int SGPswscanf( const wchar_t *pString, const wchar_t *pFormat, ... );
 
+// Some C libraries define these as macros
+#undef wcslen
 #define wcslen SGPwcslen
+#undef wcscpy
 #define wcscpy SGPwcscpy
+#undef wcsncpy
 #define wcsncpy SGPwcsncpy
+#undef wcscat
 #define wcscat SGPwcscat
+#undef wcsncat
 #define wcsncat SGPwcsncat
+#undef wcscmp
 #define wcscmp SGPwcscmp
+#undef wcsncmp
 #define wcsncmp SGPwcsncmp
+#undef wcschr
 #define wcschr SGPwcschr
+#undef wcsstr
 #define wcsstr SGPwcsstr
+#undef wcstok
 #define wcstok SGPwcstok
+#undef wcstol
 #define wcstol SGPwcstol
+#undef swscanf
 #define swscanf SGPswscanf
 
-// These would fail at run time, make sure nobody uses them
-#define wprintf NOT_AVAILABLE_USE_SGPswprintf
-#define fwprintf NOT_AVAILABLE_USE_SGPswprintf
-#define wcsrchr NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
-#define wcsspn NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
-#define wcscspn NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
-#define wcspbrk NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
-#define wcstod NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
-#define wcstoul NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
-#define wmemcpy NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
-#define wmemset NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
-#define mbstowcs NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
-#define wcstombs NOT_AVAILABLE_ADD_IT_TO_COMPAT_C
+// These would fail at run time, make sure nobody uses them.
+// Add a replacement to Compat.c if one of them is needed
+#undef wprintf
+#define wprintf wprintf_IS_NOT_AVAILABLE
+#undef fwprintf
+#define fwprintf fwprintf_IS_NOT_AVAILABLE
+#undef wcsrchr
+#define wcsrchr wcsrchr_IS_NOT_AVAILABLE
+#undef wcsspn
+#define wcsspn wcsspn_IS_NOT_AVAILABLE
+#undef wcscspn
+#define wcscspn wcscspn_IS_NOT_AVAILABLE
+#undef wcspbrk
+#define wcspbrk wcspbrk_IS_NOT_AVAILABLE
+#undef wcstod
+#define wcstod wcstod_IS_NOT_AVAILABLE
+#undef wcstoul
+#define wcstoul wcstoul_IS_NOT_AVAILABLE
+#undef wmemcpy
+#define wmemcpy wmemcpy_IS_NOT_AVAILABLE
+#undef wmemset
+#define wmemset wmemset_IS_NOT_AVAILABLE
+#undef mbstowcs
+#define mbstowcs mbstowcs_IS_NOT_AVAILABLE
+#undef wcstombs
+#define wcstombs wcstombs_IS_NOT_AVAILABLE
 
 #undef stricmp
 #undef _stricmp
