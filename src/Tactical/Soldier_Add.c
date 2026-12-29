@@ -1156,6 +1156,8 @@ BOOLEAN InternalAddSoldierToSector( UINT8 ubID, BOOLEAN fCalculateDirection, BOO
         if ( sGridNo == NOWHERE )
         {
           sGridNo = pSoldier->sInsertionGridNo;
+          // No direction was calculated then
+          ubCalculatedDirection = pSoldier->bDirection;
         }
 			}
 

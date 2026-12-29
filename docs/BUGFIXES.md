@@ -11,6 +11,7 @@ Paths are relative to `src/`.
 | `SaveLoadScreen.c`, loading and saving the slot list | `memset( &pSaveGameHeader, … )` cleared 432 bytes of the stack instead of the header | Clear the header |
 | `TileEngine/Explosion_Control.c`, `SaveExplosionTableToSaveGameFile`, `LoadExplosionTableFromSavedGameFile` | The explosion queue counter has 1 byte, but 4 were read and written. Loading overwrote the 3 bytes behind it | Go through a 4 byte variable, the file stays the same |
 | `TileEngine/WorldDef.c`, `RecompileLocalMovementCosts` and variants | Signed grid number, so negative numbers at the map edge passed the check and wrote before `gubWorldMovementCosts` | Unsigned like its name says, the existing check now works |
+| `Tactical/Soldier_Add.c`, `InternalAddSoldierToSector` | When there was no free place near the insertion point, the direction of the person was never set. The random value was used as index of tables with 8 entries | The person keeps the direction it has |
 | `Tactical/OppList.c`, `DecayIndividualOpplist` | Loop ran past the end of `bOppList` | Loop ends with the array |
 | `Tactical/OppList.c`, `UpdatePublic`, `UpdatePersonal` | When a sighting had just become too old, its value was used as index -1 or 10 of `gubKnowledgeValue` | "Not heard or seen" is tested first |
 | `TacticalAI/DecideAction.c`, red alert, panic trigger | Without a trigger that is due, `sPanicTriggerGridNo[ -1 ]` was read | -1 is tested first |
