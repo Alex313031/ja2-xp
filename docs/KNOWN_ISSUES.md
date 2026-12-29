@@ -18,6 +18,8 @@ fixing them could change the game. Paths are relative to `src/`.
 | `Tactical/LOS.c`, `MoveBullet` | Direction and level are swapped when the movement costs next to a bullet are read (check for people close to it) |
 | `TileEngine/Explosion_Control.c`, `ubDamageKeyFrame` | Explosions in water do no damage: it would be done in frame 18, but the graphic only has 13 |
 | `TileEngine/Exit_Grids.c`, `AttemptToChangeFloorLevel` | The cheat to change the floor level (Ctrl+Page Down) unloads the sector first and then uses its cleared coordinates |
+| `Strategic/Creature_Spreading.c`, `GetWarpOutOfMineCodes` | The numbers of Cambria and Alma are swapped. The question about the quick way out after the death of the creature queen does not come up there, the way back on foot works |
+| `Strategic/Auto_Resolve.c`, `TargetHitCallback` | Creatures only take a quarter or a sixth of the damage in automatic battles too. Even a well equipped team nearly always loses against five of them |
 
 ## Graphics
 
