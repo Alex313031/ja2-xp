@@ -4732,6 +4732,14 @@ void HandleSlidingTitleBar( void )
 	else
 	{
 		// minimizing
+		// a link that was clicked while the browser is minimized is ignored, its page would be left twice
+		if( ( gLaptopProgramStates[ LAPTOP_PROGRAM_WEB_BROWSER ] == LAPTOP_PROGRAM_MINIMIZED ) && ( guiPreviousLaptopMode >= LAPTOP_MODE_WWW ) &&
+				( guiCurrentLaptopMode > LAPTOP_MODE_WWW ) && ( ( guiCurrentLaptopMode != guiPreviousLaptopMode ) || fLoadPendingFlag ) )
+		{
+			fLoadPendingFlag = FALSE;
+			SetCurrentToLastProgramOpened( );
+		}
+
 		switch( bProgramBeingMaximized )
 		{
 			case( LAPTOP_PROGRAM_MAILER ):
