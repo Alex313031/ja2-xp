@@ -1071,7 +1071,7 @@ void SaveLoadGameNumber( INT8 bSaveGameID )
 		{
 			CHAR16	sText[512];
 
-			swprintf( sText, zSaveLoadText[SLG_CONFIRM_SAVE], bSaveGameID );
+			swprintf( sText, lengthof( sText ), zSaveLoadText[SLG_CONFIRM_SAVE], bSaveGameID );
 
 			DoSaveLoadMessageBox( MSG_BOX_BASIC_STYLE, sText, SAVE_LOAD_SCREEN, MSG_BOX_FLAG_YESNO, ConfirmSavedGameMessageBoxCallBack );
 		}
@@ -1339,10 +1339,10 @@ BOOLEAN DisplaySaveGameEntry( INT8 bEntryID )//, UINT16 usPosY )
 			CHAR16		zDifString[256];
 			
 			//Create a string for difficulty level
-			swprintf( zDifString, L"%s %s", gzGIOScreenText[ GIO_EASY_TEXT + SaveGameHeader.sInitialGameOptions.ubDifficultyLevel - 1 ], zSaveLoadText[ SLG_DIFF ] );
+			swprintf( zDifString, lengthof( zDifString ), L"%s %s", gzGIOScreenText[ GIO_EASY_TEXT + SaveGameHeader.sInitialGameOptions.ubDifficultyLevel - 1 ], zSaveLoadText[ SLG_DIFF ] );
 
 			//make a string containing the extended options
-			swprintf( zMouseHelpTextString, L"%20s     %22s     %22s     %22s", zDifString,
+			swprintf( zMouseHelpTextString, lengthof( zMouseHelpTextString ), L"%20s     %22s     %22s     %22s", zDifString,
 						/*gzGIOScreenText[ GIO_TIMED_TURN_TITLE_TEXT + SaveGameHeader.sInitialGameOptions.fTurnTimeLimit + 1],*/
 
 						SaveGameHeader.sInitialGameOptions.fIronManMode ? gzGIOScreenText[ GIO_IRON_MAN_TEXT ] : gzGIOScreenText[ GIO_SAVE_ANYWHERE_TEXT ],
@@ -1358,15 +1358,15 @@ BOOLEAN DisplaySaveGameEntry( INT8 bEntryID )//, UINT16 usPosY )
 		else
 		{
 			//Create the string for the Data
-			swprintf( zDateString, L"%s %d, %02d:%02d", pMessageStrings[ MSG_DAY ], SaveGameHeader.uiDay, SaveGameHeader.ubHour, SaveGameHeader.ubMin );
+			swprintf( zDateString, lengthof( zDateString ), L"%s %d, %02d:%02d", pMessageStrings[ MSG_DAY ], SaveGameHeader.uiDay, SaveGameHeader.ubHour, SaveGameHeader.ubMin );
 
 			//Create the string for the current location
 			if( SaveGameHeader.sSectorX == -1 && SaveGameHeader.sSectorY == -1 || SaveGameHeader.bSectorZ < 0 )
 			{
 				if( ( SaveGameHeader.uiDay * NUM_SEC_IN_DAY + SaveGameHeader.ubHour * NUM_SEC_IN_HOUR + SaveGameHeader.ubMin * NUM_SEC_IN_MIN ) <= STARTING_TIME )
-					swprintf( zLocationString, gpStrategicString[ STR_PB_NOTAPPLICABLE_ABBREVIATION ] );
+					swprintf( zLocationString, lengthof( zLocationString ), gpStrategicString[ STR_PB_NOTAPPLICABLE_ABBREVIATION ] );
 				else
-					swprintf( zLocationString, gzLateLocalizedString[14] );
+					swprintf( zLocationString, lengthof( zLocationString ), gzLateLocalizedString[14] );
 			}
 			else
 			{
@@ -1385,16 +1385,16 @@ BOOLEAN DisplaySaveGameEntry( INT8 bEntryID )//, UINT16 usPosY )
 			if( SaveGameHeader.ubNumOfMercsOnPlayersTeam == 1 )
 			{
 				//use "merc"
-				swprintf( zNumMercsString, L"%d %s", SaveGameHeader.ubNumOfMercsOnPlayersTeam, MercAccountText[ MERC_ACCOUNT_MERC ] );
+				swprintf( zNumMercsString, lengthof( zNumMercsString ), L"%d %s", SaveGameHeader.ubNumOfMercsOnPlayersTeam, MercAccountText[ MERC_ACCOUNT_MERC ] );
 			}
 			else
 			{
 				//use "mercs"
-				swprintf( zNumMercsString, L"%d %s", SaveGameHeader.ubNumOfMercsOnPlayersTeam, pMessageStrings[ MSG_MERCS ] );
+				swprintf( zNumMercsString, lengthof( zNumMercsString ), L"%d %s", SaveGameHeader.ubNumOfMercsOnPlayersTeam, pMessageStrings[ MSG_MERCS ] );
 			}
 
 			//Get the current balance
-			swprintf( zBalanceString, L"%d", SaveGameHeader.iCurrentBalance);
+			swprintf( zBalanceString, lengthof( zBalanceString ), L"%d", SaveGameHeader.iCurrentBalance);
 			InsertCommasForDollarFigure( zBalanceString );
 			InsertDollarSignInToString( zBalanceString );
 
@@ -2075,12 +2075,12 @@ void DisplayOnScreenNumber( BOOLEAN fErase )
 		if( bLoopNum != 10 )
 		{
 			bNum = bLoopNum;
-			swprintf( zTempString, L"%2d", bNum );
+			swprintf( zTempString, lengthof( zTempString ), L"%2d", bNum );
 		}
 		else
 		{
 			bNum = 0;
-			swprintf( zTempString, L"%2d", bNum );
+			swprintf( zTempString, lengthof( zTempString ), L"%2d", bNum );
 		}
 
 		if( !fErase )
