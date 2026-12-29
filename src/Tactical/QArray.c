@@ -5,7 +5,7 @@
 	#include "QArray.h"
 #endif
 
-BOOLEAN QuoteExp_HeadShotOnly[75] =
+BOOLEAN QuoteExp_HeadShotOnly[QUOTE_EXP_PROFILES] =
 {
 // this is for quote 33 (0=generic grossout, 1=headshot specific)
 /* 0	Barry  	*/	1,
@@ -87,7 +87,7 @@ BOOLEAN QuoteExp_HeadShotOnly[75] =
 };
 
 
-BOOLEAN QuoteExp_TeamSpecific[75] =
+BOOLEAN QuoteExp_TeamSpecific[QUOTE_EXP_PROFILES] =
 {
 // this is for quote 41 (0=refers to anyone, 1=team specific)
 /* 0	Barry  	*/	1,
@@ -170,7 +170,7 @@ BOOLEAN QuoteExp_TeamSpecific[75] =
 
 
 
-BOOLEAN QuoteExp_GenderCode[75] =
+BOOLEAN QuoteExp_GenderCode[QUOTE_EXP_PROFILES] =
 {
 // this is for quote 58 (0=male, 1=female, 2=either)
 /* 0	Barry  	*/      0,
@@ -253,7 +253,7 @@ BOOLEAN QuoteExp_GenderCode[75] =
 
 
 
-BOOLEAN QuoteExp_GotGunOrUsedGun[75] =
+BOOLEAN QuoteExp_GotGunOrUsedGun[QUOTE_EXP_PROFILES] =
 {
 // this is to indicate whether they have quote 61 or 62
 /* 0	Barry	*/	62,
@@ -336,7 +336,7 @@ BOOLEAN QuoteExp_GotGunOrUsedGun[75] =
 
 
 
-BOOLEAN QuoteExp_PassingDislike[75] =
+BOOLEAN QuoteExp_PassingDislike[QUOTE_EXP_PROFILES] =
 {
 // this is to indicate what kind of quote 45 (if any) mercs have
 /* 0	Barry	*/	2,
@@ -418,7 +418,7 @@ BOOLEAN QuoteExp_PassingDislike[75] =
 };
 
 
-BOOLEAN QuoteExp_WitnessDeidrannaDeath[73] =
+BOOLEAN QuoteExp_WitnessDeidrannaDeath[QUOTE_EXP_PROFILES] =
 {
 // this is to indicate what kind of quote 37,
 // (Killed Deidranna) quote mercs have, 0 means
@@ -503,7 +503,7 @@ BOOLEAN QuoteExp_WitnessDeidrannaDeath[73] =
 
 
 
-BOOLEAN QuoteExp_WitnessQueenBugDeath[73] =
+BOOLEAN QuoteExp_WitnessQueenBugDeath[QUOTE_EXP_PROFILES] =
 {
 // this is to indicate what kind of quote 38,
 // (Killed Queen Bug) quote mercs have, 0 means
