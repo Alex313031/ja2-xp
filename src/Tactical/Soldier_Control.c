@@ -8163,6 +8163,11 @@ void EVENT_SoldierBeginGiveItem( SOLDIERTYPE *pSoldier )
 		UnSetEngagedInConvFromPCAction( pSoldier );
 
 		MemFree( pSoldier->pTempObject );
+		pSoldier->pTempObject = NULL;
+
+		// OK, disengage buddy
+		pSoldier->uiStatusFlags &= (~SOLDIER_ENGAGEDINACTION );
+		MercPtrs[ pSoldier->uiPendingActionData4 ]->uiStatusFlags &= (~SOLDIER_ENGAGEDINACTION );
 	}
 }
 

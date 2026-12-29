@@ -3944,6 +3944,19 @@ Changed because if the player gave 1 item from a pile, the rest of the items in 
 			InitiateConversation( pTSoldier, pSoldier, APPROACH_GIVINGITEM, (uintptr_t)&TempObject );
 		}
 	}
+	else
+	{
+		// The target has left during the animation. An item out of the inventory is still there, drop others
+		UnSetEngagedInConvFromPCAction( pSoldier );
+
+		if ( bInvPos == NO_SLOT )
+		{
+			AddItemToPool( pSoldier->sGridNo, &TempObject, 1, pSoldier->bLevel, 0 , -1 );
+			ScreenMsg( FONT_MCOLOR_LTYELLOW, MSG_INTERFACE, TacticalStr[ ITEM_HAS_BEEN_PLACED_ON_GROUND_STR ], ShortItemNames[ usItemNum ] );		
+		}
+
+		pTSoldier = MercPtrs[ ubTargetMercID ];
+	}
 
 	// OK, disengage buddy
 	pSoldier->uiStatusFlags &= (~SOLDIER_ENGAGEDINACTION );
