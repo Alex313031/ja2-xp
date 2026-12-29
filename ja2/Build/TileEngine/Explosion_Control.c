@@ -3164,7 +3164,8 @@ BOOLEAN SaveExplosionTableToSaveGameFile( HWFILE hFile )
 
 
 	//Write the number of explosion queues
-	FileWrite( hFile, &gubElementsOnExplosionQueue, sizeof( UINT32 ), &uiNumBytesWritten );
+	uiExplosionCount = gubElementsOnExplosionQueue;
+	FileWrite( hFile, &uiExplosionCount, sizeof( UINT32 ), &uiNumBytesWritten );
 	if( uiNumBytesWritten != sizeof( UINT32 ) )
 	{
 		FileClose( hFile );
@@ -3245,11 +3246,12 @@ BOOLEAN LoadExplosionTableFromSavedGameFile( HWFILE hFile )
 	memset( gExplosionQueue, 0, sizeof( ExplosionQueueElement ) * MAX_BOMB_QUEUE );
 
 	//Read the number of explosions queue's
-	FileRead( hFile, &gubElementsOnExplosionQueue, sizeof( UINT32 ), &uiNumBytesRead );
+	FileRead( hFile, &uiExplosionCount, sizeof( UINT32 ), &uiNumBytesRead );
 	if( uiNumBytesRead != sizeof( UINT32 ) )
 	{
 		return( FALSE );
 	}
+	gubElementsOnExplosionQueue = (UINT8)uiExplosionCount;
 
 
 	//loop through read all the active explosions fro the file
