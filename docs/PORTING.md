@@ -107,6 +107,9 @@ Without the following replacements mercs would freeze or assertions fail, becaus
 | Code 442 in the animation script for fence jumps, code 772 in the three rifle scripts. They release the merc at the end | `InsertAnimationCode` (`Tactical/Animation_Control.c`) adds them after loading |
 | Scripts for doors, containers and lock picking while crouched, sneaking backwards, jumping over a person, refuelling, attaching a can, a cowering civilian being hit | `gDemoMissingScripts`, copied from the full game |
 | Graphics for the drunk idle animation and the crowbar attack | The "hurt" idle animation, the punch |
+| Graphic for firing a mortar with a normal or stocky male body | The one for the big male body |
+| Pictures of 37 items that only cheats can create | The first picture of `P1ITEMS`, see `ReplaceMissingItemPictures` and `LoadTileGraphicForItem` (`Tactical/Interface_Items.c`) |
+| Two highlighted pictures of the "Done" button in the money window | The normal ones, like on the map screen |
 | Graphics for shock waves, tear gas and mustard gas | Similar ones, `gzDemoTileReplacements` (`TileEngine/Tile_Cache.c`) |
 | `explosion 10.wav`, `explosion 12.wav`, `air escaping.wav` | `EXPLOSION_1` for blasts, `SMALL_EXPLODE_1` for gas |
 | Maps of the "Meanwhile" scenes | The scenes are never scheduled |

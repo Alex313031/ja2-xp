@@ -17,6 +17,15 @@ Paths are relative to `ja2/Build/`, `SGP/` means `Standard_Gaming_Platform/`.
 | `Tactical/Soldier_Ani.c`, animation code 762 | If the trigger was gone when the enemy pressed it, `SetOffPanicBombs` wrote to `sPanicTriggerGridNo[ -1 ]` | Not called without a trigger |
 | `TacticalAI/AIUtils.c`, `GuySawEnemyThisTurnOrBefore` | The loop included the planning team, whose soldiers are outside of `bOppList` | Loop ends with the last real team |
 | `Tactical/Weapons.c`, `CalcChanceToHitGun` | Missing parentheses: when shooting at a tile without a target, `gbPublicOpplist` was read with the index `NOBODY` | Parentheses |
+| `Tactical/Soldier_Control.c`, `ReLoadSoldierAnimationDueToHandItemChange` | When a weapon in the hand was replaced by something else, for example TNT, the number of the new item was used as index of `Weapon`, which only has 70 entries | Only weapons are looked up, everything else ends burst mode |
+| `Tactical/DisplayCover.c`, `DisplayRangeToTarget` | The same with a grenade in the hand | Same check |
+| `Tactical/Weapons.c`, `ReloadWeapon` (cheat key) | The same with any item in the hand. The magazine size came from random memory | Same check |
+| `Tactical/Points.c`, `GetAPsToAutoReload` | With two pistols and no magazine for the first one, `inv[ -1 ]` was read | Tested first |
+| `Tactical/Handle_Items.c`, `HandleItem`, search for a detonator | The number of the item was used as index of the 19 inventory slots | The hand slot is used |
+| `TileEngine/Explosion_Control.c`, `ExplosiveDamageGridNo` | A list of pointers was copied with the size of the structures they point to, which read far past its end | Size of a pointer |
+| `TileEngine/Explosion_Control.c`, `InternalIgniteExplosion` | A grenade that explodes high above a roof got level 2, but there are only 0 (ground) and 1 (roof). Gas then wrote outside of `ubExtFlags` | Limited to 1, so such an explosion now also reaches people on the roof |
+| `TileEngine/tiledef.c`, `GetTileType`, `GetWallOrientation`, `TileEngine/lighting.c`, `LightHideWall` | Smoke and explosions lie in the same list as the walls, but have tile numbers from 36000. `gTileDatabase` was read far past its end, for example when an explosion damaged a wall next to another one | They count as "no wall" |
+| `TileEngine/worlddef.c`, `InitializeWorld` | A merc who dies gets the grid number `NOWHERE` (25601), but the map only has 25600 tiles. The mouse handling and other code still looked up the tile, so the game could crash after a death | The map has an empty tile for `NOWHERE` |
 | `Laptop/personnel.c`, three loops over the player's mercs | The end of the loop came from the team of the current soldier. After the last merc it went on with the enemies and then past the end of `Menptr` | The end is the last player merc |
 | `Laptop/laptop.c`, `gfWWWaitSubSitesVisitedFlags` | No entries for the page "site not found" and for the shipments of Bobby Ray, and index -1 for the empty browser. The variables next to the table were overwritten | Table covers all pages, no access for the empty browser |
 | `SGP/sgp.c`, `SGP/DEBUG.C`, end of the program | `SGPExit` ran through `atexit`. By then the graphics driver may have shut down already, which crashed when quitting and hid the text of failed assertions | Called before `main` returns or `exit` is called |
@@ -25,6 +34,7 @@ Paths are relative to `ja2/Build/`, `SGP/` means `Standard_Gaming_Platform/`.
 | `SGP/vobject_blitters.c`, `Blt8BPPDataTo16BPPBufferOutlineShadowClip` | With clipping at the top a pixel value was used as run length | All blitters share one decoder now, it skips correctly |
 | `SGP/vobject_blitters.c`, `Blt8BPPDataTo16BPPBufferTransShadowZNBObscuredClip` | Line flag used without a start value | Set from the first line |
 | `TileEngine/renderworld.c`, blitters for wide objects | The table with the Z values per strip was read past its end | Stop at the last strip |
+| `SGP/Container.c`, `RemfromList` | Copied one element too many, which was read behind the list when it was full | Right size |
 | `SGP/LibraryDataBase.c`, `OpenFileFromLibrary` | The list of open files grew by a number of bytes instead of elements, the new part was not cleared | Correct size, new part cleared |
 | `SGP/LibraryDataBase.c`, `InitializeLibrary`, `GetLibraryFileTime` | Memory and file handles were lost after errors | Release them |
 | `SGP/FileMan.c` `FilePrintf`, `SGP/Debug.c` `String`, assert texts | Long texts were written past the end of the buffers | Limited to the buffer size |
@@ -46,6 +56,8 @@ Paths are relative to `ja2/Build/`, `SGP/` means `Standard_Gaming_Platform/`.
 | Where | Symptom and cause | Fix |
 |---|---|---|
 | `Tactical/Soldier_Control.c`, `EVENT_InitNewSoldierAnim` | The soldier was locked for the new animation before its graphic was loaded. If that failed he stayed locked and could not be used any more | Lock and old graphic are restored |
+| `Tactical/Soldier_Control.c`, `TurnSoldier` | When a soldier was told to shoot while still in the animation for being hit, the weapon was not raised. The shot waited forever and blocked the game | The weapon is raised after the animation |
+| `Tactical/Handle_Items.c`, `HandleItem` | The same with rocket launchers, blades, fists and thrown items: the attack was counted, but its animation never started | Such an attack is refused until the soldier can move again |
 | `Tactical/Soldier_Control.c`, `EVENT_SoldierBeginPunchAttack` | If the target had left, or the animation did not start, the attack never ended and the game waited forever | The attack is ended |
 | `SGP/video.c`, screen updates | DirectDraw calls were repeated until they succeeded, also for errors that never end | No DirectDraw, rectangles are clipped |
 
