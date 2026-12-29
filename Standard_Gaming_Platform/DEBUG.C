@@ -359,7 +359,7 @@ void DbgMessageReal(UINT16 uiTopicId, UINT8 uiCommand, UINT8 uiDebugLevel, CHAR 
 //add _NO_DEBUG_TXT to your SGP preprocessor definitions to avoid this f**king huge file from 
 //slowly growing behind the scenes!!!!
 #ifndef _NO_DEBUG_TXT
-		if ((OutFile = fopen(gpcDebugLogFileName, "a+t")) != NULL)
+		if ((OutFile = RealFileOpen(gpcDebugLogFileName, "a+t")) != NULL)
 		{ 
 			fprintf(OutFile, "%s\n", strMessage);
 			fclose(OutFile);
@@ -409,7 +409,7 @@ void DbgFailedAssertion( BOOLEAN fExpression, char *szFile, int nLine )
 
 	if ( fExpression == FALSE )
 	{
-		if ((OutFile = fopen(gpcDebugLogFileName, "a+t")) != NULL)
+		if ((OutFile = RealFileOpen(gpcDebugLogFileName, "a+t")) != NULL)
 		{ 
 		  fprintf(OutFile, "Assertion Failed at:\n    line %i\n    %s\n", nLine, szFile);
 	    fclose(OutFile);
@@ -466,7 +466,7 @@ void			_DebugMessage(UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile)
 #ifndef _NO_DEBUG_TXT
 	if (gfRecordToFile)
 	{
-		if ((DebugFile = fopen( gpcDebugLogFileName, "a+t" )) != NULL)
+		if ((DebugFile = RealFileOpen( gpcDebugLogFileName, "a+t" )) != NULL)
 		{
 			fputs( ubOutputString, DebugFile );
 			fclose( DebugFile );
@@ -509,7 +509,7 @@ void _FailMessage( UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile )
 #ifndef _NO_DEBUG_TXT
 	if (gfRecordToFile)
 	{
-		if ((DebugFile = fopen( gpcDebugLogFileName, "a+t" )) != NULL)
+		if ((DebugFile = RealFileOpen( gpcDebugLogFileName, "a+t" )) != NULL)
 		{
 			fputs( ubOutputString, DebugFile );
 			fclose( DebugFile );
@@ -584,7 +584,7 @@ void _FailMessage(UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile)
 #ifndef _NO_DEBUG_TXT
 	if (gfRecordToFile)
 	{
-		if ((DebugFile = fopen( gpcDebugLogFileName, "a+t" )) != NULL)
+		if ((DebugFile = RealFileOpen( gpcDebugLogFileName, "a+t" )) != NULL)
 		{
 			fputs( ubOutputString, DebugFile );
 			if( pString )

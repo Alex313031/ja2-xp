@@ -516,13 +516,13 @@ void EndLoadScreen( )
 	ScreenMsg( FONT_YELLOW, MSG_TESTVERSION, str );
 	if( fStartNewFile )
 	{ //start new file
-		fp = fopen( "TimeResults.txt", "w" );
+		fp = RealFileOpen( "TimeResults.txt", "w" );
 		ScreenMsg( FONT_YELLOW, MSG_TESTVERSION, L"See JA2\\Data\\TimeResults.txt for more detailed timings." );
 		fStartNewFile = FALSE;
 	}
 	else
 	{ //append to end of file
-		fp = fopen( "TimeResults.txt", "a" );
+		fp = RealFileOpen( "TimeResults.txt", "a" );
 
 		if ( fp )
 		{

@@ -3968,7 +3968,7 @@ void LogStrategicMsg( UINT8 *str, ... )
 
 	FILE *fp;
 
-	fp = fopen( "Strategic Decisions.txt", "a" );
+	fp = RealFileOpen( "Strategic Decisions.txt", "a" );
 	if( !fp )
 		return;
 
@@ -3997,7 +3997,7 @@ void LogStrategicEvent( UINT8 *str, ... )
 
 	FILE *fp;
 
-	fp = fopen( "Strategic Decisions.txt", "a" );
+	fp = RealFileOpen( "Strategic Decisions.txt", "a" );
 	if( !fp )
 		return;
 
@@ -4024,7 +4024,7 @@ void LogStrategicEvent( UINT8 *str, ... )
 void ClearStrategicLog()
 {
 	FILE *fp;
-	fp = fopen( "Strategic Decisions.txt", "w" );
+	fp = RealFileOpen( "Strategic Decisions.txt", "w" );
 	if( !fp )
 		return;
 

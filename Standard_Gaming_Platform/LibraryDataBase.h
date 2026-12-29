@@ -49,7 +49,6 @@ typedef struct
 #endif
 
 extern LibraryInitHeader gGameLibaries[];
-extern	CHAR8	gzCdDirectory[ SGPFILENAME_LEN ];
 
 
 #define		REAL_LIBRARY_FILE	"RealFiles.slf"
@@ -57,7 +56,8 @@ extern	CHAR8	gzCdDirectory[ SGPFILENAME_LEN ];
 typedef struct	
 {
 	UINT32	uiFileID;						// id of the file ( they start at 1 )
-	HANDLE	hRealFileHandle;		// if the file is a Real File, this its handle
+	STR			pFileName;					// needed to get the time of the file
+	FILE	*hRealFileHandle;		// if the file is a Real File, this its handle
 } RealFileOpenStruct;
 
 
@@ -83,7 +83,7 @@ typedef struct
 typedef struct
 {
 	STR			sLibraryPath;
-	HANDLE	hLibraryHandle;
+	FILE	*hLibraryHandle;
 	UINT16	usNumberOfEntries;
 	BOOLEAN	fLibraryOpen;
 //	BOOLEAN	fAnotherFileAlreadyOpenedLibrary;				//this variable is set when a file is opened from the library and reset when the file is close.  No 2 files can have access to the library at 1 time.
@@ -154,6 +154,8 @@ typedef struct
 	INT32		iReserved;
 } LIBHEADER;
 
+CASSERT( LIBHEADER, sizeof( LIBHEADER ) == 532 );
+
 
 typedef struct 
 {
@@ -165,6 +167,8 @@ typedef struct
 	FILETIME	sFileTime;
 	UINT16	usReserved2;
 } DIRENTRY;
+
+CASSERT( DIRENTRY, sizeof( DIRENTRY ) == 280 );
 
 
 
@@ -181,15 +185,14 @@ extern DatabaseManagerHeaderStruct gFileDataBase;
 //Function Prototypes
 
 BOOLEAN CheckForLibraryExistence( STR pLibraryName );
-BOOLEAN InitializeLibrary( STR pLibraryName, LibraryHeaderStruct *pLibheader, BOOLEAN fCanBeOnCDrom );
+BOOLEAN InitializeLibrary( STR pLibraryName, LibraryHeaderStruct *pLibheader );
 
 BOOLEAN InitializeFileDatabase( );
-BOOLEAN ReopenCDLibraries(void);
 BOOLEAN ShutDownFileDatabase( );
 BOOLEAN CheckIfFileExistInLibrary( STR pFileName );
 INT16 GetLibraryIDFromFileName( STR pFileName );
 HWFILE OpenFileFromLibrary( STR pName );
-HWFILE CreateRealFileHandle( HANDLE hFile );
+HWFILE CreateRealFileHandle( FILE *hFile, STR pFileName );
 BOOLEAN CloseLibraryFile( INT16 sLibraryID, UINT32 uiFileID );
 BOOLEAN GetLibraryAndFileIDFromLibraryFileHandle( HWFILE hlibFile, INT16 *pLibraryID, UINT32 *pFileNum );
 BOOLEAN LoadDataFromLibrary( INT16 sLibraryID, UINT32 uiFileIndex, PTR pData, UINT32 uiBytesToRead, UINT32 *pBytesRead );

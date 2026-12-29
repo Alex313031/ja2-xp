@@ -19,6 +19,7 @@
 //
 //**************************************************************************
 
+#include <stdio.h>
 #include "Types.h"
 
 
@@ -57,6 +58,17 @@
 
 
 
+// Values of Win32
+#define FILE_ATTRIBUTE_READONLY				0x0001
+#define FILE_ATTRIBUTE_HIDDEN					0x0002
+#define FILE_ATTRIBUTE_SYSTEM					0x0004
+#define FILE_ATTRIBUTE_DIRECTORY			0x0010
+#define FILE_ATTRIBUTE_ARCHIVE				0x0020
+#define FILE_ATTRIBUTE_NORMAL					0x0080
+#define FILE_ATTRIBUTE_TEMPORARY			0x0100
+#define FILE_ATTRIBUTE_COMPRESSED			0x0800
+#define FILE_ATTRIBUTE_OFFLINE				0x1000
+
 //File Attributes settings
 #define FILE_ATTRIBUTES_ARCHIVE				FILE_ATTRIBUTE_ARCHIVE 
 #define FILE_ATTRIBUTES_HIDDEN				FILE_ATTRIBUTE_HIDDEN 
@@ -94,7 +106,7 @@ extern BOOLEAN	FileRead( HWFILE hFile, PTR pDest, UINT32 uiBytesToRead, UINT32 *
 extern BOOLEAN	FileWrite( HWFILE hFile, PTR pDest, UINT32 uiBytesToWrite, UINT32 *puiBytesWritten );
 extern BOOLEAN	FileLoad( STR filename, PTR pDest, UINT32 uiBytesToRead, UINT32 *puiBytesRead );
 
-extern BOOLEAN	_cdecl FilePrintf( HWFILE, UINT8 *Str, ... );
+extern BOOLEAN	FilePrintf( HWFILE, UINT8 *Str, ... );
 
 extern BOOLEAN	FileSeek( HWFILE, UINT32 uiDistance, UINT8 uiHow );
 extern INT32	FileGetPos( HWFILE );
@@ -156,16 +168,12 @@ BOOLEAN FileIsOlderThanFile(CHAR8 *pcFileName1, CHAR8 *pcFileName2, UINT32 ulNum
 //	Pass in the Fileman file handle of an OPEN file and it will return..
 //		if its a Real File, the return will be the handle of the REAL file
 //		if its a LIBRARY file, the return will be the handle of the LIBRARY
-HANDLE	GetRealFileHandleFromFileManFileHandle( HWFILE hFile );
-
-BOOLEAN AddSubdirectoryToPath(CHAR8 *pDirectory);
+FILE	*GetRealFileHandleFromFileManFileHandle( HWFILE hFile );
 
 
 //Gets the amount of free space on the hard drive that the main executeablt is runnning from
 UINT32		GetFreeSpaceOnHardDriveWhereGameIsRunningFrom( );
 
-//Gets the free hard drive space from the drive letter passed in.  It has to be the root dir.  ( eg. c:\ )
-UINT32		GetFreeSpaceOnHardDrive( STR pzDriveLetter );
 
 
 #ifdef __cplusplus

@@ -1884,7 +1884,7 @@ void CreateGlobalSummary()
 	if( !SetFileManCurrentDirectory( Dir ) )
 		AssertMsg( 0, "Can't set to new directory, JA2\\DevInfo for summary information." );
 	//Generate a simple readme file.
-	fp = fopen( "readme.txt", "w" );
+	fp = RealFileOpen( "readme.txt", "w" );
 	Assert( fp );
 	fprintf( fp, "%s\n%s\n", "This information is used in conjunction with the editor.",
 		"This directory or it's contents shouldn't be included with final release." );
@@ -2414,7 +2414,7 @@ void GenerateSummaryList()
 		if( !SetFileManCurrentDirectory( Dir ) )
 			AssertMsg( 0, "Can't set to new directory, JA2\\DevInfo for summary information." );
 		//Generate a simple readme file.
-		fp = fopen( "readme.txt", "w" );
+		fp = RealFileOpen( "readme.txt", "w" );
 		Assert( fp );
 		fprintf( fp, "%s\n%s\n", "This information is used in conjunction with the editor.",
 			"This directory or it's contents shouldn't be included with final release." );
@@ -2447,7 +2447,7 @@ void WriteSectorSummaryUpdate( UINT8 *puiFilename, UINT8 ubLevel, SUMMARYFILE *p
 	sprintf( ptr, ".sum" );
 
 	//write the summary information
-	fp = fopen( puiFilename, "wb" );
+	fp = RealFileOpen( puiFilename, "wb" );
 	Assert( fp );
 	fwrite( pSummaryFileInfo, 1, sizeof( SUMMARYFILE ), fp );
 	fclose( fp );
@@ -2524,7 +2524,7 @@ void LoadSummary( UINT8 *pSector, UINT8 ubLevel, FLOAT dMajorMapVersion )
 	}
 	strcat( filename, ".sum" );
 
-	fp = fopen( filename, "rb" );
+	fp = RealFileOpen( filename, "rb" );
 	if( !fp )
 	{
 		gusNumEntriesWithOutdatedOrNoSummaryInfo++;

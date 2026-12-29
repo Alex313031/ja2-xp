@@ -163,7 +163,7 @@ void WriteSTIFile( INT8 *pData, SGPPaletteEntry *pPalette, INT16 sWidth, INT16 s
 	// save file
 	//
 
-	pOutput = fopen( cOutputName, "wb" );
+	pOutput = RealFileOpen( cOutputName, "wb" );
 	if (pOutput == NULL )
 	{
 		return;

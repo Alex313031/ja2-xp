@@ -989,7 +989,7 @@ BOOLEAN LoadAnimationProfiles( )
 	ANIM_PROF_DIR			*pProfileDirs;
 	UINT32			uiBytesRead;
 
-//	pInput = fopen( ANIMPROFILEFILENAME, "rb" );
+//	pInput = RealFileOpen( ANIMPROFILEFILENAME, "rb" );
 	pInput = FileOpen( ANIMPROFILEFILENAME, FILE_ACCESS_READ, FALSE );
 
 	if ( !pInput )

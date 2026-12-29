@@ -1376,7 +1376,7 @@ void TestDumpStatChanges(void)
 
   // open output file
  	strcpy(zPrintFileName, "C:\\Temp\\StatChanges.TXT");
-  FDump = fopen(zPrintFileName, "wt");
+  FDump = RealFileOpen(zPrintFileName, "wt");
 
   if (FDump == NULL)
     return;

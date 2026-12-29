@@ -215,7 +215,7 @@ void LoadShadeTablesFromTextFile()
 	UINT8 str[10];
 	if( gfLoadShadeTablesFromTextFile )
 	{
-		fp = fopen( "ShadeTables.txt", "r" );
+		fp = RealFileOpen( "ShadeTables.txt", "r" );
 		Assert( fp );
 		if( fp )
 		{

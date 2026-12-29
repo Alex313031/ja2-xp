@@ -256,7 +256,7 @@ void DebugLOS( STR szOutput )
 {
 	FILE *		DebugFile;
 
-	if ((DebugFile = fopen( "losdebug.txt", "a+t" )) != NULL)
+	if ((DebugFile = RealFileOpen( "losdebug.txt", "a+t" )) != NULL)
 	{
 		fputs( szOutput, DebugFile );
 		fputs( "\n", DebugFile );
@@ -1694,7 +1694,7 @@ BOOLEAN SoldierToSoldierLineOfSightTimingTest( SOLDIERTYPE * pStartSoldier, SOLD
 		SoldierToSoldierLineOfSightTest( pStartSoldier, pEndSoldier, ubTileSightLimit, bAware );
 	}
 	uiEndTime = GetJA2Clock();
-	if ((OutFile = fopen("Timing.txt", "a+t")) != NULL)
+	if ((OutFile = RealFileOpen("Timing.txt", "a+t")) != NULL)
 	{ 
 	#ifdef _DEBUG
 		fprintf(OutFile, "DEBUG: " );

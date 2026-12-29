@@ -30,7 +30,7 @@ void InitEngineTilesets( )
 	UINT32		uiNumBytesRead;
 
 	//OPEN FILE
-//	hfile = fopen( "BINARYDATA\\JA2SET.DAT", "rb" );
+//	hfile = RealFileOpen( "BINARYDATA\\JA2SET.DAT", "rb" );
 	hfile = FileOpen( "BINARYDATA\\JA2SET.DAT", FILE_ACCESS_READ, FALSE );
 	if ( !hfile  )
 	{

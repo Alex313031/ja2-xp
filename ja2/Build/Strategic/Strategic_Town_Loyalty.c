@@ -1314,7 +1314,7 @@ void DumpDistancesBetweenTowns(void)
 
   // open output file
  	strcpy(zPrintFileName, "TownDistances.txt");
-  FDump = fopen(zPrintFileName, "wt");
+  FDump = RealFileOpen(zPrintFileName, "wt");
 
   if (FDump == NULL)
   {

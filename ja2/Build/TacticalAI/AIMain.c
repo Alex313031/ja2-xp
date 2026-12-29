@@ -98,7 +98,7 @@ void DebugAI( STR szOutput )
 	FILE *		DebugFile;
 
 	DebugMsg( TOPIC_JA2, DBG_LEVEL_3, szOutput );	
-	if ((DebugFile = fopen( "aidebug.txt", "a+t" )) != NULL)
+	if ((DebugFile = RealFileOpen( "aidebug.txt", "a+t" )) != NULL)
 	{
 		fputs( szOutput, DebugFile );
 		fputs( "\n", DebugFile );
@@ -128,7 +128,7 @@ BOOLEAN InitAI( void )
 
 #ifdef JA2TESTVERSION
 	// Clear the AI debug txt file to prevent it from getting huge
-	if ((DebugFile = fopen( "aidebug.txt", "w" )) != NULL)
+	if ((DebugFile = RealFileOpen( "aidebug.txt", "w" )) != NULL)
 	{
 		fputs( "\n", DebugFile );
 		fclose( DebugFile );

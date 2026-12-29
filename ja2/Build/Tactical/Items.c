@@ -5143,7 +5143,7 @@ void DumpItemsList( void )
 
   // open output file
  	strcpy(zPrintFileName, "ItemDump.txt");
-  FDump = fopen(zPrintFileName, "wt");
+  FDump = RealFileOpen(zPrintFileName, "wt");
 
   if (FDump == NULL)
     return;

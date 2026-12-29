@@ -1494,11 +1494,11 @@ void DumpVObjectInfoIntoFile( UINT8 *filename, BOOLEAN fAppend )
 
 	if( fAppend )
 	{
-		fp = fopen( filename, "a" );
+		fp = RealFileOpen( filename, "a" );
 	}
 	else
 	{
-		fp = fopen( filename, "w" );
+		fp = RealFileOpen( filename, "w" );
 	}
 	Assert( fp );
 

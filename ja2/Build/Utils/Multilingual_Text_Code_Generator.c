@@ -146,7 +146,7 @@ UINT32 CountDoubleByteStringsInFile( UINT8 *filename )
 	UINT32 uiNumStrings = 0;
 
 	//open file
-	fp = fopen( filename, "r" );
+	fp = RealFileOpen( filename, "r" );
 	if( !fp )
 	{
 		return 0;

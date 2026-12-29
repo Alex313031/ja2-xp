@@ -18,6 +18,8 @@
 	#endif
 #endif
 
+#include "RealFile.h"
+
 //NUMBER_OF_LIBRARIES
 #ifdef JA2
 	#include	"Ja2_Libs.c"
@@ -34,10 +36,6 @@
 
 //used when doing the binary search of the libraries
 INT16	gsCurrentLibrary = -1;
-
-
-//The location of the cdrom drive
-CHAR8	gzCdDirectory[ SGPFILENAME_LEN ];
 
 
 INT			CompareFileNames( CHAR8 **arg1, FileHeaderStruct **arg2 );
@@ -63,12 +61,6 @@ BOOLEAN InitializeFileDatabase( )
 	INT16			i;
 	UINT32		uiSize;
 	BOOLEAN		fLibraryInited = FALSE;
-
-#ifdef JA2
-	GetCDLocation( );
-#else
-	gzCdDirectory[ 0 ] = '.';
-#endif
 
 	//if all the libraries exist, set them up
 	gFileDataBase.usNumberOfLibraries = NUMBER_OF_LIBRARIES;
@@ -123,33 +115,6 @@ BOOLEAN InitializeFileDatabase( )
 }
 
 
-//*****************************************************************************************
-// ReopenCDLibraries
-// 
-// Closes all CD libraries, then reopens them. This function needs to be called when CDs
-// are changed.
-// 
-// Returns BOOLEAN            - TRUE, always
-// 
-// Created:  3/21/00 Derek Beland
-//*****************************************************************************************
-BOOLEAN ReopenCDLibraries(void)
-{
-INT16 i;
-
-	//Load up each library
-	for(i=0; i < NUMBER_OF_LIBRARIES; i++ )
-	{
-		if(gFileDataBase.pLibraries[ i ].fLibraryOpen && gGameLibaries[i].fOnCDrom)
-			CloseLibrary(i);
-
-		if(gGameLibaries[i].fOnCDrom)
-			OpenLibrary( i );
-	}
-
-	return(TRUE);
-}
-
 //************************************************************************
 //
 //	 ShutDownFileDatabase():  Call this function to close down the file
@@ -177,7 +142,8 @@ BOOLEAN ShutDownFileDatabase( )
 	for( sLoop1=0; sLoop1< gFileDataBase.RealFiles.iNumFilesOpen; sLoop1++)
 	{
 		FastDebugMsg( String("ShutDownFileDatabase( ):  ERROR:  real file id still exists, wasnt closed") );
-		CloseHandle( gFileDataBase.RealFiles.pRealFilesOpen[ sLoop1 ].hRealFileHandle );
+		if( gFileDataBase.RealFiles.pRealFilesOpen[ sLoop1 ].hRealFileHandle != NULL )
+			fclose( gFileDataBase.RealFiles.pRealFilesOpen[ sLoop1 ].hRealFileHandle );
 	}
 
 	//Free up the memory used for the real files array for the opened files
@@ -195,84 +161,40 @@ BOOLEAN ShutDownFileDatabase( )
 
 BOOLEAN CheckForLibraryExistence( STR pLibraryName )
 {
-	BOOLEAN fRetVal = FALSE;
-	HANDLE	hFile;
-
 	//try to opent the file, if we canm the library exists
-	hFile = CreateFile( pLibraryName, GENERIC_READ, 0, NULL, OPEN_EXISTING, FILE_FLAG_RANDOM_ACCESS, NULL );
-
-	//if the file was not opened
-	if( hFile == INVALID_HANDLE_VALUE )
-	{
-
-		//the file wasnt opened
-		fRetVal = FALSE;
-	}
-	else
-	{
-		CloseHandle( hFile );
-		fRetVal = TRUE;
-	}
-
-	return( fRetVal );
+	return( RealFileExists( pLibraryName ) );
 }
 
 
 
 
-BOOLEAN InitializeLibrary( STR pLibraryName, LibraryHeaderStruct *pLibHeader, BOOLEAN fCanBeOnCDrom )
+BOOLEAN InitializeLibrary( STR pLibraryName, LibraryHeaderStruct *pLibHeader )
 {
-	HANDLE	hFile;
+	FILE	*hFile;
 	UINT16	usNumEntries=0;
-	UINT32	uiNumBytesRead;
 	UINT32	uiLoop;
 	DIRENTRY DirEntry;
 	LIBHEADER	LibFileHeader;
 	UINT32	uiCount=0;	
-	CHAR8		zTempPath[ SGPFILENAME_LEN ];
 
 	//open the library for reading ( if it exists )
-	hFile = CreateFile( pLibraryName, GENERIC_READ, 0, NULL, OPEN_EXISTING, FILE_FLAG_RANDOM_ACCESS, NULL );
-	if( hFile == INVALID_HANDLE_VALUE )
+	hFile = RealFileOpen( pLibraryName, "r" );
+	if( hFile == NULL )
 	{
-		//if it failed finding the file on the hard drive, and the file can be on the cdrom
-		if( fCanBeOnCDrom )
-		{
-			// Add the path of the cdrom to the path of the library file
-			sprintf( zTempPath, "%s%s", gzCdDirectory, pLibraryName );
-
-			//look on the cdrom
-			hFile = CreateFile( zTempPath, GENERIC_READ, 0, NULL, OPEN_EXISTING, FILE_FLAG_RANDOM_ACCESS, NULL );
-			if( hFile == INVALID_HANDLE_VALUE )
-			{
-				UINT32 uiLastError = GetLastError();
-				char zString[1024];
-				FormatMessage( FORMAT_MESSAGE_FROM_SYSTEM, 0, uiLastError, 0, zString, 1024, NULL);
-
-				return( FALSE );
-			}
-			else
-				FastDebugMsg( String("CD Library %s opened.", zTempPath));
-		}
-		else
-		{
-			//error opening the library
-			return(FALSE);
-		}
+		//error opening the library
+		return(FALSE);
 	}
 
 	// Read in the library header ( at the begining of the library )
-	if( !ReadFile( hFile, &LibFileHeader, sizeof( LIBHEADER ), &uiNumBytesRead, NULL ) )
-		return( FALSE );
-
-	if( uiNumBytesRead != sizeof( LIBHEADER ) )
+	if( fread( &LibFileHeader, 1, sizeof( LIBHEADER ), hFile ) != sizeof( LIBHEADER ) )
 	{
 		//Error Reading the file database header.
+		fclose( hFile );
 		return( FALSE );
 	}
 
 	//place the file pointer at the begining of the file headers ( they are at the end of the file )
-	SetFilePointer( hFile, -( LibFileHeader.iEntries * (INT32)sizeof(DIRENTRY) ), NULL, FILE_END );
+	fseek( hFile, -( LibFileHeader.iEntries * (INT32)sizeof(DIRENTRY) ), SEEK_END );
 
 	//loop through the library and determine the number of files that are FILE_OK
 	//ie.  so we dont load the old or deleted files
@@ -280,8 +202,11 @@ BOOLEAN InitializeLibrary( STR pLibraryName, LibraryHeaderStruct *pLibHeader, BO
 	for( uiLoop=0; uiLoop<(UINT32)LibFileHeader.iEntries; uiLoop++ )
 	{
 		//read in the file header
-		if( !ReadFile( hFile, &DirEntry, sizeof( DIRENTRY ), &uiNumBytesRead, NULL ) )
+		if( fread( &DirEntry, 1, sizeof( DIRENTRY ), hFile ) != sizeof( DIRENTRY ) )
+		{
+			fclose( hFile );
 			return( FALSE );
+		}
 
 		if( DirEntry.ubState == FILE_OK )
 			usNumEntries++;
@@ -297,22 +222,25 @@ BOOLEAN InitializeLibrary( STR pLibraryName, LibraryHeaderStruct *pLibHeader, BO
 
 
 	//place the file pointer at the begining of the file headers ( they are at the end of the file )
-	SetFilePointer( hFile, -( LibFileHeader.iEntries * (INT32)sizeof(DIRENTRY) ), NULL, FILE_END );
+	fseek( hFile, -( LibFileHeader.iEntries * (INT32)sizeof(DIRENTRY) ), SEEK_END );
 
 	//loop through all the entries
 	uiCount=0;
 	for( uiLoop=0; uiLoop<(UINT32)LibFileHeader.iEntries; uiLoop++ )
 	{
 		//read in the file header
-		if( !ReadFile( hFile, &DirEntry, sizeof( DIRENTRY ), &uiNumBytesRead, NULL ) )
+		if( fread( &DirEntry, 1, sizeof( DIRENTRY ), hFile ) != sizeof( DIRENTRY ) )
+		{
+			fclose( hFile );
 			return( FALSE );
+		}
 
 
 		if( DirEntry.ubState == FILE_OK )
 		{
 			//Check to see if the file is not longer then it should be
 			if( ( strlen( DirEntry.sFileName ) + 1 ) >= FILENAME_SIZE )
-				FastDebugMsg(String("\n*******InitializeLibrary():  Warning!:  '%s' from the library '%s' has name whose size (%d) is bigger then it should be (%s)", DirEntry.sFileName, pLibHeader->sLibraryPath, ( strlen( DirEntry.sFileName ) + 1 ), FILENAME_SIZE ) );
+				FastDebugMsg(String("\n*******InitializeLibrary():  Warning!:  '%s' from the library '%s' has name whose size (%d) is bigger then it should be (%d)", DirEntry.sFileName, pLibHeader->sLibraryPath, (int)( strlen( DirEntry.sFileName ) + 1 ), FILENAME_SIZE ) );
 
 
 			//allocate memory for the files name
@@ -400,7 +328,7 @@ BOOLEAN InitializeLibrary( STR pLibraryName, LibraryHeaderStruct *pLibHeader, BO
 BOOLEAN LoadDataFromLibrary( INT16 sLibraryID, UINT32 uiFileNum, PTR pData, UINT32 uiBytesToRead, UINT32 *pBytesRead )
 {
 	UINT32	uiOffsetInLibrary, uiLength;
-	HANDLE	hLibraryFile;
+	FILE	*hLibraryFile;
 	UINT32	uiNumBytesRead;
 	UINT32	uiCurPos;
 
@@ -413,7 +341,7 @@ BOOLEAN LoadDataFromLibrary( INT16 sLibraryID, UINT32 uiFileNum, PTR pData, UINT
 
 
 	//set the file pointer to the right location
-	SetFilePointer( hLibraryFile, ( uiOffsetInLibrary + uiCurPos ), NULL, FILE_BEGIN );
+	fseek( hLibraryFile, ( uiOffsetInLibrary + uiCurPos ), SEEK_SET );
 
 	//if we are trying to read more data then the size of the file, return an error
 	if( uiBytesToRead + uiCurPos > uiLength )
@@ -423,15 +351,10 @@ BOOLEAN LoadDataFromLibrary( INT16 sLibraryID, UINT32 uiFileNum, PTR pData, UINT
 	}
 
 	//get the data
-	if( !ReadFile( hLibraryFile, pData, uiBytesToRead, &uiNumBytesRead, NULL ) )
-		return( FALSE );
+	uiNumBytesRead = (UINT32)fread( pData, 1, uiBytesToRead, hLibraryFile );
 
 	if( uiBytesToRead != uiNumBytesRead )
 	{
-//		Gets the reason why the function failed
-//		UINT32 uiLastError = GetLastError();
-//		char zString[1024];
-//		FormatMessage( FORMAT_MESSAGE_FROM_SYSTEM, 0, uiLastError, 0, zString, 1024, NULL);
 
 		return( FALSE );
 	}
@@ -624,8 +547,6 @@ HWFILE OpenFileFromLibrary( STR pName )
 	UINT16						uiLoop1;
 	UINT32						uiFileNum=0;
 
-	UINT32						uiNewFilePosition=0;
-
 
 	//Check if the file can be contained from an open library ( the path to the file a library path )
 	sLibraryID = GetLibraryIDFromFileName( pName );
@@ -659,10 +580,13 @@ HWFILE OpenFileFromLibrary( STR pName )
 
 				//reallocate more space for the array
 				pOpenFiles = MemRealloc( gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles,
-								 gFileDataBase.pLibraries[ sLibraryID ].iSizeOfOpenFileArray + NUM_FILES_TO_ADD_AT_A_TIME );
+								 ( gFileDataBase.pLibraries[ sLibraryID ].iSizeOfOpenFileArray + NUM_FILES_TO_ADD_AT_A_TIME ) * sizeof( FileOpenStruct ) );
 
 				if( !pOpenFiles )
 					return( 0 );
+
+				//Clear out the new part of the array
+				memset( &pOpenFiles[ gFileDataBase.pLibraries[ sLibraryID ].iSizeOfOpenFileArray ], 0, NUM_FILES_TO_ADD_AT_A_TIME * sizeof( FileOpenStruct ) );
 
 				//increment the number of open files that we can have open
 				gFileDataBase.pLibraries[ sLibraryID ].iSizeOfOpenFileArray += NUM_FILES_TO_ADD_AT_A_TIME;
@@ -695,13 +619,10 @@ HWFILE OpenFileFromLibrary( STR pName )
 			gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ uiFileNum ].pFileHeader = pFileHeader;
 
 			//Save the current file position in the library
-			gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ uiFileNum ].uiActualPositionInLibrary = SetFilePointer( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, 0, NULL, FILE_CURRENT );
+			gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ uiFileNum ].uiActualPositionInLibrary = RealFileGetPos( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle );
 
 			//Set the file position in the library to the begining of the 'file' in the library
-			uiNewFilePosition = SetFilePointer( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ uiFileNum ].pFileHeader->uiFileOffset, NULL, FILE_BEGIN );
-
-			uiNewFilePosition = GetFileSize( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, NULL );
-
+			fseek( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ uiFileNum ].pFileHeader->uiFileOffset, SEEK_SET );
 		}
 		else
 		{
@@ -737,7 +658,7 @@ HWFILE CreateLibraryFileHandle( INT16 sLibraryID, UINT32 uiFileNum )
 }
 
 
-HWFILE CreateRealFileHandle( HANDLE hFile )
+HWFILE CreateRealFileHandle( FILE *hFile, STR pFileName )
 {
 	HWFILE hLibFile;
 	INT32	iLoop1;
@@ -779,6 +700,8 @@ HWFILE CreateRealFileHandle( HANDLE hFile )
 
 	gFileDataBase.RealFiles.pRealFilesOpen[ iLoop1 ].uiFileID = hLibFile;
 	gFileDataBase.RealFiles.pRealFilesOpen[ iLoop1 ].hRealFileHandle = hFile;
+	gFileDataBase.RealFiles.pRealFilesOpen[ iLoop1 ].pFileName = MemAlloc( strlen( pFileName ) + 1 );
+	strcpy( gFileDataBase.RealFiles.pRealFilesOpen[ iLoop1 ].pFileName, pFileName );
 
 	gFileDataBase.RealFiles.iNumFilesOpen++;
 
@@ -828,7 +751,7 @@ BOOLEAN CloseLibraryFile( INT16 sLibraryID, UINT32 uiFileID )
 			gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ uiFileID ].pFileHeader = NULL;
 
 			//reset the libraries file pointer to the positon it was in prior to opening the current file
-			SetFilePointer( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ uiFileID ].uiActualPositionInLibrary, NULL, FILE_CURRENT);
+			fseek( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ uiFileID ].uiActualPositionInLibrary, SEEK_SET );
 
 			//decrement the number of files that are open
 			gFileDataBase.pLibraries[ sLibraryID ].iNumFilesOpen--;
@@ -891,7 +814,7 @@ BOOLEAN OpenLibrary( INT16 sLibraryID )
 
 
 	//if we cant open the library
-	if( !InitializeLibrary( gGameLibaries[ sLibraryID ].sLibraryName, &gFileDataBase.pLibraries[ sLibraryID ], gGameLibaries[ sLibraryID ].fOnCDrom ) )
+	if( !InitializeLibrary( gGameLibaries[ sLibraryID ].sLibraryName, &gFileDataBase.pLibraries[ sLibraryID ] ) )
 		return( FALSE );
 
 	return( TRUE );
@@ -961,8 +884,8 @@ BOOLEAN CloseLibrary( INT16 sLibraryID )
 	//set that the library isnt open
 	gFileDataBase.pLibraries[ sLibraryID ].fLibraryOpen = FALSE;
 
-	//close the file ( note libraries are to be closed by the Windows close function )
-	CloseHandle( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle );
+	//close the file
+	fclose( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle );
 
 
 
@@ -993,17 +916,11 @@ BOOLEAN CheckIfFileIsAlreadyOpen( STR pFileName, INT16 sLibraryID )
 {
 	UINT16 usLoop1=0;
 
-	CHAR8 sName[ 60 ];
-	CHAR8 sPath[ 90 ];
-	CHAR8 sDrive[ 60 ];
-	CHAR8 sExt[ 6 ];
+	//The file name without the path
+	STR	pTempName = pFileName + strlen( pFileName );
 
-	CHAR8	sTempName[ 70 ];
-
-	_splitpath( pFileName, sDrive, sPath, sName, sExt);
-
-	strcpy( sTempName, sName );
-	strcat( sTempName, sExt );
+	while( pTempName > pFileName && pTempName[ -1 ] != '\\' && pTempName[ -1 ] != '/' && pTempName[ -1 ] != ':' )
+		pTempName--;
 
 	//loop through all the open files to see if 'new' file to open is already open
 	for( usLoop1=1; usLoop1 < gFileDataBase.pLibraries[ sLibraryID ].iSizeOfOpenFileArray ; usLoop1++ )
@@ -1012,7 +929,7 @@ BOOLEAN CheckIfFileIsAlreadyOpen( STR pFileName, INT16 sLibraryID )
 		if( gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ usLoop1].uiFileID != 0 )
 		{
 			//Check if the file already exists
-			if( _stricmp( sTempName, gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ usLoop1].pFileHeader->pFileName ) == 0 )
+			if( _stricmp( pTempName, gFileDataBase.pLibraries[ sLibraryID ].pOpenFiles[ usLoop1].pFileHeader->pFileName ) == 0 )
 				return( TRUE );
 		}
 	}
@@ -1037,11 +954,10 @@ BOOLEAN GetLibraryFileTime( INT16 sLibraryID, UINT32 uiFileNum, SGP_FILETIME	*pL
 
 	memset( pLastWriteTime, 0, sizeof( SGP_FILETIME ) );
 
-	SetFilePointer( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, 0, NULL, FILE_BEGIN );
+	fseek( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, 0, SEEK_SET );
 
 	// Read in the library header ( at the begining of the library )
-	if( !ReadFile( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, &LibFileHeader, sizeof( LIBHEADER ), &uiNumBytesRead, NULL ) )
-		return( FALSE );
+	uiNumBytesRead = (UINT32)fread( &LibFileHeader, 1, sizeof( LIBHEADER ), gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle );
 	if( uiNumBytesRead != sizeof( LIBHEADER ) )
 	{
 		//Error Reading the file database header.
@@ -1063,14 +979,14 @@ BOOLEAN GetLibraryFileTime( INT16 sLibraryID, UINT32 uiFileNum, SGP_FILETIME	*pL
 	iFilePos = -( LibFileHeader.iEntries * (INT32)sizeof(DIRENTRY) );
 
 	//set the file pointer to the right location
-	SetFilePointer( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, iFilePos, NULL, FILE_END );
+	fseek( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, iFilePos, SEEK_END );
 
 	// Read in the library header ( at the begining of the library )
-	if( !ReadFile( gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle, pAllEntries, ( sizeof( DIRENTRY ) * LibFileHeader.iEntries ), &uiNumBytesRead, NULL ) )
-		return( FALSE );
+	uiNumBytesRead = (UINT32)fread( pAllEntries, 1, ( sizeof( DIRENTRY ) * LibFileHeader.iEntries ), gFileDataBase.pLibraries[ sLibraryID ].hLibraryHandle );
 	if( uiNumBytesRead != ( sizeof( DIRENTRY ) * LibFileHeader.iEntries ) )
 	{
 		//Error Reading the file database header.
+		MemFree( pAllEntries );
 		return( FALSE );
 	}
 
@@ -1085,7 +1001,10 @@ BOOLEAN GetLibraryFileTime( INT16 sLibraryID, UINT32 uiFileNum, SGP_FILETIME	*pL
 	 if( ppDirEntry )
 		pDirEntry = ( DIRENTRY * ) ppDirEntry;
 	 else
+	 {
+		MemFree( pAllEntries );
 		return( FALSE );
+	 }
 
 	//Copy the dir entry time over to the passed in time
 	memcpy( pLastWriteTime, &pDirEntry->sFileTime, sizeof( SGP_FILETIME ) );

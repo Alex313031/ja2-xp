@@ -353,7 +353,7 @@ void BuildListFile( )
 	
 
 	//Verify the existance of the header text file.
-	infoFile = fopen( "ANITEST.DAT", "rb");
+	infoFile = RealFileOpen( "ANITEST.DAT", "rb");
 	if(!infoFile)
 	{
 		return;

@@ -1444,7 +1444,7 @@ void WriteMessageToFile( STR16 pString )
 
 	FILE *fp;
 	
-	fp = fopen( "DebugMessage.txt", "a" );
+	fp = RealFileOpen( "DebugMessage.txt", "a" );
 	
 	if( fp == NULL )
 	{

@@ -9,6 +9,7 @@ ja2_add_module(sgp
     DirectDraw_Calls.c
     English.c
     FileMan.c
+    RealFile.c
     Font.c
     himage.c
     impTGA.c

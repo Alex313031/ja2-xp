@@ -210,7 +210,7 @@ void ShutdownMemoryManager( void )
 			#ifdef JA2BETAVERSION
 			{
 				FILE *fp;
-				fp = fopen( "MemLeakInfo.txt", "a" );
+				fp = RealFileOpen( "MemLeakInfo.txt", "a" );
 				if( fp )
 				{
 					fprintf( fp, "\n\n" );
@@ -667,11 +667,11 @@ void DumpMemoryInfoIntoFile( UINT8 *filename, BOOLEAN fAppend )
 
 	if( fAppend )
 	{
-		fp = fopen( filename, "a" );
+		fp = RealFileOpen( filename, "a" );
 	}
 	else
 	{
-		fp = fopen( filename, "w" );
+		fp = RealFileOpen( filename, "w" );
 	}
 	Assert( fp );
 

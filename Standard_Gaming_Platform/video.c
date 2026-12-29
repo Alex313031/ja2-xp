@@ -1286,7 +1286,7 @@ void RefreshScreen(void *DummyVariable)
     //
 
     sprintf(FileName, "SCREEN%03d.TGA", guiPrintFrameBufferIndex++); 
-    if ((OutputFile = fopen(FileName, "wb")) != NULL)
+    if ((OutputFile = RealFileOpen(FileName, "wb")) != NULL)
     {
       fprintf(OutputFile, "%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c", 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x80, 0x02, 0xe0, 0x01, 0x10, 0);
 
@@ -2114,7 +2114,7 @@ void SnapshotSmall(void)
 
 //	sprintf( cFilename, "JA%5.5d.TGA", uiPicNum++ );
 	
-//	if( ( disk = fopen(cFilename, "wb"))==NULL )
+//	if( ( disk = RealFileOpen(cFilename, "wb"))==NULL )
 //		return;
 
 //	memset(&Header, 0, sizeof(TARGA_HEADER));
@@ -2225,7 +2225,7 @@ void RefreshMovieCache( )
 	{
 		sprintf( cFilename, "JA%5.5d.TGA", uiPicNum++ );
 
-		if( ( disk = fopen(cFilename, "wb"))==NULL )
+		if( ( disk = RealFileOpen(cFilename, "wb"))==NULL )
 			return;
 
 		memset(&Header, 0, sizeof(TARGA_HEADER));

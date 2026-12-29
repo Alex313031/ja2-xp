@@ -14,7 +14,7 @@ void AnimDbgMessage( CHAR8 *strMessage)
 {
   FILE      *OutFile;
 
-	if ((OutFile = fopen("AnimDebug.txt", "a+t")) != NULL)
+	if ((OutFile = RealFileOpen("AnimDebug.txt", "a+t")) != NULL)
 	{ 
 	  fprintf(OutFile, "%s\n", strMessage);
 		fclose(OutFile);
@@ -30,7 +30,7 @@ void PhysicsDbgMessage( CHAR8 *strMessage)
 {
   FILE      *OutFile;
 
-	if ((OutFile = fopen("PhysicsDebug.txt", "a+t")) != NULL)
+	if ((OutFile = RealFileOpen("PhysicsDebug.txt", "a+t")) != NULL)
 	{ 
 	  fprintf(OutFile, "%s\n", strMessage);
 		fclose(OutFile);
@@ -47,7 +47,7 @@ void AiDbgMessage( CHAR8 *strMessage)
 {
   FILE      *OutFile;
 
-	if ((OutFile = fopen("AiDebug.txt", "a+t")) != NULL)
+	if ((OutFile = RealFileOpen("AiDebug.txt", "a+t")) != NULL)
 	{ 
 	  fprintf(OutFile, "%s\n", strMessage);
 		fclose(OutFile);
@@ -61,7 +61,7 @@ void LiveMessage( CHAR8 *strMessage)
 {
   FILE      *OutFile;
 
-	if ((OutFile = fopen("Log.txt", "a+t")) != NULL)
+	if ((OutFile = RealFileOpen("Log.txt", "a+t")) != NULL)
 	{ 
 	  fprintf(OutFile, "%s\n", strMessage);
 		fclose(OutFile);
