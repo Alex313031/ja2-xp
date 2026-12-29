@@ -3446,7 +3446,7 @@ UINT32 MapScreenHandle(void)
 
 		fFirstTimeInMapScreen = FALSE;
 
-		if( gpCurrentTalkingFace != NULL )
+		if( gpCurrentTalkingFace != NULL && gpCurrentTalkingFace -> ubSoldierID != NOBODY )
 		{
 			// GO FROM GAMESCREEN TO MAPSCREEN
 			// REMOVE OLD UI

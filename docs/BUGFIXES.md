@@ -57,6 +57,7 @@ Paths are relative to `src/`.
 | `Tactical/Handle_Items.c`, `SoldierGiveItemFromAnimation` | An item was given to somebody who left during the animation, e.g. to a person who was walking. The game then used a soldier that was never set. An item without a place in the inventory was lost | The scene ends properly, such an item is dropped |
 | `Tactical/Soldier_Control.c`, `EVENT_SoldierBeginGiveItem` | The same before the animation, if somebody else stood there: the deleted item was used and deleted again when an enemy appeared, the mouse did not work any more for this merc, and the other person did nothing any more | Pointer and marks are cleared |
 | `Tactical/Overhead.c`, `EnterCombatMode` | When a sector is entered, nobody is selected yet. If an enemy was in view at once, e.g. at the end of the stairs, the game read behind the table of soldiers | Check for "nobody" |
+| `Strategic/MapScreen.c`, `MapScreenHandle` | When the map was opened while somebody spoke who is not here as a soldier, e.g. Skyrider, the game read behind the table of soldiers | Check for "nobody" |
 | Personality test (`Laptop/IMP_*.c`) | One character was measured through the address of a temporary value | Measure a proper string |
 | Texts of all languages except English, `gzLateLocalizedString` | The last text ("ceramic plates have been smashed") was missing, the game read past the table when a bullet destroyed them | Added |
 | `Utils/_DutchText.c`, `pPersonnelScreenStrings` | One text was missing, the ones behind it were wrong and the last one was outside of the table | Added |
