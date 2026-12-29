@@ -53,6 +53,7 @@ Paths are relative to `src/`.
 | `Tactical/QArray.c`, tables `QuoteExp_*` | The tables with special quotes had 73 or 75 entries, but are read with the number of any person of the team. When an escorted person (Skyrider, Maria, John, Mary) saw an old corpse the game read past the table | A place for each possible number. New entries are 0, which means no such quote |
 | `Tactical/Boxing.c`, `CheckOnBoxers` | If a boxer of Kingpin was not at his place any more, e.g. because he was dead, a soldier outside of the table was used | Check for "nobody" |
 | `TacticalAI/NPC.c`, `Converse` | Armand and Sergeant Krott take something out of a cabinet and give it to the player. If the player had emptied the cabinet before, the game ended | The gift is left out and the conversation goes on |
+| `Tactical/Interface_Panels.c`, `HandleMouseOverSoldierFaceForContMove` | Quick load with the inventory of a merc open: this merc was already deleted, the memory in front of the faces was changed | Check for the face |
 | Personality test (`Laptop/IMP_*.c`) | One character was measured through the address of a temporary value | Measure a proper string |
 | Texts of all languages except English, `gzLateLocalizedString` | The last text ("ceramic plates have been smashed") was missing, the game read past the table when a bullet destroyed them | Added |
 | `Utils/_DutchText.c`, `pPersonnelScreenStrings` | One text was missing, the ones behind it were wrong and the last one was outside of the table | Added |

@@ -2799,9 +2799,13 @@ void HandleMouseOverSoldierFaceForContMove( SOLDIERTYPE *pSoldier, BOOLEAN fOn )
 	{
 		// Remove 'cont' on face....
 		// Get face
-		pFace = &gFacesData[ pSoldier->iFaceIndex ];
+		// (the merc of the panel is already deleted when a game is loaded)
+		if ( pSoldier->iFaceIndex != -1 )
+		{
+			pFace = &gFacesData[ pSoldier->iFaceIndex ];
 		
-		pFace->fDisplayTextOver = FACE_ERASE_TEXT_OVER;
+			pFace->fDisplayTextOver = FACE_ERASE_TEXT_OVER;
+		}
 
 		// Erase path!
 		ErasePath( TRUE );
