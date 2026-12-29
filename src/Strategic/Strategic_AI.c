@@ -667,6 +667,10 @@ void ValidateWeights( INT32 iID )
 
 void ValidateGroup( GROUP *pGroup )
 {
+	if( !pGroup )
+	{ //The group has already arrived and became part of the garrison.
+		return;
+	}
 	if( !pGroup->ubSectorX || !pGroup->ubSectorY || pGroup->ubSectorX > 16 || pGroup->ubSectorY > 16 )
 	{
 		if( gTacticalStatus.uiFlags & LOADING_SAVED_GAME )

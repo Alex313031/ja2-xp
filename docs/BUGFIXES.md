@@ -65,6 +65,7 @@ Paths are relative to `src/`.
 | `Utils/_FrenchText.c`, `_ItalianText.c`, two texts about money for an NPC | Name and amount in the wrong order, the amount was used as address of a text | Right order |
 | `Utils/_GermanText.c`, "has been recruited" | Showed a number of a squad that is not passed | Right text |
 | `Utils/_PolishText.c`, militia training message | `%d% lojalności` read a parameter that does not exist | `%%` |
+| `Strategic/Strategic_AI.c`, `ValidateGroup` | When the queen sends soldiers from the palace to the palace itself, they join its garrison at once and the group is deleted. The next check then read the deleted group and crashed. It happened when the queen woke up while the palace had lost soldiers | Nothing is checked if there is no group any more |
 
 ## Hangs
 
