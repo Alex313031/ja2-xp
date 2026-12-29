@@ -1,8 +1,7 @@
 # Known issues of the original source
 
 These were found during the port and are **not** fixed, because they are not critical and
-fixing them could change the game. Paths are relative to `ja2/Build/`, `SGP/` means
-`Standard_Gaming_Platform/`.
+fixing them could change the game. Paths are relative to `src/`.
 
 ## Gameplay
 

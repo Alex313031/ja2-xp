@@ -3,13 +3,16 @@
 What was replaced to make the original source run on Linux, Windows and macOS, and why.
 See also [RENAMED_FILES.md](RENAMED_FILES.md), [DELETED_FILES.md](DELETED_FILES.md),
 [BUGFIXES.md](BUGFIXES.md) and [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
-Paths are relative to the main folder, `SGP/` means `Standard_Gaming_Platform/`.
+Paths of source files are relative to `src/`.
 
 ## Rules
 
 - The original code, its comments and its behaviour stay unless there is a reason listed here.
 - New platform code lives in the Standard Gaming Platform. The game itself only sees the old functions.
-- New files: `Compat`, `RealFile`, `SoundMixer`, `ETRLE_Blit.h` (SGP) and `StoredStructs` (`ja2/Build`).
+- New files: `Compat`, `RealFile`, `SoundMixer`, `ETRLE_Blit.h` (`SGP/`) and `StoredStructs`.
+- The source was moved from `ja2/Build/` and `Standard_Gaming_Platform/` to `src/` and `src/SGP/`. `readme.txt` and
+  `tools/import_*.py` still describe the original folders: one is part of the original release, the others are scripts
+  that were used once for the import.
 
 ## Compiler (`cmake/CompilerFlags.cmake`)
 
@@ -54,7 +57,7 @@ Tested by `tests/test_format.c`.
 
 ## Videos
 
-`ja2/Build/Utils/Cinematics.c` uses [libsmacker](../third_party/libsmacker) (LGPL 2.1 or later). The sound of a
+`Utils/Cinematics.c` uses [libsmacker](../third_party/libsmacker) (LGPL 2.1 or later). The sound of a
 video is loaded completely before it starts.
 
 ## Assembler
@@ -79,7 +82,7 @@ positions and clipping rectangles. This includes strange results of the original
 - Variables defined in headers were defined in every module, which only the Microsoft linker accepts. Now they are
   `extern` in the header and defined once.
 
-## Maps and saved games (`ja2/Build/StoredStructs.c`)
+## Maps and saved games (`StoredStructs.c`)
 
 Many files contain complete structures from memory. Their layout must be the one of 1999 on all systems.
 

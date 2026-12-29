@@ -23,7 +23,7 @@ Names as in the original. Paths starting with `SGP/` mean `Standard Gaming Platf
 ## Kept, but not compiled
 
 These were not part of the original project files either:
-`ja2/Build/Laptop/GunEmporium.c`, `ja2/Build/Utils/_TaiwaneseText.c`.
+`src/Laptop/GunEmporium.c`, `src/Utils/_TaiwaneseText.c`.
 
 `Ja2_Libs.c` and `Render_Z.c` are also not compiled on their own, but included by
 `LibraryDataBase.c` and `renderworld.c`.

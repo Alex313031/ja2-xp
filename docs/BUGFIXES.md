@@ -2,7 +2,7 @@
 
 Only critical bugs are fixed: crashes, hangs, memory errors, corrupt saves and blocked progress.
 Everything else that was found is listed in [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and still behaves like in 1999.
-Paths are relative to `ja2/Build/`, `SGP/` means `Standard_Gaming_Platform/`.
+Paths are relative to `src/`.
 
 ## Crashes and wrong memory access
 

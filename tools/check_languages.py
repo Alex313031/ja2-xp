@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-UTILS = Path(__file__).resolve().parent.parent / 'ja2/Build/Utils'
+UTILS = Path(__file__).resolve().parent.parent / 'src/Utils'
 LANGUAGES = ['Dutch', 'French', 'German', 'Italian', 'Polish', 'Russian']
 
 TOKEN = re.compile(r'''

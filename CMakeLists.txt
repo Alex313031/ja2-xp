@@ -51,15 +51,15 @@ target_compile_definitions(ja2_common INTERFACE
     $<$<BOOL:${JA2_EDITOR}>:JA2EDITOR>
 )
 target_include_directories(ja2_common INTERFACE
-    Standard_Gaming_Platform
-    ja2/Build
-    ja2/Build/TileEngine
-    ja2/Build/Tactical
-    ja2/Build/Utils
-    ja2/Build/TacticalAI
-    ja2/Build/Editor
-    ja2/Build/Strategic
-    ja2/Build/Laptop
+    src/SGP
+    src
+    src/TileEngine
+    src/Tactical
+    src/Utils
+    src/TacticalAI
+    src/Editor
+    src/Strategic
+    src/Laptop
 )
 
 # One object library per project file of the original source. The modules
@@ -73,22 +73,22 @@ function(ja2_add_module name)
     set(JA2_MODULES ${JA2_MODULES} ja2_${name} CACHE INTERNAL "")
 endfunction()
 
-add_subdirectory(Standard_Gaming_Platform)
-add_subdirectory(ja2/Build)
-add_subdirectory(ja2/Build/Tactical)
-add_subdirectory(ja2/Build/Strategic)
-add_subdirectory(ja2/Build/TileEngine)
-add_subdirectory(ja2/Build/Laptop)
-add_subdirectory(ja2/Build/Editor)
-add_subdirectory(ja2/Build/Utils)
-add_subdirectory(ja2/Build/TacticalAI)
+add_subdirectory(src/SGP)
+add_subdirectory(src)
+add_subdirectory(src/Tactical)
+add_subdirectory(src/Strategic)
+add_subdirectory(src/TileEngine)
+add_subdirectory(src/Laptop)
+add_subdirectory(src/Editor)
+add_subdirectory(src/Utils)
+add_subdirectory(src/TacticalAI)
 
 add_executable(ja2 WIN32)
 set_target_properties(ja2 PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 target_link_libraries(ja2 PRIVATE ${JA2_MODULES})
 if(WIN32)
     enable_language(RC)
-    target_sources(ja2 PRIVATE ja2/Build/Res/ja2.rc)   # icon and version
+    target_sources(ja2 PRIVATE src/Res/ja2.rc)   # icon and version
     target_link_libraries(ja2 PRIVATE SDL2::SDL2main)
 else()
     target_link_libraries(ja2 PRIVATE m)
