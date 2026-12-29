@@ -67,6 +67,7 @@ Paths are relative to `src/`.
 | `Utils/_PolishText.c`, militia training message | `%d% lojalności` read a parameter that does not exist | `%%` |
 | `Strategic/Strategic_AI.c`, `ValidateGroup` | When the queen sends soldiers from the palace to the palace itself, they join its garrison at once and the group is deleted. The next check then read the deleted group and crashed. It happened when the queen woke up while the palace had lost soldiers | Nothing is checked if there is no group any more |
 | `Strategic/Queen_Command.c`, `EnemyCapturesPlayerSoldier` | The robot can be captured together with three mercs, but the lists of places in the prisons only had three entries | A fourth entry, the same place as the third |
+| `Strategic/Auto_Resolve.c`, `RemoveAutoResolveInterface` | After an automatic battle against creatures the next sector was entered as if creatures were still attacking, but with none left. The game ended with an error | The attack is over after the battle |
 
 ## Hangs
 

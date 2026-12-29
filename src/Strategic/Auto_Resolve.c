@@ -2306,6 +2306,7 @@ void RemoveAutoResolveInterface( BOOLEAN fDeleteForGood )
 	{
 		gubNumCreaturesAttackingTown = 0;
 		gubSectorIDOfCreatureAttack = 0;
+		gubCreatureBattleCode = CREATURE_BATTLE_CODE_NONE;
 	}
 	//VtPauseSampling();
 }
