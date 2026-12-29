@@ -16,6 +16,18 @@ python3 tests/game/run.py full --datadir /path/to/game
 
 For the demo use the preset `linux-asan-demo` and `run.py demo`.
 
+The release build can be tested too, it only needs debug information (`-DJA2_DEMO=ON` for the demo):
+
+```
+cmake -G Ninja -B build/rel-full -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-g3
+cmake --build build/rel-full
+cmake --build build/rel-full --target ja2driver
+python3 tests/game/run.py full --build rel-full --datadir /path/to/game
+```
+
+Some functions do not exist on their own there. A test that calls one stops with a message of the debugger
+("unknown return type", "optimized out", "no symbol"), which is not a mistake of the game.
+
 | Command | Meaning |
 |---|---|
 | `run.py full --list` | Show all tests |

@@ -120,7 +120,9 @@ def time():
         screenshot('map_%d' % level)
     for what in 'Doctor Patient Repair Practise TrainTeammates BeTrainedByOther TrainMilitia'.split():
         for i in mercs():
-            check(not flag('CanCharacter%s(&%s)' % (what, merc(i))), 'the demo offers', what)
+            # the cast is for the release build, where the debugger does not know the type any more
+            can = '((unsigned char(*)(void*))CanCharacter%s)((void*)&%s)' % (what, merc(i))
+            check(not flag(can), 'the demo offers', what)
     for _ in range(4):
         pass_days(12)
         check(not on('MSG_BOX_SCREEN'), 'a box stays open')
