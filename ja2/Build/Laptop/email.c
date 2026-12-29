@@ -287,7 +287,7 @@ void PreviousRegionButtonCallback(GUI_BUTTON *btn,INT32 reason);
 void NextRegionButtonCallback(GUI_BUTTON *btn,INT32 reason);
 void SetUnNewMessages();
 INT32 DisplayEmailMessage(EmailPtr pMail);
-void AddDeleteRegionsToMessageRegion();
+void AddDeleteRegionsToMessageRegion( INT32 iViewerY );
 void DetermineNextPrevPageDisplay();
 void CreateDestroyNextPreviousRegions();
 void ReDraw();

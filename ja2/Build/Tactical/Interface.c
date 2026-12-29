@@ -544,11 +544,11 @@ void CreateCurrentTacticalPanelButtons( )
 	switch( gsCurInterfacePanel )
 	{
 		case SM_PANEL:
-			CreateSMPanelButtons( fInterfacePanelDirty );
+			CreateSMPanelButtons();
 			break;
 
 		case TEAM_PANEL:
-			CreateTEAMPanelButtons( fInterfacePanelDirty );
+			CreateTEAMPanelButtons();
 			break;
 	}
 
@@ -588,11 +588,11 @@ void RemoveCurrentTacticalPanelButtons( )
 	switch( gsCurInterfacePanel )
 	{
 		case SM_PANEL:
-			RemoveSMPanelButtons( fInterfacePanelDirty );
+			RemoveSMPanelButtons();
 			break;
 
 		case TEAM_PANEL:
-			RemoveTEAMPanelButtons( fInterfacePanelDirty );
+			RemoveTEAMPanelButtons();
 			break;
 	}
 }

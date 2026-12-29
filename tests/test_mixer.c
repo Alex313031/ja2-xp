@@ -17,6 +17,9 @@ static int iErrors = 0;
 PTR		MemAllocReal( UINT32 size, const char *pFile, INT32 iLine ) { (void)pFile; (void)iLine; return( malloc( size ) ); }
 void		MemFreeReal( PTR ptr, const char *pFile, INT32 iLine ) { (void)pFile; (void)iLine; free( ptr ); }
 UINT8		*String( const char *String, ... ) { return( (UINT8 *)String ); }
+#ifdef SGP_DEBUG
+void		_DebugMessage( UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile ) { (void)pString; (void)uiLineNum; (void)pSourceFile; }
+#endif
 
 static void Put( UINT8 **ppData, UINT32 uiValue, UINT32 uiBytes )
 {

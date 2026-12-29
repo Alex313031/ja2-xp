@@ -8416,9 +8416,9 @@ void HandleHighLightingOfLinesInTeamPanel( void )
 	RestoreBackgroundForContractGlowRegionList( );
 	RestoreBackgroundForSleepGlowRegionList( );
 
-	HighLightAssignLine((UINT16)giAssignHighLine );
-	HighLightDestLine((UINT16)giDestHighLine );
-	HighLightSleepLine((UINT16)giSleepHighLine );
+	HighLightAssignLine();
+	HighLightDestLine();
+	HighLightSleepLine();
 
 	// contracts?
 	if( giContractHighLine != -1 )

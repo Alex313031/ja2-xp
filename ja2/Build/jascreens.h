@@ -138,7 +138,7 @@ void SetDebugRenderHook( RENDER_HOOK pDebugRenderOverride, INT8 ubPage );
 void DisableFPSOverlay( BOOLEAN fEnable );
 
 void EnterTacticalScreen( );
-void LeaveTacticalScreen( );
+void LeaveTacticalScreen( UINT32 uiNewScreen );
 
 
 #endif

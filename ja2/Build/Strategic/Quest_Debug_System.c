@@ -1258,7 +1258,7 @@ void		GetUserInput()
 {
 	InputAtom Event;
 	POINT  MousePos;
-	UINT8	ubPanelMercShouldUse = WhichPanelShouldTalkingMercUse( giSelectedMercCurrentQuote );
+	UINT8	ubPanelMercShouldUse = WhichPanelShouldTalkingMercUse();
 
 
 	GetCursorPos(&MousePos);
@@ -3763,7 +3763,7 @@ void HandleQDSTalkingMerc()
 		//Call this function to enable or disable the flags in the faces struct ( without modifing the pause state )
 		SetTalkingMercPauseState( gfPauseTalkingMercPopup );
 
-		ubPanelMercShouldUse = WhichPanelShouldTalkingMercUse( giSelectedMercCurrentQuote );
+		ubPanelMercShouldUse = WhichPanelShouldTalkingMercUse();
 
 		//find out if the merc is talking
 		if( ubPanelMercShouldUse == QDS_REGULAR_PANEL )

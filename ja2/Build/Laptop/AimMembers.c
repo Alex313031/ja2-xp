@@ -3698,7 +3698,7 @@ BOOLEAN HandleCurrentVideoConfMode()
 
 
 				//display the popup telling the user when the just hired merc is going to land
-				DisplayPopUpBoxExplainingMercArrivalLocationAndTime( giIdOfLastHiredMerc );
+				DisplayPopUpBoxExplainingMercArrivalLocationAndTime();
 
 				//render the screen immediately to get rid of the pop down stuff
 				InitDeleteVideoConferencePopUp( );

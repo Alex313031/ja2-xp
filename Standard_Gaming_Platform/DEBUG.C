@@ -47,6 +47,7 @@
 	#endif
 #endif
 
+#include <SDL.h>
 #include "RealFile.h"
 
 #ifdef __cplusplus
@@ -65,6 +66,7 @@ INT32		giProfileCount;
 // debug-mode only function, it's used in release-mode as well! -- DB
  
 UINT8 gubAssertString[128];
+extern HVOBJECT	FontObjs[];
 
 #define MAX_MSG_LENGTH2 512
 UINT8		gbTmpDebugString[8][MAX_MSG_LENGTH2];
@@ -517,15 +519,13 @@ void _FailMessage( UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile )
 		}
 	}
 	
-#if 0
 	if( !FontObjs[0] )
 	{ //Font manager hasn't yet been initialized so use the windows error system
 		SGPsprintf( (CHAR8 *)gubErrorText, sizeof( gubErrorText ), "Assertion Failure -- Line %d in %s", uiLineNum, pSourceFile );
-		MessageBox( NULL, gubErrorText, "Jagged Alliance 2", MB_OK );
-		gfProgramIsRunning = FALSE;
-		return;
+		SDL_ShowSimpleMessageBox( SDL_MESSAGEBOX_ERROR, (CHAR8 *)gubErrorText, gubAssertString[0] ? (CHAR8 *)gubAssertString : (CHAR8 *)gubErrorText, NULL );
+		OutputDebugString( gubAssertString );
+		exit( 1 );
 	}
-#endif
 
 	//Kris:
 	//NASTY HACK, THE GAME IS GOING TO DIE ANYWAY, SO WHO CARES WHAT WE DO.

@@ -22,6 +22,10 @@ target_compile_options(ja2_flags INTERFACE
     -Werror=return-type
     -Werror=sizeof-pointer-div      # lengthof() of a pointer
     -Werror=sizeof-array-argument   # lengthof() of an array parameter
+
+    # Calls that do not match the called function, only Clang finds them. They
+    # work by luck on PCs, but not on the Web:
+    $<$<C_COMPILER_ID:Clang,AppleClang>:-Werror=deprecated-non-prototype>
 )
 
 option(JA2_SANITIZE "Build with address and undefined behaviour sanitizers" OFF)

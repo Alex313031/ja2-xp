@@ -281,7 +281,7 @@ BOOLEAN EnterBobbyRGuns()
 		gusCurWeaponIndex = (UINT8)giCurrentSubPage;
 */
 	//Draw menu bar
-	InitBobbyMenuBar( IC_GUN );
+	InitBobbyMenuBar();
 
 	// render once
 	RenderBobbyRGuns( );

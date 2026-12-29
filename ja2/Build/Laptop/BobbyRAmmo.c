@@ -17,7 +17,7 @@
 UINT32		guiAmmoBackground;
 UINT32		guiAmmoGrid;
 
-BOOLEAN DisplayAmmoInfo();
+BOOLEAN DisplayAmmoInfo( UINT16 usIndex, UINT16 usTextPosY, BOOLEAN fUsed, UINT16 usBobbyIndex );
 
 
 void GameInitBobbyRAmmo()
