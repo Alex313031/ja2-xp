@@ -22,6 +22,8 @@ ERRORS = re.compile(r'runtime error:|ERROR: AddressSanitizer|MESSAGEBOX:|Asserti
 # Bugs described in docs/KNOWN_ISSUES.md
 KNOWN = re.compile(r'src/(Tactical/Morale|TacticalAI/NPC)\.c:\d+:\d+: runtime error: index \d+ out of bounds for type .INT8 \[75\]')
 
+MEMORY_FOR_ONE_TEST = 1024 * 1024       # kB, game and gdb together needed up to 770 MB
+
 
 def tests(version):
     """All test functions in the scenario files: {name: (first line of its description, own setup)}"""
@@ -49,6 +51,12 @@ def find_errors(log):
                          for s in lines[i + 1:i + 25] if re.match(r'\s+#\d', s)]
                 result.append('\n'.join([line] + stack[:7]))
     return result
+
+
+def tests_at_once():
+    """One for each processor core, but only as many as fit into the free memory"""
+    free = re.search(r'MemAvailable:\s+(\d+) kB', Path('/proc/meminfo').read_text())
+    return max(1, min(os.cpu_count() or 1, int(free[1]) // MEMORY_FOR_ONE_TEST))
 
 
 class Runner:
@@ -132,7 +140,8 @@ def main():
     parser.add_argument('--fresh', action='store_true', help='make the starting saved game again')
     parser.add_argument('--seed', type=int, default=1, help='other random numbers')
     parser.add_argument('--timeout', type=int, default=1800, help='seconds for one test')
-    parser.add_argument('-j', type=int, default=3, help='tests at the same time')
+    parser.add_argument('-j', type=int, default=tests_at_once(),
+                        help='tests at the same time, here %(default)s because of the processor and the free memory')
     parser.add_argument('-v', '--verbose', action='store_true', help='show the output of all tests')
     options = parser.parse_args()
 

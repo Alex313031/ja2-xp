@@ -20,6 +20,7 @@ For the demo use the preset `linux-asan-demo` and `run.py demo`.
 |---|---|
 | `run.py full --list` | Show all tests |
 | `run.py full combat campaign.travel --datadir …` | Only one file or one test |
+| `run.py full -j 2 --datadir …` | Number of tests at the same time. Without it: one for each processor core, as long as there is 1 GB of free memory for each |
 | `run.py full --seed 2 --datadir …` | Other random numbers. Without it a test always runs in the same way |
 | `run.py full --proof --datadir …` | Checks the tests: all mistakes made on purpose must be found |
 
