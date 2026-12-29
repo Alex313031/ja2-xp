@@ -28,6 +28,21 @@ void SGPSleep( uint32_t uiMilliseconds )
 }
 
 
+static uint32_t guiRandomSeed = 1;
+
+void SGPsrand( unsigned int uiSeed )
+{
+	guiRandomSeed = uiSeed;
+}
+
+
+int SGPrand( void )
+{
+	guiRandomSeed = guiRandomSeed * 214013u + 2531011u;
+	return (int)( ( guiRandomSeed >> 16 ) & RAND_MAX );
+}
+
+
 int SGPstrnicmp( const char *pString1, const char *pString2, size_t uiCount )
 {
 	for ( ; uiCount != 0; pString1++, pString2++, uiCount-- )

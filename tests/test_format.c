@@ -95,6 +95,15 @@ int main( void )
 		CHECK_TRUE( swscanf( L"abc", L"%d", &iNumber ) == 0 && swscanf( L"", L"%d", &iNumber ) == -1 );
 	}
 
+	// Random numbers, the known sequence of the Microsoft C library
+	srand( 1 );
+	CHECK_TRUE( rand() == 41 );
+	CHECK_TRUE( rand() == 18467 );
+	CHECK_TRUE( rand() == 6334 );
+	CHECK_TRUE( rand() == 26500 );
+	CHECK_TRUE( rand() == 19169 );
+	CHECK_TRUE( RAND_MAX == 32767 );
+
 	printf( "%d checks failed\n", giFailed );
 	return giFailed != 0;
 }

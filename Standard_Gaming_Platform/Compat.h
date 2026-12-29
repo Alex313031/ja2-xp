@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <wchar.h>
 
 // Number of elements of an array. The compiler rejects its use on pointers
@@ -74,6 +75,18 @@ void SGPSleep( uint32_t uiMilliseconds );
 #define Sleep SGPSleep
 
 #define OutputDebugString( pString ) fputs( (const char *)( pString ), stderr )
+
+// The random number generator of the Microsoft C library. Other libraries
+// return larger numbers, with which the calculations in Random.c overflow, and
+// saved games contain a seed.
+int SGPrand( void );
+void SGPsrand( unsigned int uiSeed );
+#undef RAND_MAX
+#define RAND_MAX 0x7fff
+#undef rand
+#define rand SGPrand
+#undef srand
+#define srand SGPsrand
 
 int SGPstricmp( const char *pString1, const char *pString2 );
 int SGPstrnicmp( const char *pString1, const char *pString2, size_t uiCount );
