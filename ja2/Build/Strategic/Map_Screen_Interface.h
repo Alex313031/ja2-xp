@@ -324,7 +324,7 @@ BOOLEAN MultipleCharacterListEntriesSelected( void );
 void ToggleEntryInSelectedList( INT8 bEntry );
 
 // reset assignments for mercs on selected list who have this assignment
-void ResetAssignmentsForMercsTrainingUnpaidSectorsInSelectedList( );
+void ResetAssignmentsForMercsTrainingUnpaidSectorsInSelectedList( INT8 bAssignment );
 
 /*
 // plot path for selected character list

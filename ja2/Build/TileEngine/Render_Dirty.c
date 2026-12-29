@@ -758,12 +758,14 @@ INT32 iBack;
 	vswprintf(string, lengthof( string ), pFontString, argptr);	// process gprintf string (get output str)
 	va_end(argptr);
 
+#ifdef WINFONTS
   if ( USE_WINFONTS( ) )
   {
 	  uiStringLength=WinFontStringPixLength( string, GET_WINFONT( ) );
 	  uiStringHeight=GetWinFontHeight( string, GET_WINFONT( ) );
   }
   else
+#endif
   {
 	  uiStringLength=StringPixLength(string, FontDefault);
 	  uiStringHeight=GetFontHeight(FontDefault);

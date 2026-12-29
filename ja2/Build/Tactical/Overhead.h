@@ -235,7 +235,7 @@ extern BOOLEAN FlatRoofAboveGridNo( INT32 iMapIndex );
 BOOLEAN ExecuteOverhead( );
 BOOLEAN ResetAllAnimationCache(  );
 
-void EndTurn( );
+void EndTurn( UINT8 ubNextTeam );
 void StartPlayerTeamTurn( BOOLEAN fDoBattleSnd, BOOLEAN fEnteringCombatMode );
 void EndTacticalDemo( );
 

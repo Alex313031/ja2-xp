@@ -430,7 +430,7 @@ void FadeInBackBufferVersionOne( )
 }
 
 
-void FadeFrameBufferVersionFaster( INT8 bFadeValue )
+void FadeFrameBufferVersionFaster( )
 {
 	INT32		cX, cY, iStartX, iStartY;
 	UINT32	uiDestPitchBYTES;
@@ -468,15 +468,15 @@ void FadeFrameBufferVersionFaster( INT8 bFadeValue )
 			bB = SGPGetBValue( uiRGBColor );
 
 			// Fade down
-			bR -= bFadeValue;
+			bR -= gbFadeValue;
 			if ( bR < 0 )
 				bR = 0;
 
-			bG -= bFadeValue;
+			bG -= gbFadeValue;
 			if ( bG < 0 )
 				bG = 0;
 
-			bB -= bFadeValue;
+			bB -= gbFadeValue;
 			if ( bB < 0 )
 				bB = 0;
 

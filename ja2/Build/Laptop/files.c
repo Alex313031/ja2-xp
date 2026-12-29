@@ -1654,7 +1654,7 @@ BOOLEAN HandleSpecialTerroristFile( INT32 iFileNumber, STR sPictureName )
 	UINT32 uiPicture;
 	HVOBJECT hHandle;
 	VOBJECT_DESC VObjectDesc;
-	CHAR sTemp[ 128 ];
+	CHAR8 sTemp[ 128 ];
 
 	iOffset = ubFileOffsets[ iFileNumber ] ;
 

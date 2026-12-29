@@ -340,12 +340,14 @@ UINT16 CreateFontPaletteTables(HVOBJECT pObj )
 
 UINT16    WFGetFontHeight( INT32 FontNum )
 {
+#ifdef WINFONTS
   if ( USE_WINFONTS( ) )
   {
 		// return how many Y pixels we used
 	  return( GetWinFontHeight( L"a\0", GET_WINFONT( ) ) );
   }
   else
+#endif
   {
 		// return how many Y pixels we used
 	  return( GetFontHeight( FontNum ) );
@@ -354,12 +356,14 @@ UINT16    WFGetFontHeight( INT32 FontNum )
 
 INT16 WFStringPixLength( UINT16 *string,INT32 UseFont )
 {
+#ifdef WINFONTS
   if ( USE_WINFONTS( ) )
   {
 		// return how many Y pixels we used
 	  return( WinFontStringPixLength( string, GET_WINFONT( ) ) );
   }
   else
+#endif
   {
 		// return how many Y pixels we used
 	  return( StringPixLength( string, UseFont ) );

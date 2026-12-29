@@ -2158,7 +2158,7 @@ BOOLEAN TracePathRoute(BOOLEAN fCheckFlag, BOOLEAN fForceUpDate, PathStPtr pPath
  PathStPtr pNode=NULL;
  PathStPtr pPastNode=NULL;
  PathStPtr pNextNode=NULL;
- UINT ubCounter = 1;
+ UINT32 ubCounter = 1;
  HVOBJECT hMapHandle;
 
 

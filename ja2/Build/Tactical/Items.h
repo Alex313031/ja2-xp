@@ -166,6 +166,7 @@ BOOLEAN CompatibleFaceItem( UINT16 usItem1, UINT16 usItem2 );
 
 UINT32 MoneySlotLimit( INT8 bSlot );
 
+void DamageObj( OBJECTTYPE * pObj, INT8 bAmount );
 void CheckEquipmentForFragileItemDamage( SOLDIERTYPE *pSoldier, INT32 iDamage );
 
 // Range of Xray device

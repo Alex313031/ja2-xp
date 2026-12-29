@@ -114,14 +114,14 @@ extern void UpdatePersistantGroupsFromOldSave( UINT32 uiSavedGameVersion );
 extern void TrashAllSoldiers( );
 extern void ResetJA2ClockGlobalTimers( void );
 
-extern BeginLoadScreen();
-extern EndLoadScreen();
+extern void BeginLoadScreen();
+extern void EndLoadScreen();
 
 //Global variable used
 #ifdef JA2BETAVERSION
 UINT32		guiNumberOfMapTempFiles;		//Test purposes
 UINT32		guiSizeOfTempFiles;
-CHAR			gzNameOfMapTempFile[128];
+CHAR8			gzNameOfMapTempFile[128];
 #endif
 
 extern		SOLDIERTYPE		*gpSMCurrentMerc;
@@ -567,10 +567,10 @@ BOOLEAN SaveGame( UINT8 ubSaveGameID, STR16 pGameDesc )
 		guiCurrentQuickSaveNumber++;
 
 		if( gfUseConsecutiveQuickSaveSlots )
-			swprintf( pGameDesc, lengthof( pGameDesc ), L"%s%03d", pMessageStrings[ MSG_QUICKSAVE_NAME ], guiCurrentQuickSaveNumber );
+			swprintf( pGameDesc, SIZE_OF_SAVE_GAME_DESC, L"%s%03d", pMessageStrings[ MSG_QUICKSAVE_NAME ], guiCurrentQuickSaveNumber );
 		else
 #endif
-			swprintf( pGameDesc, lengthof( pGameDesc ), pMessageStrings[ MSG_QUICKSAVE_NAME ] );
+			swprintf( pGameDesc, SIZE_OF_SAVE_GAME_DESC, pMessageStrings[ MSG_QUICKSAVE_NAME ] );
 	}
 
 	//If there was no string, add one
@@ -5242,8 +5242,8 @@ void UpdateMercMercContractInfo()
 
 INT8 GetNumberForAutoSave( BOOLEAN fLatestAutoSave )
 {
-	CHAR	zFileName1[256];
-	CHAR	zFileName2[256];
+	CHAR8	zFileName1[256];
+	CHAR8	zFileName2[256];
 	HWFILE	hFile;
 	BOOLEAN	fFile1Exist, fFile2Exist;
 	SGP_FILETIME	CreationTime1, LastAccessedTime1, LastWriteTime1;

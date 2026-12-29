@@ -80,7 +80,7 @@ void HandleAnyStatChangesAfterAttack( void );
 
 void AwardExperienceBonusToActiveSquad( UINT8 ubExpBonusType );
 
-void BuildStatChangeString( STR16 wString, STR16 wName, BOOLEAN fIncrease, INT16 sPtsChanged, UINT8 ubStat );
+void BuildStatChangeString( STR16 wString, UINT32 uiLength, STR16 wName, BOOLEAN fIncrease, INT16 sPtsChanged, UINT8 ubStat );
 
 void MERCMercWentUpALevelSendEmail( UINT8 ubMercMercIdValue );
 

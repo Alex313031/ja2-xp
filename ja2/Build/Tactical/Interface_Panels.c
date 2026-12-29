@@ -3598,7 +3598,7 @@ void RenderTEAMPanel( BOOLEAN fDirty )
 				// Add text for first hand popup
 				else
 				{
-					GetHelpTextForItem( pStr, &( pSoldier->inv[ HANDPOS ] ), pSoldier );
+					GetHelpTextForItem( pStr, lengthof( pStr ), &( pSoldier->inv[ HANDPOS ] ), pSoldier );
 
 					//OK, for each item, set dirty text if applicable!
 					SetRegionFastHelpText( &(gTEAM_FirstHandInv[ cnt ]), pStr );
@@ -3612,7 +3612,7 @@ void RenderTEAMPanel( BOOLEAN fDirty )
 				}
 				else
 				{
-					GetHelpTextForItem( pStr, &( pSoldier->inv[ SECONDHANDPOS ]  ), pSoldier );
+					GetHelpTextForItem( pStr, lengthof( pStr ), &( pSoldier->inv[ SECONDHANDPOS ]  ), pSoldier );
 
 					//OK, for each item, set dirty text if applicable!
 					SetRegionFastHelpText( &(gTEAM_SecondHandInv[ cnt ]), pStr );
@@ -4980,8 +4980,8 @@ void RenderTownIDString( )
 	SetFontForeground( 183 );
 	SetFontBackground( FONT_BLACK );
 
-	GetSectorIDString( gWorldSectorX, gWorldSectorY, gbWorldSectorZ, zTownIDString, TRUE );
-	ReduceStringLength( zTownIDString, 80, COMPFONT );
+	GetSectorIDString( gWorldSectorX, gWorldSectorY, gbWorldSectorZ, zTownIDString, lengthof( zTownIDString ), TRUE );
+	ReduceStringLength( zTownIDString, lengthof( zTownIDString ), 80, COMPFONT );
 	VarFindFontCenterCoordinates( 548, 425, 80, 16, COMPFONT, &sFontX, &sFontY, zTownIDString );
 	mprintf( sFontX, sFontY, L"%s", zTownIDString );
 }

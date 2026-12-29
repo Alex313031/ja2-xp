@@ -619,7 +619,7 @@ void ChangeStat( MERCPROFILESTRUCT *pProfile, SOLDIERTYPE *pSoldier, UINT8 ubSta
 				CHAR16 wTempString[ 128 ];
 
 				// tell player about it
-				BuildStatChangeString( wTempString, pSoldier->name, fChangeTypeIncrease, sPtsChanged, ubStat );
+				BuildStatChangeString( wTempString, lengthof( wTempString ), pSoldier->name, fChangeTypeIncrease, sPtsChanged, ubStat );
 				ScreenMsg( FONT_MCOLOR_LTYELLOW, MSG_INTERFACE, wTempString );
 			}
 
@@ -1490,7 +1490,7 @@ void AwardExperienceBonusToActiveSquad( UINT8 ubExpBonusType )
 
 
 
-void BuildStatChangeString( STR16 wString, STR16 wName, BOOLEAN fIncrease, INT16 sPtsChanged, UINT8 ubStat )
+void BuildStatChangeString( STR16 wString, UINT32 uiLength, STR16 wName, BOOLEAN fIncrease, INT16 sPtsChanged, UINT8 ubStat )
 {
 	UINT8 ubStringIndex;
 
@@ -1517,7 +1517,7 @@ void BuildStatChangeString( STR16 wString, STR16 wName, BOOLEAN fIncrease, INT16
 		ubStringIndex += 2;
 	}
 
-	swprintf( wString, lengthof( wString ), L"%s %s %d %s %s", wName, sPreStatBuildString[ fIncrease ? 1 : 0 ], abs( sPtsChanged ), 
+	swprintf( wString, uiLength, L"%s %s %d %s %s", wName, sPreStatBuildString[ fIncrease ? 1 : 0 ], abs( sPtsChanged ), 
 					sPreStatBuildString[ ubStringIndex ], sStatGainStrings[ ubStat - FIRST_CHANGEABLE_STAT ] );
 }
 

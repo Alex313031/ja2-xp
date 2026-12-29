@@ -2713,7 +2713,7 @@ void SummaryUpdateCallback( GUI_BUTTON *btn, INT32 reason )
 void ExtractTempFilename()
 {
 	UINT16 str[40];
-	Get16BitStringFromField( 1, str );
+	Get16BitStringFromField( 1, str, lengthof( str ) );
 	if( wcscmp( gszTempFilename, str ) )
 	{
 		wcscpy( gszTempFilename, str );

@@ -1014,7 +1014,7 @@ void		GetSaveLoadScreenUserInput()
 						bActiveTextField = (INT8)GetActiveFieldID();
 						if( bActiveTextField && bActiveTextField != -1 )
 						{
-							Get16BitStringFromField( (UINT8)bActiveTextField, gzGameDescTextField);
+							Get16BitStringFromField( (UINT8)bActiveTextField, gzGameDescTextField, lengthof( gzGameDescTextField ));
 							SetActiveField(0);
 
 							DestroySaveLoadTextInputBoxes();
@@ -1063,7 +1063,7 @@ void SaveLoadGameNumber( INT8 bSaveGameID )
 		bActiveTextField = (INT8)GetActiveFieldID();
 		if( bActiveTextField && bActiveTextField != -1 )
 		{
-			Get16BitStringFromField( (UINT8)bActiveTextField, gzGameDescTextField );
+			Get16BitStringFromField( (UINT8)bActiveTextField, gzGameDescTextField, lengthof( gzGameDescTextField ) );
 		}
 
 		//if there is save game in the slot, ask for confirmation before overwriting
@@ -1372,7 +1372,7 @@ BOOLEAN DisplaySaveGameEntry( INT8 bEntryID )//, UINT16 usPosY )
 			{
 				gfGettingNameFromSaveLoadScreen = TRUE;
 
-				GetSectorIDString( SaveGameHeader.sSectorX, SaveGameHeader.sSectorY, SaveGameHeader.bSectorZ, zLocationString, FALSE );
+				GetSectorIDString( SaveGameHeader.sSectorX, SaveGameHeader.sSectorY, SaveGameHeader.bSectorZ, zLocationString, lengthof( zLocationString ), FALSE );
 
 				gfGettingNameFromSaveLoadScreen = FALSE;
 			}
@@ -1406,7 +1406,7 @@ BOOLEAN DisplaySaveGameEntry( INT8 bEntryID )//, UINT16 usPosY )
 			DrawTextToScreen( zDateString, (UINT16)(usPosX+SLG_DATE_OFFSET_X), (UINT16)(usPosY+SLG_DATE_OFFSET_Y), 0, uiFont, ubFontColor, FONT_MCOLOR_BLACK, FALSE, LEFT_JUSTIFIED	);
 
 			//if the sector string exceeds the width, and the ...
-			ReduceStringLength( zLocationString, SLG_SECTOR_WIDTH, uiFont );
+			ReduceStringLength( zLocationString, lengthof( zLocationString ), SLG_SECTOR_WIDTH, uiFont );
 
 			//The Sector
 			DrawTextToScreen( zLocationString, (UINT16)(usPosX+SLG_SECTOR_OFFSET_X), (UINT16)(usPosY+SLG_SECTOR_OFFSET_Y), 0, uiFont, ubFontColor, FONT_MCOLOR_BLACK, FALSE, LEFT_JUSTIFIED	);
@@ -1716,7 +1716,7 @@ void SelectedSaveRegionCallBack(MOUSE_REGION * pRegion, INT32 iReason )
 					bActiveTextField = (INT8)GetActiveFieldID();
 					if( bActiveTextField && bActiveTextField != -1 )
 					{
-						Get16BitStringFromField( (UINT8)bActiveTextField, gzGameDescTextField);
+						Get16BitStringFromField( (UINT8)bActiveTextField, gzGameDescTextField, lengthof( gzGameDescTextField ));
 						SetActiveField(0);
 
 						DestroySaveLoadTextInputBoxes();

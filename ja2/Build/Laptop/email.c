@@ -1368,7 +1368,7 @@ void DrawSubject(INT32 iCounter, STR16 pSubject, BOOLEAN fRead)
 		//if the subject will be too long, cap it, and add the '...'
 		if( StringPixLength( pTempSubject, MESSAGE_FONT ) >= SUBJECT_WIDTH - 10 )
 		{
-			ReduceStringLength( pTempSubject, SUBJECT_WIDTH - 10, MESSAGE_FONT );
+			ReduceStringLength( pTempSubject, lengthof( pTempSubject ), SUBJECT_WIDTH - 10, MESSAGE_FONT );
 		}
 
 	  // display string subject
@@ -1379,7 +1379,7 @@ void DrawSubject(INT32 iCounter, STR16 pSubject, BOOLEAN fRead)
 		//if the subject will be too long, cap it, and add the '...'
 		if( StringPixLength( pTempSubject, FONT10ARIALBOLD ) >= SUBJECT_WIDTH - 10 )
 		{
-			ReduceStringLength( pTempSubject, SUBJECT_WIDTH - 10, FONT10ARIALBOLD );
+			ReduceStringLength( pTempSubject, lengthof( pTempSubject ), SUBJECT_WIDTH - 10, FONT10ARIALBOLD );
 		}
 
 		// display string subject

@@ -951,7 +951,7 @@ BOOLEAN HandleCtrlOrShiftInTeamPanel( INT8 bCharNumber );
 
 INT32 GetContractExpiryTime( SOLDIERTYPE *pSoldier );
 
-void ConvertMinTimeToETADayHourMinString( UINT32 uiTimeInMin, STR16 sString );
+void ConvertMinTimeToETADayHourMinString( UINT32 uiTimeInMin, STR16 sString, UINT32 uiLength );
 INT32 GetGroundTravelTimeOfCharacter( INT8 bCharNumber );
 
 INT16 CalcLocationValueForChar( INT32 iCounter );
@@ -2054,14 +2054,14 @@ void DrawCharacterInfo(INT16 sCharNumber)
 	else if( pSoldier->bAssignment == IN_TRANSIT )
 	{
 		// show ETA
-		ConvertMinTimeToETADayHourMinString( pSoldier->uiTimeSoldierWillArrive, sString );
+		ConvertMinTimeToETADayHourMinString( pSoldier->uiTimeSoldierWillArrive, sString, lengthof( sString ) );
 	}
 	// traveling ?
 	else if ( PlayerIDGroupInMotion( GetSoldierGroupId( pSoldier ) ) )
 	{
 		// show ETA
 		uiArrivalTime = GetWorldTotalMin( ) + CalculateTravelTimeOfGroupId( GetSoldierGroupId( pSoldier ) );
-		ConvertMinTimeToETADayHourMinString( uiArrivalTime, sString );
+		ConvertMinTimeToETADayHourMinString( uiArrivalTime, sString, lengthof( sString ) );
 	}
 	else
 	{
@@ -4694,7 +4694,7 @@ UINT32 HandleMapUI( )
 							CancelChangeArrivalSectorMode();
 
 							// get the name of the sector
-							GetSectorIDString( sMapX, sMapY, 0, sMsgSubString, FALSE );
+							GetSectorIDString( sMapX, sMapY, 0, sMsgSubString, lengthof( sMsgSubString ), FALSE );
 
 							// now build the string
 							swprintf( sMsgString, lengthof( sMsgString ), pBullseyeStrings[ 1 ], sMsgSubString );
@@ -9767,7 +9767,7 @@ void MapInvDoneButtonfastHelpCall( )
 void UpdateStatusOfMapSortButtons( void )
 {
 	INT32 iCounter = 0;
-	static fShownLastTime = FALSE;
+	static BOOLEAN fShownLastTime = FALSE;
 
 
 	if( ( gfPreBattleInterfaceActive ) || fShowInventoryFlag )
@@ -10674,7 +10674,7 @@ void TellPlayerWhyHeCantCompressTime( void )
 		{
 			UINT16 str[ 256 ];
 			UINT16 pSectorString[ 128 ];
-			GetSectorIDString( gWorldSectorX, gWorldSectorY, gbWorldSectorZ, pSectorString, TRUE );
+			GetSectorIDString( gWorldSectorX, gWorldSectorY, gbWorldSectorZ, pSectorString, lengthof( pSectorString ), TRUE );
 			swprintf( str, lengthof( str ), gzLateLocalizedString[ 27 ], pSectorString );
 			DoMapMessageBox( MSG_BOX_BASIC_STYLE, str, MAP_SCREEN, MSG_BOX_FLAG_OK, MapScreenDefaultOkBoxCallback );
 		}
@@ -11830,7 +11830,7 @@ void CancelPathsOfAllSelectedCharacters()
 
 
 
-void ConvertMinTimeToETADayHourMinString( UINT32 uiTimeInMin, STR16 sString )
+void ConvertMinTimeToETADayHourMinString( UINT32 uiTimeInMin, STR16 sString, UINT32 uiLength )
 {
 	UINT32 uiDay, uiHour, uiMin;
 
@@ -11841,7 +11841,7 @@ void ConvertMinTimeToETADayHourMinString( UINT32 uiTimeInMin, STR16 sString )
 	// there ain't enough room to show both the day and ETA: and without ETA it's confused as the current time
 //	swprintf( sString, L"%s %s %d, %02d:%02d", pEtaString[ 0 ], pDayStrings[ 0 ], uiDay, uiHour, uiMin );
 //	swprintf( sString, L"%s %d, %02d:%02d", pDayStrings[ 0 ], uiDay, uiHour, uiMin );
-	swprintf( sString, lengthof( sString ), L"%s %02d:%02d", pEtaString[ 0 ], uiHour, uiMin );
+	swprintf( sString, uiLength, L"%s %02d:%02d", pEtaString[ 0 ], uiHour, uiMin );
 }
 
 
@@ -12288,7 +12288,7 @@ void DumpSectorDifficultyInfo( void )
 	ScreenMsg( FONT_MCOLOR_LTYELLOW, MSG_TESTVERSION, L"Highest Progress (0-100) = %d%%", HighestPlayerProgressPercentage() );
 	ScreenMsg( FONT_MCOLOR_LTYELLOW, MSG_TESTVERSION, L"Player Kills = %d", gStrategicStatus.usPlayerKills );
 
-	GetSectorIDString( sSelMapX, sSelMapY, ( INT8 ) iCurrentMapSectorZ, wSectorName, TRUE );
+	GetSectorIDString( sSelMapX, sSelMapY, ( INT8 ) iCurrentMapSectorZ, wSectorName, lengthof( wSectorName ), TRUE );
 	ScreenMsg( FONT_MCOLOR_LTYELLOW, MSG_TESTVERSION, L"SECTOR: %s", wSectorName );
 
 	ScreenMsg( FONT_MCOLOR_LTYELLOW, MSG_TESTVERSION, L"Pyth. Distance From Meduna (0-20) = %d", GetPythDistanceFromPalace( sSelMapX, sSelMapY ) );
@@ -12438,7 +12438,7 @@ void HandlePostAutoresolveMessages()
 	else if( gbMilitiaPromotions )
 	{
 		UINT16 str[ 512 ];
-		BuildMilitiaPromotionsString( str );
+		BuildMilitiaPromotionsString( str, lengthof( str ) );
 		DoScreenIndependantMessageBox( str, MSG_BOX_FLAG_OK, MapScreenDefaultOkBoxCallback );
 	}
 }

@@ -638,7 +638,7 @@ void			EndMercTalking();
 void			EnableFactMouseRegions();
 void			DisableFactMouseRegions();
 INT32			GetMaxNumberOfQuotesToPlay( );
-void			GetDebugLocationString( UINT16 usProfileID, STR16 pzText );
+void			GetDebugLocationString( UINT16 usProfileID, STR16 pzText, UINT32 uiLength );
 
 //ppp
 
@@ -1632,7 +1632,7 @@ void DisplayFactList()
 
 			if( StringPixLength( sTemp, QUEST_DBS_FONT_DYNAMIC_TEXT ) > QUEST_DBS_SECOND_TITLE_COL_WIDTH )
 			{
-				ReduceStringLength( sTemp, QUEST_DBS_SECOND_TITLE_COL_WIDTH, QUEST_DBS_FONT_DYNAMIC_TEXT );
+				ReduceStringLength( sTemp, lengthof( sTemp ), QUEST_DBS_SECOND_TITLE_COL_WIDTH, QUEST_DBS_FONT_DYNAMIC_TEXT );
 			}
 
 //			DisplayWrappedString( QUEST_DBS_SECOND_COL_TITLE_X, usPosY, QUEST_DBS_SECOND_TITLE_COL_WIDTH, 2, QUEST_DBS_FONT_DYNAMIC_TEXT, QUEST_DBS_COLOR_STATIC_TEXT, FactDescText[ usLoop1 ], FONT_MCOLOR_BLACK, FALSE, CENTER_JUSTIFIED	);
@@ -1965,7 +1965,7 @@ void DisplaySelectedNPC()
 		{
 			DrawTextToScreen( gMercProfiles[ gubCurrentNpcInSector[ i ] ].zNickname, usPosX, usPosY, 0, QUEST_DBS_FONT_DYNAMIC_TEXT, QUEST_DBS_COLOR_DYNAMIC_TEXT, FONT_MCOLOR_BLACK, FALSE, LEFT_JUSTIFIED	);			
 
-			GetDebugLocationString( gubCurrentNpcInSector[ i ], sTempString );
+			GetDebugLocationString( gubCurrentNpcInSector[ i ], sTempString, lengthof( sTempString ) );
 
 			//GetShortSectorString( gMercProfiles[ gubCurrentNpcInSector[ i ] ].sSectorX, gMercProfiles[ gubCurrentNpcInSector[ i ] ].sSectorY, sTempString );
 		}
@@ -1973,7 +1973,7 @@ void DisplaySelectedNPC()
 		{
 			DrawTextToScreen( gMercProfiles[ i ].zNickname, usPosX, usPosY, 0, QUEST_DBS_FONT_DYNAMIC_TEXT, QUEST_DBS_COLOR_DYNAMIC_TEXT, FONT_MCOLOR_BLACK, FALSE, LEFT_JUSTIFIED);
 
-			GetDebugLocationString( i, sTempString );
+			GetDebugLocationString( i, sTempString, lengthof( sTempString ) );
 
 //			GetShortSectorString( gMercProfiles[ i ].sSectorX, gMercProfiles[ i ].sSectorY, sTempString );
 		}
@@ -2004,7 +2004,7 @@ void DisplaySelectedNPC()
 		if( gfUseLocalNPCs )
 		{
 			DrawTextToScreen( gMercProfiles[ gubCurrentNpcInSector[ gpActiveListBox->sCurSelectedItem ] ].zNickname, gpActiveListBox->usScrollPosX, (UINT16)(usPosY), 0, QUEST_DBS_FONT_LISTBOX_TEXT, 2, FONT_MCOLOR_BLACK, FALSE, LEFT_JUSTIFIED	);
-			GetDebugLocationString( gubCurrentNpcInSector[ gpActiveListBox->sCurSelectedItem ], sTempString );
+			GetDebugLocationString( gubCurrentNpcInSector[ gpActiveListBox->sCurSelectedItem ], sTempString, lengthof( sTempString ) );
 
 //			GetShortSectorString( gMercProfiles[ gubCurrentNpcInSector[ gpActiveListBox->sCurSelectedItem ] ].sSectorX, gMercProfiles[ gubCurrentNpcInSector[ gpActiveListBox->sCurSelectedItem ] ].sSectorY, sTempString );
 		}
@@ -2012,7 +2012,7 @@ void DisplaySelectedNPC()
 		{
 			DrawTextToScreen( gMercProfiles[ gpActiveListBox->sCurSelectedItem ].zNickname, gpActiveListBox->usScrollPosX, (UINT16)(usPosY), 0, QUEST_DBS_FONT_LISTBOX_TEXT, 2, FONT_MCOLOR_BLACK, FALSE, LEFT_JUSTIFIED	);
 
-			GetDebugLocationString( gpActiveListBox->sCurSelectedItem, sTempString );
+			GetDebugLocationString( gpActiveListBox->sCurSelectedItem, sTempString, lengthof( sTempString ) );
 //			GetShortSectorString( gMercProfiles[ gpActiveListBox->sCurSelectedItem ].sSectorX, gMercProfiles[ gpActiveListBox->sCurSelectedItem ].sSectorY, sTempString );
 		}
 
@@ -2773,7 +2773,7 @@ BOOLEAN	CreateDestroyDisplayTextEntryBox( UINT8 ubAction, STR16 pString, TEXT_EN
 			gfRedrawQuestDebugSystem = TRUE;
 
 			//get the striong from the text field
-			Get16BitStringFromField( 0, zText );
+			Get16BitStringFromField( 0, zText, lengthof( zText ) );
 
 			//if the text is not null
 			if( zText[0] != '\0' )
@@ -3962,7 +3962,7 @@ UINT8	WhichPanelShouldTalkingMercUse( )
 
 void DisableFactMouseRegions()
 {
-	UINT	i;
+	UINT32	i;
 
 	for( i=0; i< QUEST_DBS_NUM_DISPLAYED_FACTS; i++)
 	{
@@ -3972,7 +3972,7 @@ void DisableFactMouseRegions()
 
 void EnableFactMouseRegions()
 {
-	UINT	i;
+	UINT32	i;
 
 	for( i=0; i< QUEST_DBS_NUM_DISPLAYED_FACTS; i++)
 	{
@@ -4020,7 +4020,7 @@ INT32	GetMaxNumberOfQuotesToPlay( )
 }
 
 
-void GetDebugLocationString( UINT16 usProfileID, STR16 pzText )
+void GetDebugLocationString( UINT16 usProfileID, STR16 pzText, UINT32 uiLength )
 {
 	SOLDIERTYPE *pSoldier;
 
@@ -4031,25 +4031,25 @@ void GetDebugLocationString( UINT16 usProfileID, STR16 pzText )
 	if( pSoldier != NULL && pSoldier->bActive && pSoldier->uiStatusFlags & SOLDIER_OFF_MAP )
 	{
 		//the soldier is on schedule
-		swprintf( pzText, lengthof( pzText ), L"On Schdl.");
+		swprintf( pzText, uiLength, L"On Schdl.");
 	}
 
 	//if the soldier is dead
 	else if( gMercProfiles[ usProfileID ].bMercStatus == MERC_IS_DEAD )
 	{
-		swprintf( pzText, lengthof( pzText ), L"Dead");
+		swprintf( pzText, uiLength, L"Dead");
 	}
 
 	//the soldier is in this sector
 	else if( pSoldier != NULL )
 	{
-		GetShortSectorString( pSoldier->sSectorX, pSoldier->sSectorY, pzText );
+		GetShortSectorString( pSoldier->sSectorX, pSoldier->sSectorY, pzText, uiLength );
 	}
 
 	//else the soldier is in a different map
 	else
 	{
-		GetShortSectorString( gMercProfiles[ usProfileID ].sSectorX, gMercProfiles[ usProfileID ].sSectorY, pzText );
+		GetShortSectorString( gMercProfiles[ usProfileID ].sSectorX, gMercProfiles[ usProfileID ].sSectorY, pzText, uiLength );
 	}
 }
 

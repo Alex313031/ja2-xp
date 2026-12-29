@@ -7382,7 +7382,7 @@ void TrainingMenuBtnCallback( MOUSE_REGION * pRegion, INT32 iReason )
 						if( bTownId == BLANK_SECTOR )
 						{
 							// SAM site
-							GetShortSectorString(  pSoldier->sSectorX, pSoldier->sSectorY, sStringA );
+							GetShortSectorString(  pSoldier->sSectorX, pSoldier->sSectorY, sStringA, lengthof( sStringA ) );
 							swprintf( sString, lengthof( sString ), zMarksMapScreenText[ 21 ], sStringA );
 						}
 						else

@@ -971,7 +971,7 @@ void RenderTiles(UINT32 uiFlags, INT32 iStartPointX_M, INT32 iStartPointY_M, INT
 	BOOLEAN				fObscuredBlitter;
 	INT16					sModifiedTileHeight;
 	BOOLEAN				fDoRow;
-	INT16					**pShadeStart;
+	UINT16				**pShadeStart;
 
 	UINT32				uiSaveBufferPitchBYTES;
 	UINT8					*pSaveBuf;

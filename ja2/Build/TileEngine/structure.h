@@ -71,7 +71,6 @@ INT16 GetBaseTile( STRUCTURE * pStructure );
 //
 // functions to work with the editor undo code
 //
-void DeleteStructureFromTile( PTR pMapElement, STRUCTURE * pStructure );
 
 void DebugStructurePage1( void );
 

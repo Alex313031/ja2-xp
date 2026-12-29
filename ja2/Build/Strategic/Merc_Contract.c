@@ -1033,7 +1033,7 @@ void NotifyPlayerOfMercDepartureAndPromptEquipmentPlacement( SOLDIERTYPE *pSoldi
 
 	//GetSectorIDString( pSoldier->sSectorX, pSoldier->sSectorY, pSoldier->bSectorZ, zTownIDString, TRUE );
 
-	GetShortSectorString( pSoldier->sSectorX ,pSoldier->sSectorY, zShortTownIDString );
+	GetShortSectorString( pSoldier->sSectorX ,pSoldier->sSectorY, zShortTownIDString, lengthof( zShortTownIDString ) );
 
 	// Set string for generic button
 	swprintf( gzUserDefinedButton1, lengthof( gzUserDefinedButton1 ), L"%s", zShortTownIDString );

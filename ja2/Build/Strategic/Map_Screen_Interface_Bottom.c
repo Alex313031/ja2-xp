@@ -620,8 +620,8 @@ void DrawNameOfLoadedSector( void )
 	SetFontBackground( FONT_BLACK );
 	
 
-	GetSectorIDString( sSelMapX, sSelMapY, ( INT8 )( iCurrentMapSectorZ ),sString, TRUE );
-	ReduceStringLength( sString, 80, COMPFONT );
+	GetSectorIDString( sSelMapX, sSelMapY, ( INT8 )( iCurrentMapSectorZ ),sString, lengthof( sString ), TRUE );
+	ReduceStringLength( sString, lengthof( sString ), 80, COMPFONT );
 
 	VarFindFontCenterCoordinates( 548, 426, 80, 16, COMPFONT, &sFontX, &sFontY, sString );
 	mprintf( sFontX, sFontY, L"%s", sString );

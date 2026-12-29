@@ -714,10 +714,10 @@ void InitializeSAMSites( void )
 
 
 // get short sector name without town name
-void GetShortSectorString( INT16 sMapX,INT16 sMapY, STR16 sString )
+void GetShortSectorString( INT16 sMapX,INT16 sMapY, STR16 sString, UINT32 uiLength )
 {
 	// OK, build string id like J11
-	swprintf( sString, lengthof( sString ), L"%S%S",pVertStrings[ sMapY ], pHortStrings[ sMapX ] );
+	swprintf( sString, uiLength, L"%S%S",pVertStrings[ sMapY ], pHortStrings[ sMapX ] );
 
 	return;
 }
@@ -1880,7 +1880,7 @@ void UpdateMercInSector( SOLDIERTYPE *pSoldier, INT16 sSectorX, INT16 sSectorY, 
 				UINT16 szEntry[10];
 				UINT16 szSector[10];
 				INT16 sGridNo;
-				GetLoadedSectorString( szSector );
+				GetLoadedSectorString( szSector, lengthof( szSector ) );
 				if( gMapInformation.sNorthGridNo != -1 )
 				{
 					swprintf( szEntry, lengthof( szEntry ), L"north" );
@@ -1967,12 +1967,12 @@ void InitializeStrategicMapSectorTownNames( void )
 
 
 // Get sector ID string makes a string like 'A9 - OMERTA', or just J11 if no town....
-void GetSectorIDString( INT16 sSectorX, INT16 sSectorY, INT8 bSectorZ , CHAR16 *zString, BOOLEAN fDetailed )
+void GetSectorIDString( INT16 sSectorX, INT16 sSectorY, INT8 bSectorZ , CHAR16 *zString, UINT32 uiLength, BOOLEAN fDetailed )
 {
 
 #ifdef JA2DEMO
 
-	swprintf( zString, lengthof( zString ), L"Demoville" );
+	swprintf( zString, uiLength, L"Demoville" );
 
 #else
 	SECTORINFO *pSector = NULL;
@@ -1994,27 +1994,27 @@ void GetSectorIDString( INT16 sSectorX, INT16 sSectorY, INT8 bSectorZ , CHAR16 *
 			bMineIndex = GetIdOfMineForSector( sSectorX, sSectorY, bSectorZ );
 			if( bMineIndex != -1 )
 			{
-				swprintf( zString, lengthof( zString ), L"%c%d: %s %s", 'A' + sSectorY - 1, sSectorX, pTownNames[ GetTownAssociatedWithMine( bMineIndex ) ], pwMineStrings[ 0 ] );
+				swprintf( zString, uiLength, L"%c%d: %s %s", 'A' + sSectorY - 1, sSectorX, pTownNames[ GetTownAssociatedWithMine( bMineIndex ) ], pwMineStrings[ 0 ] );
 			}
 			else switch( SECTOR( sSectorX, sSectorY ) )
 			{
 				case SEC_A10:
-					swprintf( zString, lengthof( zString ), L"A10: %s", pLandTypeStrings[ REBEL_HIDEOUT ] );
+					swprintf( zString, uiLength, L"A10: %s", pLandTypeStrings[ REBEL_HIDEOUT ] );
 					break;
 				case SEC_J9:
-					swprintf( zString, lengthof( zString ), L"J9: %s", pLandTypeStrings[ TIXA_DUNGEON ] );
+					swprintf( zString, uiLength, L"J9: %s", pLandTypeStrings[ TIXA_DUNGEON ] );
 					break;
 				case SEC_K4:
-					swprintf( zString, lengthof( zString ), L"K4: %s", pLandTypeStrings[ ORTA_BASEMENT ] );
+					swprintf( zString, uiLength, L"K4: %s", pLandTypeStrings[ ORTA_BASEMENT ] );
 					break;
 				case SEC_O3:
-					swprintf( zString, lengthof( zString ), L"O3: %s", pLandTypeStrings[ TUNNEL ] );
+					swprintf( zString, uiLength, L"O3: %s", pLandTypeStrings[ TUNNEL ] );
 					break;
 				case SEC_P3:
-					swprintf( zString, lengthof( zString ), L"P3: %s", pLandTypeStrings[ SHELTER ] );
+					swprintf( zString, uiLength, L"P3: %s", pLandTypeStrings[ SHELTER ] );
 					break;
 				default:
-					swprintf( zString, lengthof( zString ), L"%c%d: %s", 'A' + sSectorY - 1, sSectorX, pLandTypeStrings[ CREATURE_LAIR ] );
+					swprintf( zString, uiLength, L"%c%d: %s", 'A' + sSectorY - 1, sSectorX, pLandTypeStrings[ CREATURE_LAIR ] );
 					break;
 			}
 		}
@@ -2029,7 +2029,7 @@ void GetSectorIDString( INT16 sSectorX, INT16 sSectorY, INT8 bSectorZ , CHAR16 *
 		ubSectorID = (UINT8)SECTOR( sSectorX, sSectorY );
 		pSector = &SectorInfo[ ubSectorID ];
 		ubLandType = pSector->ubTraversability[ 4 ];
-		swprintf( zString, lengthof( zString ), L"%c%d: ", 'A' + sSectorY - 1, sSectorX );
+		swprintf( zString, uiLength, L"%c%d: ", 'A' + sSectorY - 1, sSectorX );
 
 		if ( bTownNameID == BLANK_SECTOR )
 		{
@@ -3603,14 +3603,14 @@ void UpdateAirspaceControl( void )
 		CHAR16 sMsgString[ 256 ], sMsgSubString1[ 64 ], sMsgSubString2[ 64 ];
 
 		// get the name of the old sector
-		GetSectorIDString( gsMercArriveSectorX, gsMercArriveSectorY, 0, sMsgSubString1, FALSE );
+		GetSectorIDString( gsMercArriveSectorX, gsMercArriveSectorY, 0, sMsgSubString1, lengthof( sMsgSubString1 ), FALSE );
 
 		// move the landing zone over to Omerta
 		gsMercArriveSectorX = 9;
 		gsMercArriveSectorY = 1;
 
 		// get the name of the new sector
-		GetSectorIDString( gsMercArriveSectorX, gsMercArriveSectorY, 0, sMsgSubString2, FALSE );
+		GetSectorIDString( gsMercArriveSectorX, gsMercArriveSectorY, 0, sMsgSubString2, lengthof( sMsgSubString2 ), FALSE );
 
 		// now build the string
 		swprintf( sMsgString, lengthof( sMsgString ), pBullseyeStrings[ 4 ], sMsgSubString1, sMsgSubString2 );
@@ -4472,20 +4472,20 @@ INT16 PickGridNoToWalkIn( SOLDIERTYPE *pSoldier, UINT8 ubInsertionDirection, UIN
 }
 
 
-void GetLoadedSectorString( UINT16 *pString )
+void GetLoadedSectorString( UINT16 *pString, UINT32 uiLength )
 {
 	if( !gfWorldLoaded )
 	{
-		swprintf( pString, lengthof( pString ), L"" );
+		swprintf( pString, uiLength, L"" );
 		return;
 	}
 	if( gbWorldSectorZ )
 	{
-		swprintf( pString, lengthof( pString ), L"%c%d_b%d", gWorldSectorY + 'A' - 1, gWorldSectorX, gbWorldSectorZ );
+		swprintf( pString, uiLength, L"%c%d_b%d", gWorldSectorY + 'A' - 1, gWorldSectorX, gbWorldSectorZ );
 	}
 	else if( !gbWorldSectorZ )
 	{
-		swprintf( pString, lengthof( pString ), L"%c%d", gWorldSectorY + 'A' - 1, gWorldSectorX );
+		swprintf( pString, uiLength, L"%c%d", gWorldSectorY + 'A' - 1, gWorldSectorX );
 	}
 }
 

@@ -629,7 +629,7 @@ void CheckForValidArrivalSector( )
 		return;
 	}
 
-	GetShortSectorString( gsMercArriveSectorX ,gsMercArriveSectorY, zShortTownIDString1 );
+	GetShortSectorString( gsMercArriveSectorX ,gsMercArriveSectorY, zShortTownIDString1, lengthof( zShortTownIDString1 ) );
 
 
 	// If here - we need to do a search!
@@ -671,7 +671,7 @@ void CheckForValidArrivalSector( )
 
 		UpdateAnyInTransitMercsWithGlobalArrivalSector( );
 
-		GetShortSectorString( gsMercArriveSectorX ,gsMercArriveSectorY, zShortTownIDString2 );
+		GetShortSectorString( gsMercArriveSectorX ,gsMercArriveSectorY, zShortTownIDString2, lengthof( zShortTownIDString2 ) );
 
 		swprintf( sString, lengthof( sString ), L"Arrival of new recruits is being rerouted to sector %s, as scheduled drop-off point of sector %s is enemy occupied.", zShortTownIDString2, zShortTownIDString1 );
 

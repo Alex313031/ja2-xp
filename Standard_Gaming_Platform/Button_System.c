@@ -94,7 +94,7 @@ void AssertFailIfIdenticalButtonAttributesFound( GUI_BUTTON *b )
 		c = ButtonList[ x ];
 		if( !c )																													continue;
 		if( c->uiFlags									&  BUTTON_DELETION_PENDING		)   continue;
-		if( c->UserData[3]							== 0xffffffff									)		continue;
+		if( (UINT32)c->UserData[3]			== 0xffffffff									)		continue;
 		if( b->Area.PriorityLevel				!= c->Area.PriorityLevel			)		continue;
 		if( b->Area.RegionTopLeftX			!= c->Area.RegionTopLeftX			)		continue;
 		if( b->Area.RegionTopLeftY			!= c->Area.RegionTopLeftY			)		continue;
@@ -3973,7 +3973,7 @@ BOOLEAN SetDialogAttributes( CreateDlgInfo *pDlgInfo, INT32 iAttrib, ... )
 			iFont = va_arg( arg, INT32 );
 			pDlgInfo->iTextFont = iFont;
 
-			zString = (UINT16 *)va_arg( arg, UINT32 );
+			zString = va_arg( arg, UINT16 * );
 
 			if ( pDlgInfo->zDlgText != NULL )
 				MemFree( pDlgInfo->zDlgText );
@@ -3987,8 +3987,8 @@ BOOLEAN SetDialogAttributes( CreateDlgInfo *pDlgInfo, INT32 iAttrib, ... )
 
 			if ( iFontOptions & DLG_USE_MONO_FONTS )
 			{
-				ubFGrnd = va_arg( arg, UINT8 );
-				ubBGrnd = va_arg( arg, UINT8 );
+				ubFGrnd = (UINT8)va_arg( arg, INT32 );
+				ubBGrnd = (UINT8)va_arg( arg, INT32 );
 				pDlgInfo->usTextCols = ((((UINT16)ubBGrnd)<<8) | (UINT16)ubFGrnd);
 			}
 			break;
@@ -4004,7 +4004,7 @@ BOOLEAN SetDialogAttributes( CreateDlgInfo *pDlgInfo, INT32 iAttrib, ... )
 
 		case DLG_BACKPIC:
 			iFlags = va_arg( arg, INT32 );
-			hVObj = (HVOBJECT)va_arg( arg, UINT32 );
+			hVObj = va_arg( arg, HVOBJECT );
 			iIndex = va_arg( arg, INT32 );
 			iX = va_arg( arg, INT32 );
 			iY = va_arg( arg, INT32 );
@@ -4013,7 +4013,7 @@ BOOLEAN SetDialogAttributes( CreateDlgInfo *pDlgInfo, INT32 iAttrib, ... )
 		case DLG_ICON:
 			// Icon
 			iFlags = va_arg( arg, INT32 );
-			hVObj = (HVOBJECT)va_arg( arg, UINT32 );
+			hVObj = va_arg( arg, HVOBJECT );
 			iIndex = va_arg( arg, INT32 );
 			iX = va_arg( arg, INT32 );
 			iY = va_arg( arg, INT32 );
@@ -4114,7 +4114,7 @@ INT32 MSYS_GetBtnUserData(GUI_BUTTON *b,INT32 index)
 	if(index < 0 || index > 3)
 		return(0);
 
-	return(b->UserData[index]);
+	return((INT32)b->UserData[index]);
 }
 
 

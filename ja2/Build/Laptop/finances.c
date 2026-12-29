@@ -154,7 +154,7 @@ void BtnFinanceDisplayPrevPageCallBack(GUI_BUTTON *btn,INT32 reason);
 void CreateFinanceButtons( void );
 void DestroyFinanceButtons( void );
 void IncrementCurrentPageFinancialDisplay( void );
-void ProcessTransactionString(STR16 pString, FinanceUnitPtr pFinance);
+void ProcessTransactionString(STR16 pString, UINT32 uiLength, FinanceUnitPtr pFinance);
 void DisplayFinancePageNumberAndDateRange( void );
 void GetBalanceFromDisk( void );
 BOOLEAN WriteBalanceToDisk( void );
@@ -818,7 +818,7 @@ void DrawRecordsText( void )
 		}
 
 		// transaction string
-		ProcessTransactionString(sString, pCurFinance);
+		ProcessTransactionString(sString, lengthof( sString ), pCurFinance);
     FindFontCenterCoordinates(RECORD_TRANSACTION_X,0,RECORD_TRANSACTION_WIDTH,0, sString, FINANCE_TEXT_FONT,&usX, &usY);
 		mprintf(usX, 12+RECORD_Y + (iCounter * ( GetFontHeight( FINANCE_TEXT_FONT ) + 6 ) ), sString);
 
@@ -1404,104 +1404,104 @@ void IncrementCurrentPageFinancialDisplay( void )
 	return;
 }
 
-void ProcessTransactionString(STR16 pString, FinanceUnitPtr pFinance)
+void ProcessTransactionString(STR16 pString, UINT32 uiLength, FinanceUnitPtr pFinance)
 {
 
 	switch( pFinance->ubCode)
 	{
 		case ACCRUED_INTEREST:
-			swprintf(pString, lengthof( pString ), L"%s", pTransactionText[ACCRUED_INTEREST]);
+			swprintf(pString, uiLength, L"%s", pTransactionText[ACCRUED_INTEREST]);
 			break;
 
 		case ANONYMOUS_DEPOSIT:
-			swprintf(pString, lengthof( pString ), L"%s", pTransactionText[ANONYMOUS_DEPOSIT]);
+			swprintf(pString, uiLength, L"%s", pTransactionText[ANONYMOUS_DEPOSIT]);
 			break;
 
 		case TRANSACTION_FEE:
-			swprintf(pString, lengthof( pString ), L"%s", pTransactionText[TRANSACTION_FEE]);
+			swprintf(pString, uiLength, L"%s", pTransactionText[TRANSACTION_FEE]);
 			break;
 
 		case HIRED_MERC:
-			swprintf(pString, lengthof( pString ), pMessageStrings[ MSG_HIRED_MERC ], gMercProfiles[pFinance->ubSecondCode].zNickname );
+			swprintf(pString, uiLength, pMessageStrings[ MSG_HIRED_MERC ], gMercProfiles[pFinance->ubSecondCode].zNickname );
 			break;
 
 		case BOBBYR_PURCHASE:
-			swprintf(pString, lengthof( pString ), L"%s", pTransactionText[ BOBBYR_PURCHASE ]);
+			swprintf(pString, uiLength, L"%s", pTransactionText[ BOBBYR_PURCHASE ]);
 			break;
 
 		case PAY_SPECK_FOR_MERC:
-			swprintf(pString, lengthof( pString ), L"%s", pTransactionText[ PAY_SPECK_FOR_MERC ], gMercProfiles[pFinance->ubSecondCode].zName);
+			swprintf(pString, uiLength, L"%s", pTransactionText[ PAY_SPECK_FOR_MERC ], gMercProfiles[pFinance->ubSecondCode].zName);
 			break;
 	
 		case MEDICAL_DEPOSIT:
-			swprintf(pString, lengthof( pString ), pTransactionText[ MEDICAL_DEPOSIT ] , gMercProfiles[pFinance->ubSecondCode].zNickname);
+			swprintf(pString, uiLength, pTransactionText[ MEDICAL_DEPOSIT ] , gMercProfiles[pFinance->ubSecondCode].zNickname);
 			break;
 		
 		case IMP_PROFILE:
-			swprintf(pString, lengthof( pString ), L"%s", pTransactionText[ IMP_PROFILE ] );
+			swprintf(pString, uiLength, L"%s", pTransactionText[ IMP_PROFILE ] );
 			break;
 
 		case PURCHASED_INSURANCE:
-			swprintf(pString, lengthof( pString ), pTransactionText[ PURCHASED_INSURANCE ], gMercProfiles[pFinance->ubSecondCode].zNickname );
+			swprintf(pString, uiLength, pTransactionText[ PURCHASED_INSURANCE ], gMercProfiles[pFinance->ubSecondCode].zNickname );
 			break;
 
 		case REDUCED_INSURANCE:
-			swprintf(pString, lengthof( pString ),  pTransactionText[ REDUCED_INSURANCE ],  gMercProfiles[pFinance->ubSecondCode].zNickname );
+			swprintf(pString, uiLength,  pTransactionText[ REDUCED_INSURANCE ],  gMercProfiles[pFinance->ubSecondCode].zNickname );
 			break;
 
 		case EXTENDED_INSURANCE:
-			swprintf(pString, lengthof( pString ), pTransactionText[ EXTENDED_INSURANCE ], gMercProfiles[pFinance->ubSecondCode].zNickname );
+			swprintf(pString, uiLength, pTransactionText[ EXTENDED_INSURANCE ], gMercProfiles[pFinance->ubSecondCode].zNickname );
 			break;
 
 		case CANCELLED_INSURANCE:
-			swprintf(pString, lengthof( pString ), pTransactionText[ CANCELLED_INSURANCE ], gMercProfiles[pFinance->ubSecondCode].zNickname );
+			swprintf(pString, uiLength, pTransactionText[ CANCELLED_INSURANCE ], gMercProfiles[pFinance->ubSecondCode].zNickname );
 			break;
 
 		case INSURANCE_PAYOUT:
-			swprintf(pString, lengthof( pString ), pTransactionText[ INSURANCE_PAYOUT ], gMercProfiles[pFinance->ubSecondCode].zNickname);
+			swprintf(pString, uiLength, pTransactionText[ INSURANCE_PAYOUT ], gMercProfiles[pFinance->ubSecondCode].zNickname);
 			break;
 
 		case EXTENDED_CONTRACT_BY_1_DAY:
-			swprintf(pString, lengthof( pString ), pTransactionAlternateText[ 1 ], gMercProfiles[pFinance->ubSecondCode].zNickname );
+			swprintf(pString, uiLength, pTransactionAlternateText[ 1 ], gMercProfiles[pFinance->ubSecondCode].zNickname );
 			break;
 
 		case EXTENDED_CONTRACT_BY_1_WEEK:
-			swprintf(pString, lengthof( pString ), pTransactionAlternateText[ 2 ], gMercProfiles[pFinance->ubSecondCode].zNickname );
+			swprintf(pString, uiLength, pTransactionAlternateText[ 2 ], gMercProfiles[pFinance->ubSecondCode].zNickname );
 			break;
 
 		case EXTENDED_CONTRACT_BY_2_WEEKS:
-			swprintf(pString, lengthof( pString ), pTransactionAlternateText[ 3 ],  gMercProfiles[pFinance->ubSecondCode].zNickname );
+			swprintf(pString, uiLength, pTransactionAlternateText[ 3 ],  gMercProfiles[pFinance->ubSecondCode].zNickname );
 			break;
 
 		case DEPOSIT_FROM_GOLD_MINE:
 		case DEPOSIT_FROM_SILVER_MINE:
-			swprintf( pString, lengthof( pString ), pTransactionText[ 16 ] );
+			swprintf( pString, uiLength, pTransactionText[ 16 ] );
 			break;
 
 		case PURCHASED_FLOWERS:
-			swprintf(pString, lengthof( pString ), L"%s", pTransactionText[ PURCHASED_FLOWERS ] );
+			swprintf(pString, uiLength, L"%s", pTransactionText[ PURCHASED_FLOWERS ] );
 			break;
 
 		case FULL_MEDICAL_REFUND:
-			swprintf(pString, lengthof( pString ), pTransactionText[ FULL_MEDICAL_REFUND ], gMercProfiles[pFinance->ubSecondCode].zNickname);
+			swprintf(pString, uiLength, pTransactionText[ FULL_MEDICAL_REFUND ], gMercProfiles[pFinance->ubSecondCode].zNickname);
 			break;
 
 		case PARTIAL_MEDICAL_REFUND:
-			swprintf(pString, lengthof( pString ), pTransactionText[ PARTIAL_MEDICAL_REFUND ],  gMercProfiles[pFinance->ubSecondCode].zNickname);
+			swprintf(pString, uiLength, pTransactionText[ PARTIAL_MEDICAL_REFUND ],  gMercProfiles[pFinance->ubSecondCode].zNickname);
 			break;
 
 		case NO_MEDICAL_REFUND:
-			swprintf(pString, lengthof( pString ), pTransactionText[ NO_MEDICAL_REFUND ], gMercProfiles[pFinance->ubSecondCode].zNickname);
+			swprintf(pString, uiLength, pTransactionText[ NO_MEDICAL_REFUND ], gMercProfiles[pFinance->ubSecondCode].zNickname);
 			break;
 
 		case TRANSFER_FUNDS_TO_MERC:
-			swprintf(pString, lengthof( pString ),pTransactionText[ TRANSFER_FUNDS_TO_MERC ],  gMercProfiles[pFinance->ubSecondCode].zNickname);
+			swprintf(pString, uiLength,pTransactionText[ TRANSFER_FUNDS_TO_MERC ],  gMercProfiles[pFinance->ubSecondCode].zNickname);
 			break;
 		case TRANSFER_FUNDS_FROM_MERC:
-			swprintf(pString, lengthof( pString ), pTransactionText[ TRANSFER_FUNDS_FROM_MERC ], gMercProfiles[pFinance->ubSecondCode].zNickname);
+			swprintf(pString, uiLength, pTransactionText[ TRANSFER_FUNDS_FROM_MERC ], gMercProfiles[pFinance->ubSecondCode].zNickname);
 			break;
 		case 	PAYMENT_TO_NPC:
-			swprintf(pString, lengthof( pString ), pTransactionText[ PAYMENT_TO_NPC ], gMercProfiles[ pFinance->ubSecondCode ].zNickname );
+			swprintf(pString, uiLength, pTransactionText[ PAYMENT_TO_NPC ], gMercProfiles[ pFinance->ubSecondCode ].zNickname );
 			break;
 		case( TRAIN_TOWN_MILITIA ):
 			{
@@ -1510,17 +1510,17 @@ void ProcessTransactionString(STR16 pString, FinanceUnitPtr pFinance)
 				UINT8 ubSectorY;
 				ubSectorX = (UINT8)SECTORX( pFinance->ubSecondCode );
 				ubSectorY = (UINT8)SECTORY( pFinance->ubSecondCode );
-				GetSectorIDString( ubSectorX, ubSectorY, 0, str, TRUE );
-				swprintf(pString, lengthof( pString ), pTransactionText[ TRAIN_TOWN_MILITIA ], str );
+				GetSectorIDString( ubSectorX, ubSectorY, 0, str, lengthof( str ), TRUE );
+				swprintf(pString, uiLength, pTransactionText[ TRAIN_TOWN_MILITIA ], str );
 			}
 			break;
 
 		case( PURCHASED_ITEM_FROM_DEALER ):
-			swprintf(pString, lengthof( pString ), pTransactionText[ PURCHASED_ITEM_FROM_DEALER ],  gMercProfiles[ pFinance->ubSecondCode ].zNickname );
+			swprintf(pString, uiLength, pTransactionText[ PURCHASED_ITEM_FROM_DEALER ],  gMercProfiles[ pFinance->ubSecondCode ].zNickname );
 			break;
 
 		case( MERC_DEPOSITED_MONEY_TO_PLAYER_ACCOUNT ):
-			swprintf(pString, lengthof( pString ), pTransactionText[ MERC_DEPOSITED_MONEY_TO_PLAYER_ACCOUNT ],  gMercProfiles[ pFinance->ubSecondCode ].zNickname );
+			swprintf(pString, uiLength, pTransactionText[ MERC_DEPOSITED_MONEY_TO_PLAYER_ACCOUNT ],  gMercProfiles[ pFinance->ubSecondCode ].zNickname );
 			break;
 
 	}

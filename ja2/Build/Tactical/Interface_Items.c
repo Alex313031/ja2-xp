@@ -972,7 +972,7 @@ void HandleRenderInvSlots( SOLDIERTYPE *pSoldier, UINT8 fDirtyLevel )
 		{
 			if ( fDirtyLevel == DIRTYLEVEL2 )
 			{
-				GetHelpTextForItem( pStr, &( pSoldier->inv[ cnt ] ), pSoldier );
+				GetHelpTextForItem( pStr, lengthof( pStr ), &( pSoldier->inv[ cnt ] ), pSoldier );
 
 				SetRegionFastHelpText( &(gSMInvRegion[ cnt ]), pStr );
 			}
@@ -2122,7 +2122,7 @@ void INVRenderItem( UINT32 uiBuffer, SOLDIERTYPE * pSoldier, OBJECTTYPE  *pObjec
 				swprintf( pStr, lengthof( pStr ), L"%s", ShortItemNames[ pObject->usAttachItem[ ubStatusIndex - RENDER_ITEM_ATTACHMENT1 ] ] );
 			}
 
-			fLineSplit = WrapString( pStr, pStr2, WORD_WRAP_INV_WIDTH, ITEM_FONT );
+			fLineSplit = WrapString( pStr, pStr2, lengthof( pStr2 ), WORD_WRAP_INV_WIDTH, ITEM_FONT );
 
 			VarFindFontCenterCoordinates( sX, sY, sWidth, sHeight , ITEM_FONT, &sFontX, &sFontY, pStr );
 			sFontY = sY + 1;
@@ -3388,7 +3388,7 @@ void RenderItemDescriptionBox( )
 
 				
 				SetFontForeground( 5 );
-				GetShortSectorString( ( INT16 ) SECTORX( KeyTable[ gpItemDescObject->ubKeyID ].usSectorFound ), ( INT16 ) SECTORY( KeyTable[ gpItemDescObject->ubKeyID ].usSectorFound ), sTempString  ); 
+				GetShortSectorString( ( INT16 ) SECTORX( KeyTable[ gpItemDescObject->ubKeyID ].usSectorFound ), ( INT16 ) SECTORY( KeyTable[ gpItemDescObject->ubKeyID ].usSectorFound ), sTempString, lengthof( sTempString ) ); 
 				swprintf( pStr, lengthof( pStr ), L"%s", sTempString );
 				FindFontRightCoordinates( (INT16)(gMapWeaponStats[ 4 ].sX + gsInvDescX ), (INT16)(gMapWeaponStats[ 4 ].sY + gsInvDescY ), 110 ,ITEM_STATS_HEIGHT ,pStr, BLOCKFONT2, &usX, &usY);
 				mprintf( usX, usY, pStr );
@@ -3834,7 +3834,7 @@ void RenderItemDescriptionBox( )
 
 				
 				SetFontForeground( 5 );
-				GetShortSectorString( ( INT16 ) SECTORX( KeyTable[ gpItemDescObject->ubKeyID ].usSectorFound ), ( INT16 ) SECTORY( KeyTable[ gpItemDescObject->ubKeyID ].usSectorFound ), sTempString  ); 
+				GetShortSectorString( ( INT16 ) SECTORX( KeyTable[ gpItemDescObject->ubKeyID ].usSectorFound ), ( INT16 ) SECTORY( KeyTable[ gpItemDescObject->ubKeyID ].usSectorFound ), sTempString, lengthof( sTempString ) ); 
 				swprintf( pStr, lengthof( pStr ), L"%s", sTempString );
 				FindFontRightCoordinates( (INT16)(gWeaponStats[ 4 ].sX + gsInvDescX ), (INT16)(gWeaponStats[ 4 ].sY + gsInvDescY ), 110 ,ITEM_STATS_HEIGHT ,pStr, BLOCKFONT2, &usX, &usY);
 				mprintf( usX, usY, pStr );
@@ -7081,7 +7081,7 @@ BOOLEAN AttemptToApplyCamo( SOLDIERTYPE *pSoldier, UINT16 usItemIndex )
 }
 
 
-void GetHelpTextForItem( INT16 *pzStr, OBJECTTYPE *pObject, SOLDIERTYPE *pSoldier )
+void GetHelpTextForItem( INT16 *pzStr, UINT32 uiLength, OBJECTTYPE *pObject, SOLDIERTYPE *pSoldier )
 {
 	INT16									pStr[ 250 ]; 
 	UINT16								usItem = pObject->usItem;
@@ -7093,7 +7093,7 @@ void GetHelpTextForItem( INT16 *pzStr, OBJECTTYPE *pObject, SOLDIERTYPE *pSoldie
 		if ( pSoldier->uiStatusFlags & SOLDIER_DEAD )
 		{
 			swprintf( pStr, lengthof( pStr ), L"" );
-			swprintf( pzStr, lengthof( pzStr ), L"%s", pStr );
+			swprintf( pzStr, uiLength, L"%s", pStr );
 			return;
 		}
 	}
@@ -7162,7 +7162,7 @@ void GetHelpTextForItem( INT16 *pzStr, OBJECTTYPE *pObject, SOLDIERTYPE *pSoldie
 	}
 
 	// Copy over...
-	swprintf( pzStr, lengthof( pzStr ), L"%s", pStr );
+	swprintf( pzStr, uiLength, L"%s", pStr );
 }
 
 

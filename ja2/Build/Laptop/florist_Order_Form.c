@@ -485,8 +485,8 @@ void ExitFloristOrderForm()
 	RemoveButton( guiFlowerOrderGalleryButton );
 
 	//Store the text fields
-	Get16BitStringFromField( 1, gsSentimentTextField );
-	Get16BitStringFromField( 2, gsNameTextField );
+	Get16BitStringFromField( 1, gsSentimentTextField, lengthof( gsSentimentTextField ) );
+	Get16BitStringFromField( 2, gsNameTextField, lengthof( gsNameTextField ) );
 	gbCurrentlySelectedCard = -1;
 
 
@@ -1037,12 +1037,12 @@ BOOLEAN CreateDestroyFlowerOrderDestDropDown( UINT8 ubDropDownMode )
 			//if its the personel sentiment field
 			if( ubTextFieldID == 1 )
 			{
-				Get16BitStringFromField( ubTextFieldID, gsSentimentTextField );
+				Get16BitStringFromField( ubTextFieldID, gsSentimentTextField, lengthof( gsSentimentTextField ) );
 			}
 			else if( ubTextFieldID == 2 )
 			{
 				//else its the name field
-				Get16BitStringFromField( ubTextFieldID, gsNameTextField );
+				Get16BitStringFromField( ubTextFieldID, gsNameTextField, lengthof( gsNameTextField ) );
 			}
 
 			SetActiveField(0);
@@ -1072,7 +1072,7 @@ BOOLEAN CreateDestroyFlowerOrderDestDropDown( UINT8 ubDropDownMode )
 
 			//disable the text entry fields
 //			DisableAllTextFields();
-				Get16BitStringFromField( 1, gsSentimentTextField );
+				Get16BitStringFromField( 1, gsSentimentTextField, lengthof( gsSentimentTextField ) );
 				KillTextInputMode();
 
 			//disable the clear order and accept order buttons, (their rendering interferes with the drop down graphics)
@@ -1265,12 +1265,12 @@ void HandleFloristOrderKeyBoardInput()
 					//if its the personel sentiment field
 					if( ubTextFieldID == 1 )
 					{
-						Get16BitStringFromField( ubTextFieldID, gsSentimentTextField );
+						Get16BitStringFromField( ubTextFieldID, gsSentimentTextField, lengthof( gsSentimentTextField ) );
 					}
 					else if( ubTextFieldID == 2 )
 					{
 						//else its the name field
-						Get16BitStringFromField( ubTextFieldID, gsNameTextField );
+						Get16BitStringFromField( ubTextFieldID, gsNameTextField, lengthof( gsNameTextField ) );
 					}
 
 					SetActiveField(0);

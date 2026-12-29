@@ -3548,7 +3548,7 @@ void AddStringsToMoveBox( void )
 
 
 	// add title
-	GetShortSectorString( sSelMapX, sSelMapY, sStringB );
+	GetShortSectorString( sSelMapX, sSelMapY, sStringB, lengthof( sStringB ) );
 	swprintf( sString, lengthof( sString ), L"%s %s", pMovementMenuStrings[ 0 ], sStringB );
 	AddMonoString(&hStringHandle, sString );
 
@@ -5523,7 +5523,7 @@ BOOLEAN NotifyPlayerWhenEnemyTakesControlOfImportantSector( INT16 sSectorX, INT1
 	}
 
 	// get the name of the sector
-	GetSectorIDString( sSectorX, sSectorY, bSectorZ, sString, TRUE );
+	GetSectorIDString( sSectorX, sSectorY, bSectorZ, sString, lengthof( sString ), TRUE );
 
 	bTownId = GetTownIdForSector( sSectorX, sSectorY );
 
@@ -5587,7 +5587,7 @@ BOOLEAN NotifyPlayerWhenEnemyTakesControlOfImportantSector( INT16 sSectorX, INT1
 	}
 
 	// get the name of the sector
-	GetSectorIDString( sSectorX, sSectorY, bSectorZ, sStringA, TRUE );
+	GetSectorIDString( sSectorX, sSectorY, bSectorZ, sStringA, lengthof( sStringA ), TRUE );
 
 	// now build the string
 	swprintf( sString, lengthof( sString ), pMapErrorString[ 17 ], sStringA );
@@ -5628,7 +5628,7 @@ void NotifyPlayerOfInvasionByEnemyForces( INT16 sSectorX, INT16 sSectorY, INT8 b
 	if( IsThisSectorASAMSector( sSectorX, sSectorY, bSectorZ ) )
 	{
 		// get sector id value
-		GetShortSectorString( sSectorX, sSectorY, sStringA );
+		GetShortSectorString( sSectorX, sSectorY, sStringA, lengthof( sStringA ) );
 
 		swprintf( sString, lengthof( sString ), pMapErrorString[ 22 ], sStringA );
 		DoScreenIndependantMessageBox( sString, MSG_BOX_FLAG_OK, ReturnCallback );
@@ -5636,7 +5636,7 @@ void NotifyPlayerOfInvasionByEnemyForces( INT16 sSectorX, INT16 sSectorY, INT8 b
 	else if( bTownId )
 	{
 		// get the name of the sector
-		GetSectorIDString( sSectorX, sSectorY, bSectorZ, sStringA, TRUE );
+		GetSectorIDString( sSectorX, sSectorY, bSectorZ, sStringA, lengthof( sStringA ), TRUE );
 
 		swprintf( sString, lengthof( sString ), pMapErrorString[ 23 ], sStringA );
 		DoScreenIndependantMessageBox( sString, MSG_BOX_FLAG_OK, ReturnCallback );
@@ -5644,7 +5644,7 @@ void NotifyPlayerOfInvasionByEnemyForces( INT16 sSectorX, INT16 sSectorY, INT8 b
 	else
 	{
 		// get sector id value
-		GetShortSectorString( sSectorX, sSectorY, sStringA );
+		GetShortSectorString( sSectorX, sSectorY, sStringA, lengthof( sStringA ) );
 
 		swprintf( sString, lengthof( sString ), pMapErrorString[ 24 ], sStringA );
 		ScreenMsg( FONT_MCOLOR_LTYELLOW, MSG_INTERFACE, sString );

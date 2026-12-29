@@ -132,7 +132,7 @@ extern UINT32	guiNumWorldItems;
 extern BOOLEAN fShowInventoryFlag;
 extern BOOLEAN fMapScreenBottomDirty;
 
-extern BOOLEAN ReduceStringLength( STR16 pString, UINT32 uiWidth, UINT32 uiFont );
+extern BOOLEAN ReduceStringLength( STR16 pString, UINT32 uiLength, UINT32 uiWidth, UINT32 uiFont );
 
 extern OBJECTTYPE gItemPointer;
 
@@ -363,7 +363,7 @@ BOOLEAN RenderItemInPoolSlot( INT32 iCurrentSlot, INT32 iFirstSlotOnPage )
 
 	if( StringPixLength( sString, MAP_IVEN_FONT ) >= ( MAP_INVEN_SLOT_WIDTH ) )
 	{
-		ReduceStringLength( sString, ( INT16 )( MAP_INVEN_SLOT_WIDTH - StringPixLength( L" ...", MAP_IVEN_FONT ) ), MAP_IVEN_FONT );
+		ReduceStringLength( sString, lengthof( sString ), ( INT16 )( MAP_INVEN_SLOT_WIDTH - StringPixLength( L" ...", MAP_IVEN_FONT ) ), MAP_IVEN_FONT );
 	}
 
 	FindFontCenterCoordinates( (INT16)( 4 + MAP_INVENTORY_POOL_SLOT_START_X + ( ( MAP_INVEN_SPACE_BTWN_SLOTS ) * ( iCurrentSlot / MAP_INV_SLOT_COLS ) ) ),
@@ -414,7 +414,7 @@ void UpdateHelpTextForInvnentoryStashSlots( void )
 	{
 			if( pInventoryPoolList[ iCounter + iFirstSlotOnPage ].o.ubNumberOfObjects > 0 ) 
 			{
-				GetHelpTextForItem( pStr , &( pInventoryPoolList[ iCounter + iFirstSlotOnPage ].o ), NULL );
+				GetHelpTextForItem( pStr, lengthof( pStr ) , &( pInventoryPoolList[ iCounter + iFirstSlotOnPage ].o ), NULL );
 				SetRegionFastHelpText( &(MapInventoryPoolSlots[ iCounter ] ), pStr );
 				
 				/*
@@ -2108,7 +2108,7 @@ void CheckGridNoOfItemsInMapScreenMapInventory()
 
 void SortSectorInventory( WORLDITEM *pInventory, UINT32 uiSizeOfArray )
 {
-	qsort( (LPVOID)pInventory, (size_t) uiSizeOfArray, sizeof(WORLDITEM), MapScreenSectorInventoryCompare );
+	qsort( pInventory, (size_t) uiSizeOfArray, sizeof(WORLDITEM), MapScreenSectorInventoryCompare );
 }
 
 

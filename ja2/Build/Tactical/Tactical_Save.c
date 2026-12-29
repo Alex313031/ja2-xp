@@ -2478,7 +2478,7 @@ BOOLEAN AddDeadSoldierToUnLoadedSector( INT16 sMapX, INT16 sMapY, UINT8 bMapZ, S
 {
 	UINT32			uiNumberOfItems;
 	WORLDITEM		*pWorldItems=NULL;
-	UINT				i;
+	UINT32				i;
 	UINT8				bCount=0;
 	UINT16			uiFlagsForWorldItems=0;
 	UINT16			usFlagsForRottingCorpse=0;
@@ -2923,7 +2923,7 @@ BOOLEAN JA2EncryptedFileWrite( HWFILE hFile, PTR pDest, UINT32 uiBytesToWrite, U
 
 void GetMapTempFileName( UINT32 uiType, STR pMapName, INT16 sMapX, INT16 sMapY, INT8 bMapZ )
 {
-	CHAR	zTempName[512];
+	CHAR8	zTempName[512];
 
 	//Convert the current sector location into a file name
 	GetMapFileName( sMapX,sMapY, bMapZ, zTempName, FALSE, FALSE );

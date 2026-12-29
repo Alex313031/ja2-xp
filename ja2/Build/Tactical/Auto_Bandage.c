@@ -346,7 +346,7 @@ BOOLEAN CreateAutoBandageString( void )
 	
 	if (ubDoctors == 1)
 	{	
-		swprintf( sAutoBandageString, lengthof( sAutoBandageString ), Message[STR_IS_APPLYING_FIRST_AID], MercPtrs[ubDoctor[0]]->name );
+		swprintf( sAutoBandageString, uiDoctorNameStringLength, Message[STR_IS_APPLYING_FIRST_AID], MercPtrs[ubDoctor[0]]->name );
 	}
 	else
 	{
@@ -373,7 +373,7 @@ BOOLEAN CreateAutoBandageString( void )
 				}
 			}
 		}
-		swprintf( sAutoBandageString, lengthof( sAutoBandageString ), Message[STR_ARE_APPLYING_FIRST_AID], sTemp, MercPtrs[ubDoctor[ubDoctors - 1]]->name );
+		swprintf( sAutoBandageString, uiDoctorNameStringLength, Message[STR_ARE_APPLYING_FIRST_AID], sTemp, MercPtrs[ubDoctor[ubDoctors - 1]]->name );
 		MemFree( sTemp );
 	}
 	return( TRUE );

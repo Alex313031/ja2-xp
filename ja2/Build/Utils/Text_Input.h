@@ -118,7 +118,7 @@ void SetInputFieldStringWith8BitString( UINT8 ubField, UINT8 *szNewText );
 
 //Allows external functions to access the strings within the fields at anytime.
 void Get8BitStringFromField( UINT8 ubField, UINT8 *szString );
-void Get16BitStringFromField( UINT8 ubField, UINT16 *szString );
+void Get16BitStringFromField( UINT8 ubField, UINT16 *szString, UINT32 uiLength );
 
 //Utility functions for the INPUTTYPE_EXCLUSIVE_24HOURCLOCK input type.
 UINT16 GetExclusive24HourTimeValueFromField( UINT8 ubField );

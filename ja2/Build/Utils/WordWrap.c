@@ -317,7 +317,7 @@ WRAPPED_STRING *LineWrap(UINT32 ulFont, UINT16 usLineWidthPixels, UINT16 *pusLin
 			}
 			else
 			{
-				CHAR	zText[1024];
+				CHAR8	zText[1024];
 
 				sprintf( zText, "LineWrap() Error!  The string ( %S ) has a word ( %S ) that is too long to fit into the required width of %d!  Please fix!!", pString, &TempString[usCurIndex], usLineWidthPixels  );
 
@@ -459,12 +459,14 @@ BOOLEAN DrawTextToScreen(STR16 pStr, UINT16 usLocX, UINT16 usLocY, UINT16 usWidt
 
 	SetFont(ulFont);
   
+#ifdef WINFONTS
   if ( USE_WINFONTS( ) )
   {
     COLORVAL Color = FROMRGB( 255, 255, 255 );
     SetWinFontForeColor( GET_WINFONT( ), &Color );
   }
   else
+#endif
   {
     SetFontForeground(ubColor);
     SetFontBackground( ubBackGroundColor );
@@ -473,6 +475,7 @@ BOOLEAN DrawTextToScreen(STR16 pStr, UINT16 usLocX, UINT16 usLocY, UINT16 usWidt
 	if( ulFlags & TEXT_SHADOWED )
 		ShadowText( FRAME_BUFFER, pStr, ulFont, (UINT16)(usPosX-1), (UINT16)(usPosY-1 ) );
 
+#ifdef WINFONTS
   if ( USE_WINFONTS( ) )
   {
 	  if( fDirty )
@@ -486,6 +489,7 @@ BOOLEAN DrawTextToScreen(STR16 pStr, UINT16 usLocX, UINT16 usLocY, UINT16 usWidt
 	  }
   }
   else
+#endif
   {
 	  if( fDirty )
 	  {
@@ -1951,7 +1955,7 @@ FileStringPtr GetFirstStringOnThisPage( FileStringPtr RecordList, UINT32 uiFont,
 
 
 
-BOOLEAN ReduceStringLength( STR16 pString, UINT32 uiWidthToFitIn, UINT32 uiFont )
+BOOLEAN ReduceStringLength( STR16 pString, UINT32 uiLength, UINT32 uiWidthToFitIn, UINT32 uiFont )
 {
 	wchar_t			OneChar[2];
 	UINT16			zTemp[ 1024 ];
@@ -2016,7 +2020,7 @@ BOOLEAN ReduceStringLength( STR16 pString, UINT32 uiWidthToFitIn, UINT32 uiFont 
 
 
 	//combine the temp string and the '...' to form the finished string
-	swprintf( pString, lengthof( pString ), L"%s%s", zTemp, zStrDots );
+	swprintf( pString, uiLength, L"%s%s", zTemp, zStrDots );
 
 	return( TRUE );
 }

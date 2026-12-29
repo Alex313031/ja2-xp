@@ -179,6 +179,8 @@ UINT8 FilledTilePositions( DB_STRUCTURE_TILE * pTile )
 // Structure database functions
 //
 
+void DeleteStructureFromTile( MAP_ELEMENT * pMapElement, STRUCTURE * pStructure );
+
 void FreeStructureFileRef( STRUCTURE_FILE_REF * pFileRef )
 { // Frees all of the memory associated with a file reference, including
   // the file reference structure itself

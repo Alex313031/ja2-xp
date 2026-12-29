@@ -595,7 +595,7 @@ void HandleInterfaceMessageForContinuingTrainingMilitia( SOLDIERTYPE *pSoldier )
 		if ( bTownId == BLANK_SECTOR )
 		{
 			// wilderness SAM site
-			GetSectorIDString( sSectorX, sSectorY, 0, sStringB, TRUE );
+			GetSectorIDString( sSectorX, sSectorY, 0, sStringB, lengthof( sStringB ), TRUE );
 			swprintf( sString, lengthof( sString ), pMilitiaConfirmStrings[ 10 ], sStringB, GetSectorIDString, MIN_RATING_TO_TRAIN_TOWN );
 		}
 		else
@@ -621,7 +621,7 @@ void HandleInterfaceMessageForContinuingTrainingMilitia( SOLDIERTYPE *pSoldier )
 
 	// ok to continue, ask player
 
-	GetSectorIDString( sSectorX, sSectorY, 0, sStringB, TRUE );
+	GetSectorIDString( sSectorX, sSectorY, 0, sStringB, lengthof( sStringB ), TRUE );
 	swprintf( sString, lengthof( sString ), pMilitiaConfirmStrings[ 3 ], sStringB, pMilitiaConfirmStrings[ 4 ], giTotalCostOfTraining );
 
 	// ask player whether he'd like to continue training
@@ -1198,11 +1198,11 @@ BOOLEAN MilitiaTrainingAllowedInTown( INT8 bTownId )
 	}
 }
 
-void BuildMilitiaPromotionsString( UINT16 *str )
+void BuildMilitiaPromotionsString( UINT16 *str, UINT32 uiLength )
 {
 	UINT16 pStr[256];
 	BOOLEAN fAddSpace = FALSE;
-	swprintf( str, lengthof( str ), L"" );
+	swprintf( str, uiLength, L"" );
 
 	if( !gbMilitiaPromotions )
 	{

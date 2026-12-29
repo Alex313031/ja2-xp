@@ -334,7 +334,7 @@ void AddTextToTownBox( void )
 	swprintf( wString, lengthof( wString ), L"%s:", pwTownInfoStrings[ 8 ] );
 	AddMonoString( &hStringHandle, wString );
 	wcscpy(wString, L"");
-	GetSectorFacilitiesFlags( bCurrentTownMineSectorX, bCurrentTownMineSectorY, wString );
+	GetSectorFacilitiesFlags( bCurrentTownMineSectorX, bCurrentTownMineSectorY, wString, lengthof( wString ) );
 	AddSecondColumnMonoString( &hStringHandle, wString );
 
 	// the concept of control is only meaningful in sectors where militia can be trained
@@ -364,7 +364,7 @@ void AddTextToTownBox( void )
 		// Associated Mine: Sector
 	  swprintf( wString, lengthof( wString ), L"%s:",  pwTownInfoStrings[ 4 ] );
 		AddMonoString( &hStringHandle, wString );
-	  GetShortSectorString( ( INT16 )( sMineSector % MAP_WORLD_X ), ( INT16 )( sMineSector / MAP_WORLD_X ), wString );
+	  GetShortSectorString( ( INT16 )( sMineSector % MAP_WORLD_X ), ( INT16 )( sMineSector / MAP_WORLD_X ), wString, lengthof( wString ) );
 		AddSecondColumnMonoString( &hStringHandle, wString );
 	}
 }
@@ -555,7 +555,7 @@ void AddSectorToBox(void)
 	swprintf( wString, lengthof( wString ), L"%s:", pwMiscSectorStrings[ 1 ]);
 	AddMonoString( &hStringHandle, wString );
 
-	GetShortSectorString( bCurrentTownMineSectorX, bCurrentTownMineSectorY, wString );
+	GetShortSectorString( bCurrentTownMineSectorX, bCurrentTownMineSectorY, wString, lengthof( wString ) );
 	if (bCurrentTownMineSectorZ != 0 )
 	{
 		swprintf( wString2, lengthof( wString2 ), L"-%d", bCurrentTownMineSectorZ );

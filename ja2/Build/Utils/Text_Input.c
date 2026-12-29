@@ -272,12 +272,12 @@ void AddTextInputField( INT16 sLeft, INT16 sTop, INT16 sWidth, INT16 sHeight, IN
 	{
 		pNode->ubStrLen = (UINT8)wcslen( szInitText );		
 		Assert( pNode->ubStrLen <= ubMaxChars );
-		swprintf( pNode->szString, lengthof( pNode->szString ), szInitText );
+		swprintf( pNode->szString, ubMaxChars + 1, L"%s", szInitText );
 	}
 	else
 	{
 		pNode->ubStrLen = 0;
-		swprintf( pNode->szString, lengthof( pNode->szString ), L"" );
+		swprintf( pNode->szString, ubMaxChars + 1, L"" );
 	}
 	pNode->ubMaxChars = ubMaxChars; //max string length
 
@@ -395,12 +395,12 @@ void SetInputFieldStringWith16BitString( UINT8 ubField, UINT16 *szNewText )
 			{
 				curr->ubStrLen = (UINT8)wcslen( szNewText );
 				Assert( curr->ubStrLen <= curr->ubMaxChars );
-				swprintf( curr->szString, lengthof( curr->szString ), szNewText );
+				swprintf( curr->szString, curr->ubMaxChars + 1, L"%s", szNewText );
 			}
 			else if( !curr->fUserField )
 			{
 				curr->ubStrLen = 0;
-				swprintf( curr->szString, lengthof( curr->szString ), L"");
+				swprintf( curr->szString, curr->ubMaxChars + 1, L"");
 			}
 			else
 			{
@@ -424,12 +424,12 @@ void SetInputFieldStringWith8BitString( UINT8 ubField, UINT8 *szNewText )
 			{
 				curr->ubStrLen = (UINT8)strlen( szNewText );
 				Assert( curr->ubStrLen <= curr->ubMaxChars );
-				swprintf( curr->szString, lengthof( curr->szString ), L"%S", szNewText );
+				swprintf( curr->szString, curr->ubMaxChars + 1, L"%S", szNewText );
 			}
 			else if( !curr->fUserField )
 			{
 				curr->ubStrLen = 0;
-				swprintf( curr->szString, lengthof( curr->szString ), L"" );
+				swprintf( curr->szString, curr->ubMaxChars + 1, L"" );
 			}
 			else
 			{
@@ -458,7 +458,7 @@ void Get8BitStringFromField( UINT8 ubField, UINT8 *szString )
 	szString[0] = '\0';
 }
 
-void Get16BitStringFromField( UINT8 ubField, UINT16 *szString )
+void Get16BitStringFromField( UINT8 ubField, UINT16 *szString, UINT32 uiLength )
 {
 	TEXTINPUTNODE *curr;
   curr = gpTextInputHead;
@@ -466,7 +466,7 @@ void Get16BitStringFromField( UINT8 ubField, UINT16 *szString )
 	{
 		if( curr->ubID == ubField )
 		{
-			swprintf( szString, lengthof( szString ), curr->szString );
+			swprintf( szString, uiLength, L"%s", curr->szString );
 			return;
 		}
 		curr = curr->next;
@@ -481,7 +481,7 @@ INT32 GetNumericStrictValueFromField( UINT8 ubField )
 	UINT16 *ptr;
 	UINT16 str[20];
 	INT32 total;
-	Get16BitStringFromField( ubField, str );
+	Get16BitStringFromField( ubField, str, lengthof( str ) );
 	//Blank string, so return -1
 	if( str[0] == '\0' )
 		return -1;
@@ -515,14 +515,14 @@ void SetInputFieldStringWithNumericStrictValue( UINT8 ubField, INT32 iNumber )
 			if( curr->fUserField )
 				AssertMsg( 0, String( "Attempting to illegally set text into user field %d", curr->ubID ) );
 			if( iNumber < 0 ) //negative number converts to blank string
-				swprintf( curr->szString, lengthof( curr->szString ), L"" );
+				swprintf( curr->szString, curr->ubMaxChars + 1, L"" );
 			else 
 			{
 				INT32 iMax = (INT32)pow( 10.0, curr->ubMaxChars );
 				if( iNumber > iMax ) //set string to max value based on number of chars.
-					swprintf( curr->szString, lengthof( curr->szString ), L"%d", iMax - 1 );
+					swprintf( curr->szString, curr->ubMaxChars + 1, L"%d", iMax - 1 );
 				else	//set string to the number given
-					swprintf( curr->szString, lengthof( curr->szString ), L"%d", iNumber );
+					swprintf( curr->szString, curr->ubMaxChars + 1, L"%d", iNumber );
 			}
 			curr->ubStrLen = (UINT8)wcslen( curr->szString );
 			return;

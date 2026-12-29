@@ -89,7 +89,7 @@ void AutoResolveBattleCallback( GUI_BUTTON *btn, INT32 reason );
 void GoToSectorCallback( GUI_BUTTON *btn, INT32 reason );
 void RetreatMercsCallback( GUI_BUTTON *btn, INT32 reason );
 
-void GetSoldierConditionInfo( SOLDIERTYPE *pSoldier, UINT16 *szCondition, UINT8 *pubHPPercent, UINT8 *pubBPPercent );
+void GetSoldierConditionInfo( SOLDIERTYPE *pSoldier, UINT16 *szCondition, UINT32 uiLength, UINT8 *pubHPPercent, UINT8 *pubBPPercent );
 
 void CheckForRobotAndIfItsControlled( void );
 
@@ -1077,7 +1077,7 @@ void RenderPreBattleInterface()
 		SetFontForeground( FONT_YELLOW );
 		SetFontShadow( FONT_NEARBLACK );
 
-		GetSectorIDString( gubPBSectorX, gubPBSectorY, gubPBSectorZ, pSectorName, TRUE );
+		GetSectorIDString( gubPBSectorX, gubPBSectorY, gubPBSectorZ, pSectorName, lengthof( pSectorName ), TRUE );
 		mprintf( 70, 17, L"%s %s", gpStrategicString[ STR_PB_SECTOR ], pSectorName );
 
 		//enemy 
@@ -1137,7 +1137,7 @@ void RenderPreBattleInterface()
 					x = 72 + (54-StringPixLength( str, BLOCKFONT2)) / 2;
 					mprintf( x, y, str );
 					//COND
-					GetSoldierConditionInfo( MercPtrs[ i ], str, &ubHPPercent, &ubBPPercent );
+					GetSoldierConditionInfo( MercPtrs[ i ], str, lengthof( str ), &ubHPPercent, &ubBPPercent );
 					x = 129 + (58-StringPixLength( str, BLOCKFONT2)) / 2;
 					mprintf( x, y, str );
 					//HP
@@ -1394,7 +1394,7 @@ enum
 	COND_DEAD
 };
 
-void GetSoldierConditionInfo( SOLDIERTYPE *pSoldier, UINT16 *szCondition, UINT8 *pubHPPercent, UINT8 *pubBPPercent )
+void GetSoldierConditionInfo( SOLDIERTYPE *pSoldier, UINT16 *szCondition, UINT32 uiLength, UINT8 *pubHPPercent, UINT8 *pubBPPercent )
 {
 	Assert( pSoldier );
 	*pubHPPercent = (UINT8)(pSoldier->bLife * 100 / pSoldier->bLifeMax);
@@ -1402,39 +1402,39 @@ void GetSoldierConditionInfo( SOLDIERTYPE *pSoldier, UINT16 *szCondition, UINT8 
 	//Go from the worst condition to the best.
 	if( !pSoldier->bLife )
 	{ //0 life
-		swprintf( szCondition, lengthof( szCondition ), pConditionStrings[ COND_DEAD ] );
+		swprintf( szCondition, uiLength, pConditionStrings[ COND_DEAD ] );
 	}
 	else if( pSoldier->bLife < OKLIFE && pSoldier->bBleeding )
 	{ //life less than OKLIFE and bleeding
-		swprintf( szCondition, lengthof( szCondition ), pConditionStrings[ COND_DYING ] );
+		swprintf( szCondition, uiLength, pConditionStrings[ COND_DYING ] );
 	}
 	else if( pSoldier->bBreath < OKBREATH && pSoldier->bCollapsed )
 	{ //breath less than OKBREATH
-		swprintf( szCondition, lengthof( szCondition ), pConditionStrings[ COND_UNCONCIOUS ] );
+		swprintf( szCondition, uiLength, pConditionStrings[ COND_UNCONCIOUS ] );
 	}
 	else if( pSoldier->bBleeding > MIN_BLEEDING_THRESHOLD)
 	{ //bleeding
-		swprintf( szCondition, lengthof( szCondition ), pConditionStrings[ COND_BLEEDING ] );
+		swprintf( szCondition, uiLength, pConditionStrings[ COND_BLEEDING ] );
 	}
 	else if( pSoldier->bLife*100 < pSoldier->bLifeMax*50 )
 	{ //less than 50% life
-		swprintf( szCondition, lengthof( szCondition ), pConditionStrings[ COND_WOUNDED ] );
+		swprintf( szCondition, uiLength, pConditionStrings[ COND_WOUNDED ] );
 	}
 	else if( pSoldier->bBreath < 50 )
 	{ //breath less than half
-		swprintf( szCondition, lengthof( szCondition ), pConditionStrings[ COND_FATIGUED ] );
+		swprintf( szCondition, uiLength, pConditionStrings[ COND_FATIGUED ] );
 	}
 	else if( pSoldier->bLife*100 < pSoldier->bLifeMax*67 )
 	{ //less than 67% life
-		swprintf( szCondition, lengthof( szCondition ), pConditionStrings[ COND_FAIR ] );
+		swprintf( szCondition, uiLength, pConditionStrings[ COND_FAIR ] );
 	}
 	else if( pSoldier->bLife*100 < pSoldier->bLifeMax*86 )
 	{ //less than 86% life
-		swprintf( szCondition, lengthof( szCondition ), pConditionStrings[ COND_GOOD ] );
+		swprintf( szCondition, uiLength, pConditionStrings[ COND_GOOD ] );
 	}
 	else
 	{ //86%+ life
-		swprintf( szCondition, lengthof( szCondition ), pConditionStrings[ COND_EXCELLENT ] );
+		swprintf( szCondition, uiLength, pConditionStrings[ COND_EXCELLENT ] );
 	}
 }
 

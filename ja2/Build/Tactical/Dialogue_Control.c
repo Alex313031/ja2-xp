@@ -73,10 +73,10 @@ typedef struct
 	INT32		iFaceIndex;
 	INT32		iTimeStamp;
 	UINT32	uiSpecialEventFlag;
-	UINT32	uiSpecialEventData;
-	UINT32	uiSpecialEventData2;
-	UINT32	uiSpecialEventData3;
-	UINT32	uiSpecialEventData4;
+	uintptr_t	uiSpecialEventData;
+	uintptr_t	uiSpecialEventData2;
+	uintptr_t	uiSpecialEventData3;
+	uintptr_t	uiSpecialEventData4;
 	BOOLEAN	fFromSoldier;
 	BOOLEAN	fDelayed;
 	BOOLEAN fPauseTime;
@@ -1012,7 +1012,7 @@ void HandleDialogue( )
 				CHAR16 wTempString[ 128 ];
 
 				// tell player about stat increase
-				BuildStatChangeString( wTempString, pSoldier->name, ( BOOLEAN ) QItem->uiSpecialEventData, ( INT16 ) QItem->uiSpecialEventData2, ( UINT8 ) QItem->uiSpecialEventData3 );
+				BuildStatChangeString( wTempString, lengthof( wTempString ), pSoldier->name, ( BOOLEAN ) QItem->uiSpecialEventData, ( INT16 ) QItem->uiSpecialEventData2, ( UINT8 ) QItem->uiSpecialEventData3 );
 				ScreenMsg( FONT_MCOLOR_LTYELLOW, MSG_INTERFACE, wTempString );
 			}
 		}
@@ -1217,7 +1217,7 @@ BOOLEAN DelayedTacticalCharacterDialogue( SOLDIERTYPE *pSoldier, UINT16 usQuoteN
 }
 
 
-BOOLEAN TacticalCharacterDialogueWithSpecialEvent( SOLDIERTYPE *pSoldier, UINT16 usQuoteNum, UINT32 uiFlag, UINT32 uiData1, UINT32 uiData2 )
+BOOLEAN TacticalCharacterDialogueWithSpecialEvent( SOLDIERTYPE *pSoldier, UINT16 usQuoteNum, UINT32 uiFlag, uintptr_t uiData1, uintptr_t uiData2 )
 {
 	if ( pSoldier->ubProfile == NO_PROFILE )
 	{
@@ -1237,7 +1237,7 @@ BOOLEAN TacticalCharacterDialogueWithSpecialEvent( SOLDIERTYPE *pSoldier, UINT16
 	return( CharacterDialogueWithSpecialEvent( pSoldier->ubProfile, usQuoteNum, pSoldier->iFaceIndex, DIALOGUE_TACTICAL_UI, TRUE, FALSE, uiFlag, uiData1, uiData2 ) );
 }
 
-BOOLEAN TacticalCharacterDialogueWithSpecialEventEx( SOLDIERTYPE *pSoldier, UINT16 usQuoteNum, UINT32 uiFlag, UINT32 uiData1, UINT32 uiData2, UINT32 uiData3 )
+BOOLEAN TacticalCharacterDialogueWithSpecialEventEx( SOLDIERTYPE *pSoldier, UINT16 usQuoteNum, UINT32 uiFlag, uintptr_t uiData1, uintptr_t uiData2, uintptr_t uiData3 )
 {
 	if ( pSoldier->ubProfile == NO_PROFILE )
 	{
@@ -1359,7 +1359,7 @@ BOOLEAN TacticalCharacterDialogue( SOLDIERTYPE *pSoldier, UINT16 usQuoteNum )
 // NB;				The queued system is not yet implemented, but will be transpatent to the caller....
 
 
-BOOLEAN CharacterDialogueWithSpecialEvent( UINT8 ubCharacterNum, UINT16 usQuoteNum, INT32 iFaceIndex, UINT8 bUIHandlerID, BOOLEAN fFromSoldier, BOOLEAN fDelayed, UINT32 uiFlag, UINT32 uiData1, UINT32 uiData2 )
+BOOLEAN CharacterDialogueWithSpecialEvent( UINT8 ubCharacterNum, UINT16 usQuoteNum, INT32 iFaceIndex, UINT8 bUIHandlerID, BOOLEAN fFromSoldier, BOOLEAN fDelayed, UINT32 uiFlag, uintptr_t uiData1, uintptr_t uiData2 )
 {
 	DIALOGUE_Q_STRUCT				*QItem;
 
@@ -1392,7 +1392,7 @@ BOOLEAN CharacterDialogueWithSpecialEvent( UINT8 ubCharacterNum, UINT16 usQuoteN
 	return( TRUE );
 }
 
-BOOLEAN CharacterDialogueWithSpecialEventEx( UINT8 ubCharacterNum, UINT16 usQuoteNum, INT32 iFaceIndex, UINT8 bUIHandlerID, BOOLEAN fFromSoldier, BOOLEAN fDelayed, UINT32 uiFlag, UINT32 uiData1, UINT32 uiData2, UINT32 uiData3 )
+BOOLEAN CharacterDialogueWithSpecialEventEx( UINT8 ubCharacterNum, UINT16 usQuoteNum, INT32 iFaceIndex, UINT8 bUIHandlerID, BOOLEAN fFromSoldier, BOOLEAN fDelayed, UINT32 uiFlag, uintptr_t uiData1, uintptr_t uiData2, uintptr_t uiData3 )
 {
 	DIALOGUE_Q_STRUCT				*QItem;
 
@@ -1458,7 +1458,7 @@ BOOLEAN CharacterDialogue( UINT8 ubCharacterNum, UINT16 usQuoteNum, INT32 iFaceI
 }
 
 
-BOOLEAN SpecialCharacterDialogueEvent( UINT32 uiSpecialEventFlag, UINT32 uiSpecialEventData1, UINT32 uiSpecialEventData2, UINT32 uiSpecialEventData3, INT32 iFaceIndex, UINT8 bUIHandlerID )
+BOOLEAN SpecialCharacterDialogueEvent( UINT32 uiSpecialEventFlag, uintptr_t uiSpecialEventData1, uintptr_t uiSpecialEventData2, uintptr_t uiSpecialEventData3, INT32 iFaceIndex, UINT8 bUIHandlerID )
 {
 	DIALOGUE_Q_STRUCT				*QItem;
 
@@ -1489,7 +1489,7 @@ BOOLEAN SpecialCharacterDialogueEvent( UINT32 uiSpecialEventFlag, UINT32 uiSpeci
 	return( TRUE );
 }
 
-BOOLEAN SpecialCharacterDialogueEventWithExtraParam( UINT32 uiSpecialEventFlag, UINT32 uiSpecialEventData1, UINT32 uiSpecialEventData2, UINT32 uiSpecialEventData3, UINT32 uiSpecialEventData4, INT32 iFaceIndex, UINT8 bUIHandlerID )
+BOOLEAN SpecialCharacterDialogueEventWithExtraParam( UINT32 uiSpecialEventFlag, uintptr_t uiSpecialEventData1, uintptr_t uiSpecialEventData2, uintptr_t uiSpecialEventData3, uintptr_t uiSpecialEventData4, INT32 iFaceIndex, UINT8 bUIHandlerID )
 {
 	DIALOGUE_Q_STRUCT				*QItem;
 
@@ -1815,7 +1815,7 @@ BOOLEAN GetDialogue( UINT8 ubCharacterNum, UINT16 usQuoteNum, UINT32 iDataSize, 
 				LoadEncryptedDataFromFile( pFilename, zDialogueText, usQuoteNum * iDataSize, iDataSize );
 				if(zDialogueText[0] == 0) 
         {
-					swprintf( zDialogueText, lengthof( zDialogueText ), L"I have no text in the EDT file ( %d ) %S", usQuoteNum, pFilename );
+					swprintf( zDialogueText, iDataSize / sizeof( CHAR16 ), L"I have no text in the EDT file ( %d ) %S", usQuoteNum, pFilename );
 
 #ifndef JA2BETAVERSION
           return( FALSE );
@@ -1824,7 +1824,7 @@ BOOLEAN GetDialogue( UINT8 ubCharacterNum, UINT16 usQuoteNum, UINT32 iDataSize, 
 			} 
 			else
 			{
-				swprintf( zDialogueText, lengthof( zDialogueText ), L"I have no text in the file ( %d ) %S", usQuoteNum , pFilename );
+				swprintf( zDialogueText, iDataSize / sizeof( CHAR16 ), L"I have no text in the file ( %d ) %S", usQuoteNum , pFilename );
 
 #ifndef JA2BETAVERSION
           return( FALSE );
@@ -1849,8 +1849,6 @@ BOOLEAN GetDialogue( UINT8 ubCharacterNum, UINT16 usQuoteNum, UINT32 iDataSize, 
 		CHAR8 sString[512];
 
 		sprintf( sString, "ERROR: Missing file for character # %d, quote # %d", ubCharacterNum, usQuoteNum );
-    ShowCursor(TRUE);
-    ShowCursor(TRUE);
     ShutdownWithErrorBox( sString );
   }
 */
@@ -2331,9 +2329,9 @@ void RenderFaceOverlay( VIDEO_OVERLAY *pBlitter )
 			// What sector are we in, ( and is it the same as ours? )
 			if ( pSoldier->sSectorX != gWorldSectorX || pSoldier->sSectorY != gWorldSectorY || pSoldier->bSectorZ != gbWorldSectorZ || pSoldier->fBetweenSectors )
 			{
-				GetSectorIDString( pSoldier->sSectorX, pSoldier->sSectorY, pSoldier->bSectorZ, zTownIDString, FALSE );
+				GetSectorIDString( pSoldier->sSectorX, pSoldier->sSectorY, pSoldier->bSectorZ, zTownIDString, lengthof( zTownIDString ), FALSE );
 
-        ReduceStringLength( zTownIDString, 64 , BLOCKFONT2 );
+        ReduceStringLength( zTownIDString, lengthof( zTownIDString ), 64 , BLOCKFONT2 );
 
 				VarFindFontCenterCoordinates( (INT16)( pBlitter->sX + 12 ), (INT16)( pBlitter->sY + 68 ), 73, 9, BLOCKFONT2, &sFontX, &sFontY, L"%s", zTownIDString );
 				mprintf( sFontX, sFontY, L"%s", zTownIDString );
