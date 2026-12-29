@@ -1496,7 +1496,7 @@ BOOLEAN RemfromList(HLIST hList, void *pdata, UINT32 uiPos)
 			DbgMessage(TOPIC_LIST_CONTAINERS, DBG_LEVEL_0, "Could not copy the data from list");
 			return FALSE;
 		}
-		if (do_copy(hList, uiOffsetDst, uiOffsetSrc, uiTail-uiOffsetSrc) == FALSE)
+		if (do_copy(hList, uiOffsetDst, uiOffsetSrc, uiTail-uiOffsetDst) == FALSE)
 		{
 			DbgMessage(TOPIC_LIST_CONTAINERS, DBG_LEVEL_0, "Could not remove the data the list");
 			return FALSE;

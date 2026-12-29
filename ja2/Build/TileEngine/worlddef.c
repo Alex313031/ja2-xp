@@ -272,11 +272,12 @@ BOOLEAN InitializeWorld( )
 
 	// Initialize world data
 
-	gpWorldLevelData = MemAlloc( WORLD_MAX * sizeof( MAP_ELEMENT ) );
+	// Soldiers that are dead or not on the map have the grid number NOWHERE, so that needs an empty tile too
+	gpWorldLevelData = MemAlloc( ( NOWHERE + 1 ) * sizeof( MAP_ELEMENT ) );
 	CHECKF( gpWorldLevelData );
 
 	// Zero world
-	memset( gpWorldLevelData, 0, WORLD_MAX * sizeof( MAP_ELEMENT ) );
+	memset( gpWorldLevelData, 0, ( NOWHERE + 1 ) * sizeof( MAP_ELEMENT ) );
 
 	// Init room database
 	InitRoomDatabase( );
@@ -3388,7 +3389,7 @@ void TrashWorld( void )
 	}
 
 	// Zero world
-	memset( gpWorldLevelData, 0, WORLD_MAX * sizeof( MAP_ELEMENT ) );
+	memset( gpWorldLevelData, 0, ( NOWHERE + 1 ) * sizeof( MAP_ELEMENT ) );
 
 	// Set some default flags
 	for ( cnt = 0; cnt < WORLD_MAX; cnt++ )

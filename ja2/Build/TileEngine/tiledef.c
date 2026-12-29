@@ -1047,6 +1047,13 @@ BOOLEAN	GetTileType( UINT16 usIndex, UINT32 *puiType )
 
 	CHECKF( usIndex != NO_TILE );
 
+	// Cached tiles like smoke and explosions are not in the database
+	if ( usIndex >= NUMBEROFTILES )
+	{
+		*puiType = NUMBEROFTILETYPES;
+		return( FALSE );
+	}
+
 	// Get tile element
 	TileElem = gTileDatabase[ usIndex ];
 
@@ -1197,6 +1204,13 @@ BOOLEAN GetWallOrientation( UINT16 usIndex, UINT16 *pusWallOrientation )
   TILE_ELEMENT		TileElem;
 
 	CHECKF( usIndex != NO_TILE );
+
+	// Cached tiles like smoke and explosions are not in the database
+	if ( usIndex >= NUMBEROFTILES )
+	{
+		*pusWallOrientation = NO_ORIENTATION;
+		return( FALSE );
+	}
 
 	// Get tile element
 	TileElem = gTileDatabase[ usIndex ];

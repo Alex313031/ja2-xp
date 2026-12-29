@@ -2381,7 +2381,7 @@ BOOLEAN LightHideWall(INT16 sX, INT16 sY, INT16 sSrcX, INT16 sSrcY)
 LEVELNODE *pStruct;
 UINT32 uiTile;
 BOOLEAN fRerender=FALSE, fHitWall=FALSE, fDoRightWalls=TRUE, fDoLeftWalls=TRUE;
-TILE_ELEMENT *TileElem;
+UINT16 usWallOrientation = NO_ORIENTATION;
 
 	Assert(gpWorldLevelData!=NULL);
 
@@ -2396,8 +2396,8 @@ TILE_ELEMENT *TileElem;
 	pStruct=gpWorldLevelData[uiTile].pStructHead;
 	while(pStruct!=NULL)
 	{
-		TileElem = &(gTileDatabase[pStruct->usIndex]);
-		switch(TileElem->usWallOrientation)
+		GetWallOrientation( pStruct->usIndex, &usWallOrientation );
+		switch(usWallOrientation)
 		{
 			case INSIDE_TOP_RIGHT:
 			case OUTSIDE_TOP_RIGHT:
@@ -2417,8 +2417,8 @@ TILE_ELEMENT *TileElem;
 	pStruct=gpWorldLevelData[uiTile].pStructHead;
 	while(pStruct!=NULL)
 	{
-		TileElem = &(gTileDatabase[pStruct->usIndex]);
-		switch(TileElem->usWallOrientation)
+		GetWallOrientation( pStruct->usIndex, &usWallOrientation );
+		switch(usWallOrientation)
 		{
 			case NO_ORIENTATION:
 				break;

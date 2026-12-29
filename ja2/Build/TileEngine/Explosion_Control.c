@@ -234,7 +234,7 @@ void InternalIgniteExplosion( UINT8 ubOwner, INT16 sX, INT16 sY, INT16 sZ, INT16
 	ExpParams.sGridNo			= sGridNo;
 	ExpParams.usItem			= usItem;
 	ExpParams.fLocate			= fLocate;
-	ExpParams.bLevel			= bLevel;
+	ExpParams.bLevel			= (INT8)min( bLevel, 1 );		// an object that explodes high above a roof has level 2
 
 	GenerateExplosion( &ExpParams );
 			
@@ -1152,8 +1152,8 @@ void ExplosiveDamageGridNo( INT16 sGridNo, INT16 sWoundAmt, UINT32 uiDist, BOOLE
 			sBaseGridNo = pBaseStructure->sGridNo;
 			ubNumberOfTiles = pBaseStructure->pDBStructureRef->pDBStructure->ubNumberOfTiles;
 			fMultiStructure = ( ( pBaseStructure->fFlags & STRUCTURE_MULTI ) != 0 );
-      ppTile = MemAlloc( sizeof( DB_STRUCTURE_TILE ) * ubNumberOfTiles );
-      memcpy( ppTile, pBaseStructure->pDBStructureRef->ppTile, sizeof( DB_STRUCTURE_TILE ) * ubNumberOfTiles );
+      ppTile = MemAlloc( sizeof( DB_STRUCTURE_TILE * ) * ubNumberOfTiles );
+      memcpy( ppTile, pBaseStructure->pDBStructureRef->ppTile, sizeof( DB_STRUCTURE_TILE * ) * ubNumberOfTiles );
 
 			if ( bMultiStructSpecialFlag == -1 )
 			{
