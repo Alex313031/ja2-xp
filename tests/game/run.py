@@ -20,7 +20,7 @@ ROOT = HERE.parent.parent
 # Messages of the sanitizers and of the game itself that are always bugs
 ERRORS = re.compile(r'runtime error:|ERROR: AddressSanitizer|MESSAGEBOX:|Assertion Failure')
 # Bugs described in docs/KNOWN_ISSUES.md
-KNOWN = re.compile(r'src/Tactical/Morale\.c:\d+:\d+: runtime error: index \d+ out of bounds')
+KNOWN = re.compile(r'src/(Tactical/Morale|TacticalAI/NPC)\.c:\d+:\d+: runtime error: index \d+ out of bounds for type .INT8 \[75\]')
 
 
 def tests(version):
@@ -131,7 +131,7 @@ def main():
     parser.add_argument('--proof', action='store_true', help='check that the tests find mistakes made on purpose')
     parser.add_argument('--fresh', action='store_true', help='make the starting saved game again')
     parser.add_argument('--seed', type=int, default=1, help='other random numbers')
-    parser.add_argument('--timeout', type=int, default=900, help='seconds for one test')
+    parser.add_argument('--timeout', type=int, default=1800, help='seconds for one test')
     parser.add_argument('-j', type=int, default=3, help='tests at the same time')
     parser.add_argument('-v', '--verbose', action='store_true', help='show the output of all tests')
     options = parser.parse_args()

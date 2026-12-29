@@ -93,6 +93,23 @@ def quick_keys():
         check(abs(v('guiGameClock') - before) < 120, 'the time is wrong')
 
 
+def quick_load_inventory():
+    """Quick load with the key while the inventory of a merc is open"""
+    check(_quick_save(), 'saving')
+    who = mercs()[0]
+    call('SelectSoldier(%d,0,1)' % who)
+    frames(10)
+    put('gbNewPanel', const('SM_PANEL'))
+    put('gubNewPanelParam', who)
+    put('gfSwitchPanel', 1)
+    frames(20)
+    check(v('gsCurInterfacePanel') == const('SM_PANEL') and v('gpSMCurrentMerc->ubID') == who, 'the inventory is not open')
+    put('gubSaveGameLoc', 200)
+    key('l', 'Left Alt')
+    check(wait(_loaded, 40), 'not loaded, screen', screen_name())
+    seconds(3)
+
+
 def save_screen():
     """The screen for saving and loading, with real clicks"""
     for place in PLACES:

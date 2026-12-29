@@ -19,7 +19,8 @@ try:
     if slot:
         game.load(slot)
     test()
-    game.screenshot('end')
+    if gdb.selected_inferior().pid:
+        game.screenshot('end')
     game.say('DONE')
 except game.Stop as error:
     if str(error):

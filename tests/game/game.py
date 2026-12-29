@@ -186,6 +186,19 @@ def frames(count=1):
         raise Stop
 
 
+def program_ends(limit=20000):
+    """Lets the game run until it ends by itself, True if it ended without an error"""
+    for _ in range(limit // 100):
+        put('giDriverFrames', 100)
+        gdb.execute('continue', to_string=True)
+        if not gdb.selected_inferior().pid:
+            return v('$_exitcode') == 0
+        if gdb.newest_frame().name() != 'DriverStop':
+            fail('CRASH:', gdb.execute('backtrace 14', to_string=True))
+            raise Stop
+    return False
+
+
 def seconds(time_in_game):
     frames(max(1, int(time_in_game * FRAMES_PER_SECOND)))
 
@@ -266,11 +279,12 @@ def screen_name(number=None):
 
 
 def answer(yes=True):
-    """Closes a message box"""
+    """Closes a message box. The answer is True, False or 'lie'"""
     if not on('MSG_BOX_SCREEN'):
         return
-    if v('gMsgBox.usFlags') & (const('MSG_BOX_FLAG_YESNO') | const('MSG_BOX_FLAG_YESNOCONTRACT')):
-        result = 'MSG_BOX_RETURN_YES' if yes else 'MSG_BOX_RETURN_NO'
+    questions = 'MSG_BOX_FLAG_YESNO', 'MSG_BOX_FLAG_YESNOCONTRACT', 'MSG_BOX_FLAG_YESNOLIE'
+    if any(v('gMsgBox.usFlags') & const(name) for name in questions):
+        result = {True: 'MSG_BOX_RETURN_YES', False: 'MSG_BOX_RETURN_NO', 'lie': 'MSG_BOX_RETURN_LIE'}[yes]
     else:
         result = 'MSG_BOX_RETURN_OK'
     put('gMsgBox.bHandled', const(result))
@@ -493,7 +507,7 @@ def heal(number):
     s = merc(number)
     put(s + '.bLifeMax', max(80, m(number, 'bLifeMax')))
     put(s + '.bLife', m(number, 'bLifeMax'))
-    for field, x in (('bBreath', 100), ('bBreathMax', 100), ('bBleeding', 0), ('bActionPoints', 100),
+    for field, x in (('bBreath', 100), ('bBreathMax', 100), ('sBreathRed', 0), ('bBleeding', 0), ('bActionPoints', 100),
                      ('bCollapsed', 0)):
         put('%s.%s' % (s, field), x)
 

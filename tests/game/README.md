@@ -36,6 +36,7 @@ in `user` the saved games.
   values, call functions of the game.
 - `state.py` compares the whole state of a campaign before saving and after loading.
 - `campaign_tools.py` plays on the map screen: travelling, battles, days of game time.
+- `npc_tools.py` talks to people, gives them items, and uses single records of their dialogue files.
 - Reports of bugs that are described in `docs/KNOWN_ISSUES.md` do not count (`KNOWN` in `run.py`).
 - The program itself contains no code for the tests.
 

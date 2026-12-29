@@ -43,17 +43,55 @@ def leave_sector():
 def teleport(number, name):
     """Puts the group of a merc into another sector, only on the map screen"""
     x, y = sector(name)
-    call('PlaceGroupInSector(%d,%d,%d,%d,%d,0,0)' % (m(number, 'ubGroupID'), x, max(1, y - 1), x, y))
+    if where(number) == name:
+        return
+    call('PlaceGroupInSector(%d,%d,%d,%d,%d,0,0)' % (m(number, 'ubGroupID'), x, y - 1 if y > 1 else 2, x, y))
     frames(5)
     check(where(number) == name, 'merc is in', where(number), 'instead of', name)
 
 
 def visit(name, clear=True):
-    """The whole team goes to a sector without the way there"""
+    """The whole team goes to a sector without the way there, 'A10-1' is the level below A10"""
+    name, _, level = name.partition('-')
     if clear:
         clear_sector(name)
-    teleport(m_first(), name)
-    return enter_sector(name)
+    # everybody who is with the first merc, escorted people may be in another squad
+    start = where(m_first())
+    together = [i for i in range(20) if m(i, 'bActive') and m(i, 'bLife') > 0 and where(i) == start and m(i, 'ubGroupID')
+                and m(i, 'bAssignment') < const('ON_DUTY')]
+    if not level:
+        for i in together:
+            teleport(i, name)
+        return enter_sector(name)
+    x, y = sector(name)
+    if clear and v('(long)FindUnderGroundSector(%d,%d,%s)' % (x, y, level)):
+        for field in ('ubNumAdmins', 'ubNumTroops', 'ubNumElites', 'ubNumCreatures'):
+            put('FindUnderGroundSector(%d,%d,%s)->%s' % (x, y, level, field), 0)
+    for group in {m(i, 'ubGroupID') for i in together}:
+        call('PlaceGroupInSector(%d,%d,%d,%d,%d,%s,0)' % (group, x, y - 1 if y > 1 else 2, x, y, level))
+    frames(5)
+    return enter_sector(name, level)
+
+
+def until(hour):
+    """Lets time pass until the next full hour of this kind. Many people are only there at some times of the day"""
+    minutes = (hour * 60 - v('guiGameClock') // 60 % (24 * 60)) % (24 * 60)
+    if minutes:
+        pass_days(minutes / 60)
+    end_meanwhile()
+
+
+def end_meanwhile():
+    """Ends a "Meanwhile" scene with Escape and goes back to the map"""
+    for _ in range(20):
+        if not v('gfMeanwhileTryingToStart') and not v('gfInMeanwhile'):
+            break
+        if v('gfInMeanwhile') and on('GAME_SCREEN'):
+            key('Escape')
+        seconds(2)
+    wait(lambda: on('GAME_SCREEN') or on('MAP_SCREEN'), 20)
+    if not on('MAP_SCREEN'):
+        map_screen()
 
 
 def m_first():
@@ -123,10 +161,13 @@ def send(number, *route, allowed=True):
     return False
 
 
-def enter_sector(name):
+def enter_sector(name, level=0):
     """From the map into a sector, with the button"""
     quiet()
-    click_sector(name)
+    if level or v('iCurrentMapSectorZ'):
+        call('ChangeSelectedMapSector(%d,%d,%s)' % (*sector(name), level))
+    else:
+        click_sector(name)
     if v('fShowUpdateBox') or not v('bSelectedDestChar') == -1:
         key('Escape')
     seconds(1)
@@ -274,7 +315,7 @@ def pass_days(hours, how=AUTO, each=None):
         elif not any(m(i, 'bActive') and m(i, 'bLife') for i in range(20)):
             seconds(1)
         elif on('MAP_SCREEN'):
-            pass_time(min(60 * 6, (end - before) // 60 + 1),
+            pass_time(min(60 * 6, int(end - before) // 60 + 1),
                       lambda: v('fShowUpdateBox') or v('fShowContractMenu') or v('fShowMapScreenHelpText') or each and each())
         elif on('GAME_SCREEN'):
             if v('gfInMeanwhile'):
