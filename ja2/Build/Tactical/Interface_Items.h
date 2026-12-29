@@ -133,6 +133,9 @@ BOOLEAN	 HandleItemPointerClick( UINT16 usMapPos );
 UINT32 GetInterfaceGraphicForItem( INVTYPE *pItem );
 UINT16 GetTileGraphicForItem( INVTYPE *pItem );
 BOOLEAN LoadTileGraphicForItem( INVTYPE *pItem, UINT32 *puiVo );
+#ifdef JA2DEMO
+void ReplaceMissingItemPictures( void );
+#endif
 
 void GetHelpTextForItem( INT16 *pzStr, UINT32 uiLength, OBJECTTYPE *pObject, SOLDIERTYPE *pSoldier );
 

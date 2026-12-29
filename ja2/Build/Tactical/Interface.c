@@ -350,6 +350,10 @@ BOOLEAN InitializeTacticalInterface(  )
 	if( !AddVideoObject( &VObjectDesc, &guiP3ITEMS ) )
 		AssertMsg(0, "Missing INTERFACE\\mdp3items.sti" );
 
+#ifdef JA2DEMO
+	ReplaceMissingItemPictures( );
+#endif
+
 	// LOAD INTERFACE BUTTON BORDER
 	VObjectDesc.fCreateFlags = VOBJECT_CREATE_FROMFILE;
 	FilenameForBPP("INTERFACE\\button_frame.sti", VObjectDesc.ImageFile);

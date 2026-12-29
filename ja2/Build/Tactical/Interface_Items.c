@@ -2545,7 +2545,11 @@ BOOLEAN InternalInitItemDescriptionBox( OBJECTTYPE *pObject, INT16 sX, INT16 sY,
 			}
 
 			//Create the Done button
+#ifdef JA2DEMO		// the demo data has no highlighted pictures for this button
+			guiMoneyDoneButtonImage = UseLoadedButtonImage( guiMoneyButtonImage, -1,3,-1,4,-1 );
+#else
 			guiMoneyDoneButtonImage = UseLoadedButtonImage( guiMoneyButtonImage, -1,3,6,4,5 );
+#endif
 			guiMoneyButtonBtn[cnt] = CreateIconAndTextButton( guiMoneyDoneButtonImage, gzMoneyAmounts[cnt], BLOCKFONT2, 
 															 5, DEFAULT_SHADOW, 
 															 5, DEFAULT_SHADOW, 
@@ -5518,6 +5522,25 @@ UINT32 GetInterfaceGraphicForItem( INVTYPE *pItem )
 }
 
 
+#ifdef JA2DEMO
+// The demo data has no inventory pictures for some items: show the first picture of P1ITEMS instead
+void ReplaceMissingItemPictures( void )
+{
+	HVOBJECT	hVObject;
+	UINT32		uiItem;
+
+	for ( uiItem = 0; uiItem < MAXITEMS; uiItem++ )
+	{
+		if ( GetVideoObject( &hVObject, GetInterfaceGraphicForItem( &Item[ uiItem ] ) ) && Item[ uiItem ].ubGraphicNum >= hVObject->usNumberOfObjects )
+		{
+			Item[ uiItem ].ubGraphicType = 1;
+			Item[ uiItem ].ubGraphicNum = 0;
+		}
+	}
+}
+#endif
+
+
 UINT16 GetTileGraphicForItem( INVTYPE *pItem )
 {
 	UINT16 usIndex;
@@ -5604,6 +5627,12 @@ BOOLEAN LoadTileGraphicForItem( INVTYPE *pItem, UINT32 *puiVo )
 	//Load item
 	VObjectDesc.fCreateFlags = VOBJECT_CREATE_FROMFILE;
 	sprintf( VObjectDesc.ImageFile, "BIGITEMS\\%s", zName );
+#ifdef JA2DEMO		// the demo data has no pictures for some items, and the description box needs one
+	if ( !FileExists( VObjectDesc.ImageFile ) )
+	{
+		strcpy( VObjectDesc.ImageFile, "BIGITEMS\\p1item00.sti" );
+	}
+#endif
 	CHECKF( AddVideoObject( &VObjectDesc, &uiVo) );
 	
 	*puiVo = uiVo;

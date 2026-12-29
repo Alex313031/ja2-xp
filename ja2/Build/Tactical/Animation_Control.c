@@ -3009,6 +3009,10 @@ void	InitAnimationSurfacesPerBodytype( )
 	gubAnimSurfaceIndex[ JEEP ][ VEHICLE_DIE ]																	= HUMVEE_DIE;
 
 #ifdef JA2DEMO
+	// The demo data has this graphic for big men only
+	gubAnimSurfaceIndex[ REGMALE ][ SHOOT_MORTAR ]		= BGMMORTAR;
+	gubAnimSurfaceIndex[ STOCKYMALE ][ SHOOT_MORTAR ]	= BGMMORTAR;
+
 	// The demo data has no graphics for drunk soldiers
 	for ( cnt1 = 0; cnt1 < TOTALBODYTYPES; cnt1++ )
 	{
