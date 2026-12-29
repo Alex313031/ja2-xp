@@ -37,7 +37,7 @@ extern INT32		giProfileCount;
 											for(giProfileCount=0; giProfileCount < x; giProfileCount++)
 
 #define PROFILE_REPORT()		guiProfileTime=(GetTickCount()-guiProfileStart);	\
-														_RPT3(_CRT_WARN, "*** PROFILE REPORT: %d executions took %dms, average of %.2fms per iteration.\n", guiExecutions, guiProfileTime, (FLOAT)guiProfileTime/guiExecutions); 
+														fprintf(stderr, "*** PROFILE REPORT: %u executions took %ums, average of %.2fms per iteration.\n", guiExecutions, guiProfileTime, (FLOAT)guiProfileTime/guiExecutions); 
 
 extern void			_Null(void);
 extern	UINT8		*String(const char *String, ...);
@@ -97,7 +97,7 @@ extern BOOLEAN		gfDebugTopics[MAX_TOPICS_ALLOTED];
 // the actual debug functions directly
 
 // Force a breakpoint in the debugger
-#define DebugBreakpoint()						__asm { int 3 }
+#define DebugBreakpoint()						SDL_TriggerBreakpoint()
 
 
 #define DbgMessage(a, b, c)					DbgMessageReal( (UINT16)(a), (UINT8)(TOPIC_MESSAGE), (UINT8)(b), (CHAR8 *)(c) )

@@ -31,8 +31,10 @@ endif()
 include(cmake/CompilerFlags.cmake)
 find_package(SDL2 REQUIRED CONFIG)
 
+add_subdirectory(third_party/libsmacker)
+
 add_library(ja2_common INTERFACE)
-target_link_libraries(ja2_common INTERFACE ja2_flags SDL2::SDL2)
+target_link_libraries(ja2_common INTERFACE ja2_flags SDL2::SDL2 smacker)
 target_compile_definitions(ja2_common INTERFACE
     JA2
     CALLBACKTIMER

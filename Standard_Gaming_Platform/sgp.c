@@ -29,6 +29,8 @@
 
 	#include "input.h"
 
+#include <SDL.h>
+#include "RealFile.h"
 
 
 
@@ -38,28 +40,17 @@
 	#include "Intro.h"
 #endif
 
-#ifndef WIN32_LEAN_AND_MEAN
-	#define WIN32_LEAN_AND_MEAN
-#endif
-
-
 extern UINT32 MemDebugCounter;
 #ifdef JA2
 extern BOOLEAN gfPauseDueToPlayerGamePause;
 #endif
 
-extern	BOOLEAN	CheckIfGameCdromIsInCDromDrive();
 extern  void    QueueEvent(UINT16 ubInputEvent, UINT32 usParam, UINT32 uiParam);
 
 // Prototype Declarations
 
-INT32 FAR PASCAL WindowProcedure(HWND hWindow, UINT16 Message, WPARAM wParam, LPARAM lParam);
-BOOLEAN          InitializeStandardGamingPlatform(HINSTANCE hInstance, int sCommandShow);
+BOOLEAN          InitializeStandardGamingPlatform(void);
 void             ShutdownStandardGamingPlatform(void);
-void						 GetRuntimeSettings( );
-
-int PASCAL HandledWinMain(HINSTANCE hInstance,  HINSTANCE hPrevInstance, LPSTR pCommandLine, int sCommandShow);
-
 
 #if !defined(JA2) && !defined(UTILS)
 void							ProcessCommandLine(CHAR8 *pCommandLine);
@@ -73,23 +64,14 @@ BOOLEAN						gfCapturingVideo = FALSE;
 
 #endif
 
-HINSTANCE					ghInstance;
-
-
 #ifdef JA2
 	void ProcessJa2CommandLineBeforeInitialization(CHAR8 *pCommandLine);
 #endif
 
 // Global Variable Declarations
-#ifdef WINDOWED_MODE
-RECT				rcWindow;
-#endif
-
 // moved from header file: 24mar98:HJH
 UINT32		giStartMem;
 UINT8			gbPixelDepth;					// GLOBAL RUN-TIME SETTINGS
-
-UINT32		guiMouseWheelMsg;			// For mouse wheel messages
 
 BOOLEAN gfApplicationActive;
 BOOLEAN gfProgramIsRunning;
@@ -107,318 +89,87 @@ BOOLEAN	gfIgnoreMessages=FALSE;
 // GLOBAL VARIBLE, SET TO DEFAULT BUT CAN BE CHANGED BY THE GAME IF INIT FILE READ
 UINT8		gbPixelDepth = PIXEL_DEPTH;
 
-INT32 FAR PASCAL WindowProcedure(HWND hWindow, UINT16 Message, WPARAM wParam, LPARAM lParam)
-{ 
-	static fRestore = FALSE;
+static void HandleWindowEvent(const SDL_WindowEvent *pEvent)
+{
+	static BOOLEAN fRestore = FALSE;
 
-  if(gfIgnoreMessages)
-		return(DefWindowProc(hWindow, Message, wParam, lParam));
-
-	// ATE: This is for older win95 or NT 3.51 to get MOUSE_WHEEL Messages
-	if ( Message == guiMouseWheelMsg )
+	switch(pEvent->event)
 	{
-      QueueEvent(MOUSE_WHEEL, wParam, lParam);
-			return( 0L );
-	}
- 
-	switch(Message)
-  {
-		case WM_MOUSEWHEEL:
+		case SDL_WINDOWEVENT_FOCUS_GAINED: // We are restarting the video manager
+			if (fRestore == TRUE)
 			{
-				QueueEvent(MOUSE_WHEEL, wParam, lParam);
-				break;
-			}
-		
-#ifdef JA2
-#ifdef WINDOWED_MODE
-    case WM_MOVE:
-
-        GetClientRect(hWindow, &rcWindow);
-        ClientToScreen(hWindow, (LPPOINT)&rcWindow);
-        ClientToScreen(hWindow, (LPPOINT)&rcWindow+1);
-        break;
-#endif
-#else
-		case WM_MOUSEMOVE:
-			break;
-
-		case WM_SIZING:
-		{
-			LPRECT	lpWindow;
-			INT32		iWidth, iHeight, iX, iY;
-			BOOLEAN fWidthByHeight=FALSE, fHoldRight=FALSE;
-
-			lpWindow = (LPRECT) lParam;  
-
-			iWidth=lpWindow->right-lpWindow->left;
-			iHeight=lpWindow->bottom-lpWindow->top;
-			iX = (lpWindow->left + lpWindow->right)/2;
-			iY = (lpWindow->top + lpWindow->bottom)/2;
-
-			switch(wParam)
-			{
-				case WMSZ_BOTTOMLEFT:
-					fHoldRight=TRUE;
-				case WMSZ_BOTTOM:
-				case WMSZ_BOTTOMRIGHT:
-					if(iHeight < SCREEN_HEIGHT)
-					{
-						lpWindow->bottom=lpWindow->top+SCREEN_HEIGHT;
-						iHeight=SCREEN_HEIGHT;
-					}
-					fWidthByHeight=TRUE;
-				break;
-
-				case WMSZ_TOPLEFT:
-					fHoldRight=TRUE;
-				case WMSZ_TOP:
-				case WMSZ_TOPRIGHT:
-					if(iHeight < SCREEN_HEIGHT)
-					{
-						lpWindow->top=lpWindow->bottom-SCREEN_HEIGHT;
-						iHeight=SCREEN_HEIGHT;
-					}
-					fWidthByHeight=TRUE;
-					break;
-
-				case WMSZ_LEFT:
-					if(iWidth < SCREEN_WIDTH)
-					{
-						lpWindow->left=lpWindow->right-SCREEN_WIDTH;
-						iWidth = SCREEN_WIDTH;
-					}
-					break;
-
-				case WMSZ_RIGHT:
-					if(iWidth < SCREEN_WIDTH)
-					{
-						lpWindow->right=lpWindow->left+SCREEN_WIDTH;
-						iWidth = SCREEN_WIDTH;
-					}
-			}
-
-			// Calculate width as a factor of height
-			if(fWidthByHeight)
-			{
-				iWidth = iHeight * SCREEN_WIDTH / SCREEN_HEIGHT;
-//				lpWindow->left = iX - iWidth/2;
-//				lpWindow->right = iX + iWidth / 2;
-				if(fHoldRight)
-					lpWindow->left = lpWindow->right - iWidth;
-				else
-					lpWindow->right = lpWindow->left + iWidth;
-			}
-			else // Calculate height as a factor of width
-			{
-				iHeight = iWidth * SCREEN_HEIGHT / SCREEN_WIDTH;
-//				lpWindow->top = iY - iHeight/2;
-//				lpWindow->bottom = iY + iHeight/2;
-				lpWindow->bottom = lpWindow->top + iHeight;
-			}
-	
-
-/*
-			switch(wParam)
-			{
-				case WMSZ_BOTTOM:
-				case WMSZ_BOTTOMLEFT:
-				case WMSZ_BOTTOMRIGHT:
-					if(iHeight < SCREEN_HEIGHT)
-						lpWindow->bottom=lpWindow->top+SCREEN_HEIGHT;
-			}
-
-			switch(wParam)
-			{
-				case WMSZ_TOP:
-				case WMSZ_TOPLEFT:
-				case WMSZ_TOPRIGHT:
-					if(iHeight < SCREEN_HEIGHT)
-						lpWindow->top=lpWindow->bottom-SCREEN_HEIGHT;
-			}
-
-			switch(wParam)
-			{
-				case WMSZ_BOTTOMLEFT:
-				case WMSZ_LEFT:
-				case WMSZ_TOPLEFT:
-					if(iWidth < SCREEN_WIDTH)
-						lpWindow->left=lpWindow->right-SCREEN_WIDTH;
-			}
-
-			switch(wParam)
-			{
-				case WMSZ_BOTTOMRIGHT:
-				case WMSZ_RIGHT:
-				case WMSZ_TOPRIGHT:
-					if(iWidth < SCREEN_WIDTH)
-						lpWindow->right=lpWindow->left+SCREEN_WIDTH;
-			}
-*/
-		}
-		break;
-
-    case WM_SIZE:
-		{
-			UINT16 nWidth = LOWORD(lParam);  // width of client area 
-			UINT16 nHeight = HIWORD(lParam); // height of client area 
-
-			if(nWidth && nHeight)
-			{
-				switch(wParam)
-				{
-					case SIZE_MAXIMIZED:
-						VideoFullScreen(TRUE);
-						break;
-
-					case SIZE_RESTORED:
-						VideoResizeWindow();
-						break;
-				}
-			}
-		}
-		break;
-
-    case WM_MOVE:
-		{
-			INT32 xPos = (INT32)LOWORD(lParam);    // horizontal position 
-			INT32 yPos = (INT32)HIWORD(lParam);    // vertical position 		
-		}
-		break;
-#endif
-
-    case WM_ACTIVATEAPP: 
-      switch(wParam)
-      {
-        case TRUE: // We are restarting DirectDraw
-          if (fRestore == TRUE)
-          {
-#ifdef JA2
-	          RestoreVideoManager();
-		        RestoreVideoSurfaces();	// Restore any video surfaces
-
-						// unpause the JA2 Global clock
-            if ( !gfPauseDueToPlayerGamePause )
-            {
-						  PauseTime( FALSE );
-            }
-#else
-						if(!VideoInspectorIsEnabled())
-						{
-	            RestoreVideoManager();
-		          RestoreVideoSurfaces();	// Restore any video surfaces
-						}
-
-	          MoveTimer(TIMER_RESUME);
-#endif
-            gfApplicationActive = TRUE;
-          }
-          break;
-        case FALSE: // We are suspending direct draw
-#ifdef JA2
-						// pause the JA2 Global clock
-						PauseTime( TRUE );
-						SuspendVideoManager();
-#else
-#ifndef UTIL 
-						if(!VideoInspectorIsEnabled())
-							SuspendVideoManager();
-#endif
-#endif
-          // suspend movement timer, to prevent timer crash if delay becomes long
-          // * it doesn't matter whether the 3-D engine is actually running or not, or if it's even been initialized
-          // * restore is automatic, no need to do anything on reactivation
-#if !defined( JA2 ) && !defined( UTIL )
-          MoveTimer(TIMER_SUSPEND);
-#endif
-
-          gfApplicationActive = FALSE;
-          fRestore = TRUE;
-          break;
-      }
-      break;
-
-    case WM_CREATE: 
-			break;
-
-    case WM_DESTROY: 
-			ShutdownStandardGamingPlatform();
-      ShowCursor(TRUE);
-      PostQuitMessage(0);
-      break;
-
-		case WM_SETFOCUS:
-#if !defined( JA2 ) && !defined( UTIL )
-			if(!VideoInspectorIsEnabled())
 				RestoreVideoManager();
-			gfApplicationActive=TRUE;
-//			RestrictMouseToXYXY(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-#else
-      RestoreCursorClipRect( );
-#endif
 
+				// unpause the JA2 Global clock
+				if ( !gfPauseDueToPlayerGamePause )
+				{
+					PauseTime( FALSE );
+				}
+				gfApplicationActive = TRUE;
+				fRestore = FALSE;
+			}
 			break;
 
-		case WM_KILLFOCUS:
-#if !defined( JA2 ) && !defined( UTIL )
-			if(!VideoInspectorIsEnabled())
-				SuspendVideoManager();
-
-			gfApplicationActive=FALSE;
-			FreeMouseCursor();
-#endif
-			// Set a flag to restore surfaces once a WM_ACTIVEATEAPP is received
+		case SDL_WINDOWEVENT_FOCUS_LOST: // We are suspending the video manager
+			// pause the JA2 Global clock
+			PauseTime( TRUE );
+			SuspendVideoManager();
+			gfApplicationActive = FALSE;
 			fRestore = TRUE;
 			break;
 
-
-#if defined( JA2 )
-	#ifndef JA2DEMO
-		case  WM_DEVICECHANGE:
-			{
-				DEV_BROADCAST_HDR  *pHeader = (DEV_BROADCAST_HDR  *)lParam;
-
-				//if a device has been removed
-				if( wParam == DBT_DEVICEREMOVECOMPLETE )
-				{
-					//if its  a disk
-					if( pHeader->dbch_devicetype == DBT_DEVTYP_VOLUME )
-					{
-						//check to see if the play cd is still in the cdrom
-						if( !CheckIfGameCdromIsInCDromDrive() )
-						{
-						}
-					}
-				}
-			}
+		case SDL_WINDOWEVENT_EXPOSED:
+		case SDL_WINDOWEVENT_SIZE_CHANGED:
+			ShowPrimarySurface();
 			break;
-	#endif
-#endif
-
-    default
-    : return DefWindowProc(hWindow, Message, wParam, lParam);
-  }
-  return 0L;
+	}
 }
 
 
+void HandleMessages(void)
+{
+	SDL_Event Event;
+	BOOLEAN fEvent = SDL_PollEvent(&Event);
 
-BOOLEAN InitializeStandardGamingPlatform(HINSTANCE hInstance, int sCommandShow)
+	for ( ;; )
+	{
+		if (!fEvent)
+		{
+			if (gfApplicationActive || !gfProgramIsRunning)
+				break;
+			// Well we got nothing to do but to wait for a message to activate
+			if (!SDL_WaitEvent(&Event))
+				break;
+		}
+
+		switch(Event.type)
+		{
+			case SDL_WINDOWEVENT:
+				HandleWindowEvent(&Event.window);
+				break;
+
+			case SDL_QUIT:
+				gfProgramIsRunning = FALSE;
+				break;
+
+			default:
+				HandleInputEvent(&Event);
+				break;
+		}
+		fEvent = SDL_PollEvent(&Event);
+	}
+
+	UpdateClockManager();
+	UpdateJA2Clock();
+}
+
+
+BOOLEAN InitializeStandardGamingPlatform(void)
 {
 	FontTranslationTable *pFontTable;
 
 	// now required by all (even JA2) in order to call ShutdownSGP
 	atexit(SGPExit);
-
-	// First, initialize the registry keys.
-	InitializeRegistryKeys( "Wizardry8", "Wizardry8key" );
-
-	// For rendering DLLs etc.
-#ifndef JA2
-	AddSubdirectoryToPath("DLL");
-#endif
-
-	// Second, read in settings
-	GetRuntimeSettings( );
 
 	// Initialize the Debug Manager - success doesn't matter
 	InitializeDebugManager();
@@ -434,16 +185,6 @@ BOOLEAN InitializeStandardGamingPlatform(HINSTANCE hInstance, int sCommandShow)
 		FastDebugMsg("FAILED : Initializing Memory Manager");
 		return FALSE;
 	}
-
-#ifdef JA2
-  FastDebugMsg("Initializing Mutex Manager");
-	// Initialize the Dirty Rectangle Manager
-	if (InitializeMutexManager() == FALSE)
-	{ // We were unable to initialize the game
-		FastDebugMsg("FAILED : Initializing Mutex Manager");
-		return FALSE;
-	}
-#endif
 
 	FastDebugMsg("Initializing File Manager");
 	// Initialize the File Manager
@@ -466,7 +207,7 @@ BOOLEAN InitializeStandardGamingPlatform(HINSTANCE hInstance, int sCommandShow)
 
 	FastDebugMsg("Initializing Video Manager");
 	// Initialize DirectDraw (DirectX 2)
-	if (InitializeVideoManager(hInstance, (UINT16) sCommandShow, (void *) WindowProcedure) == FALSE)
+	if (InitializeVideoManager() == FALSE)
 	{ // We were unable to initialize the video manager
 		FastDebugMsg("FAILED : Initializing Video Manager");
 		return FALSE;
@@ -536,9 +277,6 @@ BOOLEAN InitializeStandardGamingPlatform(HINSTANCE hInstance, int sCommandShow)
 		return FALSE;
 	}
 
-	// Register mouse wheel message
-	guiMouseWheelMsg = RegisterWindowMessage( MSH_MOUSEWHEEL );
-
 	gfGameInitialized = TRUE;
 	
 	return TRUE;
@@ -600,9 +338,6 @@ void ShutdownStandardGamingPlatform(void)
   ShutdownInputManager();
   ShutdownContainers();
   ShutdownFileManager();
-#ifdef JA2
-  ShutdownMutexManager();
-#endif
 
 #ifdef EXTREME_MEMORY_DEBUGGING
 	DumpMemoryInfoIntoFile( "ExtremeMemoryDump.txt", FALSE );
@@ -619,88 +354,97 @@ void ShutdownStandardGamingPlatform(void)
 }
 
 
-int PASCAL WinMain(HINSTANCE hInstance,  HINSTANCE hPrevInstance, LPSTR pCommandLine, int sCommandShow)
+// Finds the folder with the game data: the one with the program or the current one
+static BOOLEAN FindGameDir(const char *pGameDir, const char *pUserDir)
 {
+	char *pBasePath;
+	BOOLEAN fFound;
 
-//If we are to use exception handling
-#ifdef ENABLE_EXCEPTION_HANDLING
-	int Result = -1;
-
-
-	__try
+	if (pGameDir != NULL)
 	{
-		Result = HandledWinMain(hInstance, hPrevInstance, pCommandLine, sCommandShow);
+		return(InitializeRealFiles(pGameDir, pUserDir));
 	}
-	__except( RecordExceptionInfo( GetExceptionInformation() ))
-	{
-		// Do nothing here - RecordExceptionInfo() has already done
-		// everything that is needed. Actually this code won't even
-		// get called unless you return EXCEPTION_EXECUTE_HANDLER from
-		// the __except clause.
 
-
-	}
-	return Result;
-
+	pBasePath = SDL_GetBasePath();
+	fFound = (pBasePath != NULL && InitializeRealFiles(pBasePath, pUserDir));
+	SDL_free(pBasePath);
+	return(fFound || InitializeRealFiles(".", pUserDir));
 }
 
-//Do not place code in between WinMain and Handled WinMain
 
-
-
-int PASCAL HandledWinMain(HINSTANCE hInstance,  HINSTANCE hPrevInstance, LPSTR pCommandLine, int sCommandShow)
+static void ShowUsage(void)
 {
-//DO NOT REMOVE, used for exception handing list above in WinMain
-#endif
-  MSG				Message;
-	HWND			hPrevInstanceWindow;
+	puts( "Options:\n"
+				"  --datadir <folder>  Folder of the original game, it contains the folder \"Data\"\n"
+				"  --userdir <folder>  Folder for savegames and settings\n"
+				"  --window            Run in a window\n"
+				"  /NOSOUND            No sound and music" );
+}
 
-	// Make sure that only one instance of this application is running at once
-	// // Look for prev instance by searching for the window
-	hPrevInstanceWindow = FindWindowEx( NULL, NULL, APPLICATION_NAME, APPLICATION_NAME );
 
-	// One is found, bring it up!
-	if ( hPrevInstanceWindow != NULL )
+int main(int argc, char **argv)
+{
+	const char *pGameDir = NULL;
+	const char *pUserDir = NULL;
+	char *pPrefPath = NULL;
+	BOOLEAN fFound;
+	int iArg;
+
+	// The options of the original are collected in gzCommandLine
+	for (iArg = 1; iArg < argc; iArg++)
 	{
-		SetForegroundWindow( hPrevInstanceWindow );
-		ShowWindow( hPrevInstanceWindow, SW_RESTORE );
-		return( 0 );
+		if (strcmp(argv[iArg], "--datadir") == 0 && iArg + 1 < argc)
+		{
+			pGameDir = argv[++iArg];
+		}
+		else if (strcmp(argv[iArg], "--userdir") == 0 && iArg + 1 < argc)
+		{
+			pUserDir = argv[++iArg];
+		}
+		else if (strcmp(argv[iArg], "--window") == 0)
+		{
+			gfFullScreen = FALSE;
+		}
+		else if (strcmp(argv[iArg], "--help") == 0)
+		{
+			ShowUsage();
+			return( 0 );
+		}
+		else
+		{
+			size_t uiLen = strlen(gzCommandLine);
+			SGPsprintf(gzCommandLine + uiLen, sizeof(gzCommandLine) - uiLen, "%s%s", uiLen != 0 ? " " : "", argv[iArg]);
+		}
 	}
 
-	ghInstance = hInstance;
-
-		// Copy commandline!
-#ifdef JA2
-	strncpy( gzCommandLine, pCommandLine, 100);
-	gzCommandLine[99]='\0';
+	if (pUserDir == NULL)
+	{
+#ifdef JA2DEMO
+		pUserDir = pPrefPath = SDL_GetPrefPath("ja2-cealed", "demo");
+#else
+		pUserDir = pPrefPath = SDL_GetPrefPath("ja2-cealed", "full");
+#endif
+	}
+	fFound = (pUserDir != NULL && FindGameDir(pGameDir, pUserDir));
+	SDL_free(pPrefPath);
+	if (!fFound)
+	{
+		ShowUsage();
+		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, APPLICATION_NAME, "Could not find the folder \"Data\" of the original game. Use --datadir <folder>.", NULL);
+		return( 1 );
+	}
 
 	//Process the command line BEFORE initialization
-	ProcessJa2CommandLineBeforeInitialization( pCommandLine );
-#else
-	ProcessCommandLine(pCommandLine);
-#endif
+	ProcessJa2CommandLineBeforeInitialization( gzCommandLine );
 
 	// Mem Usage
 	giStartMem = MemGetFree(  ) / 1024;
-  
 
-#ifdef JA2
-	// Handle Check for CD
-	if ( !HandleJA2CDCheck( ) )
-	{
-		return( 0 );
-	}
-#else
-
-	if(!RunSetup())
-		return(0);
-
-#endif
-
-  ShowCursor(FALSE);
+	// The window exists before the main loop starts
+	gfApplicationActive = TRUE;
 
   // Inititialize the SGP
-  if (InitializeStandardGamingPlatform(hInstance, sCommandShow) == FALSE)
+  if (InitializeStandardGamingPlatform() == FALSE)
   { // We failed to initialize the SGP
     return 0;
   }
@@ -711,7 +455,6 @@ int PASCAL HandledWinMain(HINSTANCE hInstance,  HINSTANCE hPrevInstance, LPSTR p
 	#endif
 #endif
 
-  gfApplicationActive = TRUE;
   gfProgramIsRunning = TRUE;
 
   FastDebugMsg("Running Game");
@@ -720,41 +463,29 @@ int PASCAL HandledWinMain(HINSTANCE hInstance,  HINSTANCE hPrevInstance, LPSTR p
   // attend to the gaming mechanics themselves
   while (gfProgramIsRunning)
   {
-    if (PeekMessage(&Message, NULL, 0, 0, PM_NOREMOVE))
-    { // We have a message on the WIN95 queue, let's get it
-      if (!GetMessage(&Message, NULL, 0, 0))
-      { // It's quitting time
-        return Message.wParam;
-      }
-      // Ok, now that we have the message, let's handle it
-      TranslateMessage(&Message);
-      DispatchMessage(&Message);      
-    }
-    else
-    { // Windows hasn't processed any messages, therefore we handle the rest
-      if (gfApplicationActive == FALSE)
-      { // Well we got nothing to do but to wait for a message to activate
-        WaitMessage();
-      } 
-      else
-      { // Well, the game is active, so we handle the game stuff        
-        GameLoop();        
+		UINT32 uiStartTime = GetTickCount();
 
-				// After this frame, reset input given flag
-	      gfSGPInputReceived  =  FALSE;			
-      }
-    }
+		HandleMessages();
+		if (!gfProgramIsRunning)
+			break;
+
+    GameLoop();        
+
+		// After this frame, reset input given flag
+	  gfSGPInputReceived  =  FALSE;			
+
+		// Don't use all processor time if there was nothing to do
+		if (GetTickCount() == uiStartTime)
+			Sleep(1);
   }
 
   // This is the normal exit point
   FastDebugMsg("Exiting Game");
-  PostQuitMessage(0);
 
 	// SGPExit() will be called next through the atexit() mechanism...  This way we correctly process both normal exits and
 	// emergency aborts (such as those caused by a failed assertion).
 
-	// return wParam of the last message received
-	return Message.wParam;
+	return 0;
 }
 
 
@@ -790,11 +521,11 @@ void SGPExit(void)
 #endif
 
 	ShutdownStandardGamingPlatform();
-  ShowCursor(TRUE);
 	if(strlen(gzErrorMsg))
   {
-		MessageBox(NULL, gzErrorMsg, "Error", MB_OK | MB_ICONERROR  );
+		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", gzErrorMsg, NULL);
   }
+	SDL_Quit();
 
 #ifndef JA2
 	VideoDumpMemoryLeaks();
@@ -803,21 +534,6 @@ void SGPExit(void)
 }
 
 
-
-void GetRuntimeSettings( )
-{
-	// Runtime settings - for now use INI file - later use registry
-	STRING512				ExeDir;
-	STRING512				INIFile;
-
-	// Get Executable Directory
-	GetExecutableDirectory( ExeDir );
-	// Adjust Current Dir
-	sprintf( INIFile, "%s\\sgp.ini", ExeDir );
-
-	gbPixelDepth = GetPrivateProfileInt( "SGP", "PIXEL_DEPTH", PIXEL_DEPTH, INIFile );
-
-}
 
 void ShutdownWithErrorBox(CHAR8 *pcMessage)
 {

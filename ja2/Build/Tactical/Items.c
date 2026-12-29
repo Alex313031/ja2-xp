@@ -38,6 +38,8 @@
 	#include "Cursors.h"
 #endif
 
+#include "RealFile.h"
+
 #define ANY_MAGSIZE 255
 
 void RemoveObjs( OBJECTTYPE * pObj, UINT8 ubNumberToRemove );

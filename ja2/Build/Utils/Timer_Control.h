@@ -11,13 +11,6 @@ typedef INT32		TIMECOUNTER;
 
 typedef void (*CUSTOMIZABLE_TIMER_CALLBACK) ( void );
 
-// CALLBACK TIMER DEFINES
-enum
-{
-	ITEM_LOCATOR_CALLBACK,
-	NUM_TIMER_CALLBACKS
-};
-
 // TIMER DEFINES
 enum
 {
@@ -70,12 +63,14 @@ INT32		giTimerTeamTurnUpdate;
 BOOLEAN InitializeJA2Clock( void );
 void    ShutdownJA2Clock( void );
 
-#define GetJA2Clock()						guiBaseJA2Clock
+// Brings the clock and all counters up to date. Originally another thread did this
+// every 10 ms. It is called by the main loop, by GetJA2Clock(), so that loops can
+// wait for a time, and before counters are set, so that they last the full time.
+void		UpdateJA2Clock( void );
+
+UINT32	GetJA2Clock( void );
 
 UINT32	GetPauseJA2Clock( );
-
-UINT32 InitializeJA2TimerID( UINT32 uiDelay, UINT32 uiCallbackID, UINT32 uiUser );
-void	 RemoveJA2TimerCallback( UINT32 uiTimer );
 
 void PauseTime( BOOLEAN fPaused );
 
@@ -91,12 +86,13 @@ extern CUSTOMIZABLE_TIMER_CALLBACK gpCustomizableTimerCallback;
 
 #ifdef CALLBACKTIMER
 
-#define   UPDATECOUNTER( c )						( ( giTimerCounters[ c ] - BASETIMESLICE ) < 0 ) ?  ( giTimerCounters[ c ] = 0 ) : ( giTimerCounters[ c ] -= BASETIMESLICE )  
-#define   RESETCOUNTER( c )							( giTimerCounters[ c ] = giTimerIntervals[ c ] )
+// t is the elapsed time, a multiple of BASETIMESLICE
+#define   UPDATECOUNTER( c, t )					( ( giTimerCounters[ c ] - ( t ) ) < 0 ) ?  ( giTimerCounters[ c ] = 0 ) : ( giTimerCounters[ c ] -= ( t ) )  
+#define   RESETCOUNTER( c )							( UpdateJA2Clock( ), giTimerCounters[ c ] = giTimerIntervals[ c ] )
 #define   COUNTERDONE( c )							( giTimerCounters[ c ] == 0 ) ? TRUE : FALSE
 
-#define   UPDATETIMECOUNTER( c )				( ( c - BASETIMESLICE ) < 0 ) ?  ( c = 0 ) : ( c -= BASETIMESLICE )  
-#define		RESETTIMECOUNTER( c, d )			( c = d )
+#define   UPDATETIMECOUNTER( c, t )			( ( c - ( t ) ) < 0 ) ?  ( c = 0 ) : ( c -= ( t ) )  
+#define		RESETTIMECOUNTER( c, d )			( UpdateJA2Clock( ), c = d )
 
 #ifdef BOUNDS_CHECKER
 	#define   TIMECOUNTERDONE( c, d )				( TRUE )

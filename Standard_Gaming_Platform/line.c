@@ -57,10 +57,10 @@ void SetClippingRegionAndImageWidth(
 	giClipYMax = iClipStartY + iClipHeight-1;
 }
 
-BOOL Clipt( FLOAT denom, FLOAT num, FLOAT *tE, FLOAT *tL )
+int Clipt( FLOAT denom, FLOAT num, FLOAT *tE, FLOAT *tL )
 {
 	FLOAT	t;
-	BOOL	accept;
+	int	accept;
 
 	accept = TRUE;
 
@@ -86,15 +86,15 @@ BOOL Clipt( FLOAT denom, FLOAT num, FLOAT *tE, FLOAT *tL )
 	return(accept);
 }
 
-BOOL ClipPoint( int x, int y )
+int ClipPoint( int x, int y )
 {
 	return( x <= giClipXMax && x >= giClipXMin && 
 			y <= giClipYMax && y >= giClipYMin );
 }
 
-BOOL Clip2D( int *ix0, int *iy0, int *ix1, int *iy1 )
+int Clip2D( int *ix0, int *iy0, int *ix1, int *iy1 )
 {
-	BOOL	visible;
+	int	visible;
 	FLOAT	te, tl;
 	FLOAT	dx, dy;
 	FLOAT	x0, y0, x1, y1;
@@ -148,7 +148,7 @@ BOOL Clip2D( int *ix0, int *iy0, int *ix1, int *iy1 )
 }
 
 /* Draws a line between the specified endpoints in color Color. */
-void LineDraw( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr)
+void LineDraw( int fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr)
 {
 	int Temp, AdjUp, AdjDown, ErrorTerm, XAdvance, XDelta, YDelta;
 	int WholeStep, InitialPixelCount, FinalPixelCount, i, RunLength;
@@ -413,7 +413,7 @@ void DrawVerticalRun(char **ScreenPtr, int XAdvance,
 
 
 /* Draws a rectangle between the specified endpoints in color Color. */
-void RectangleDraw( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr)
+void RectangleDraw( int fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr)
 {
   LineDraw( fClip, XStart, YStart, XEnd,   YStart, Color, ScreenPtr);
   LineDraw( fClip, XStart, YEnd,   XEnd,   YEnd,   Color, ScreenPtr);
@@ -430,7 +430,7 @@ void RectangleDraw( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, shor
 ***********************************************************************************/
 
 /* Draws a rectangle between the specified endpoints in color Color. */
-void RectangleDraw8( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr)
+void RectangleDraw8( int fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr)
 {
   LineDraw8( fClip, XStart, YStart, XEnd,   YStart, Color, ScreenPtr);
   LineDraw8( fClip, XStart, YEnd,   XEnd,   YEnd,   Color, ScreenPtr);
@@ -439,7 +439,7 @@ void RectangleDraw8( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, sho
 }
 
 /* Draws a line between the specified endpoints in color Color. */
-void LineDraw8( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr)
+void LineDraw8( int fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr)
 {
 	int Temp, AdjUp, AdjDown, ErrorTerm, XAdvance, XDelta, YDelta;
 	int WholeStep, InitialPixelCount, FinalPixelCount, i, RunLength;

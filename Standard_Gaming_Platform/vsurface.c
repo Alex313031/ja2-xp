@@ -19,6 +19,8 @@
 	#include "vobject_blitters.h"
 #endif
 
+#include "RealFile.h"
+
 extern void SetClippingRect(SGPRect *clip);
 extern void GetClippingRect(SGPRect *clip);
 

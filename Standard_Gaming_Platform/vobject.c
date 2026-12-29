@@ -19,6 +19,8 @@
 	#include "sgp.h"
 #endif
 
+#include "RealFile.h"
+
 // ******************************************************************************
 //
 // Video Object SGP Module

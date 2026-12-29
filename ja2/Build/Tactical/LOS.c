@@ -34,6 +34,8 @@
 	#include "PATHAI.H"
 #endif
 
+#include "RealFile.h"
+
 #define		STEPS_FOR_BULLET_MOVE_TRAILS					10
 #define		STEPS_FOR_BULLET_MOVE_SMALL_TRAILS		5
 #define		STEPS_FOR_BULLET_MOVE_FIRE_TRAILS			5

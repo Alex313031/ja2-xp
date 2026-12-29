@@ -23,6 +23,8 @@
 	#include "GameSettings.h"
 #endif
 
+#include "RealFile.h"
+
 #include "email.h"
 
 

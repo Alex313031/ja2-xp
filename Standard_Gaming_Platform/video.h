@@ -18,6 +18,10 @@
 #define VIDEO_NO_CURSOR				0xFFFF
 
 
+// Shows the last finished frame again, for example after a change of the window size
+extern void             ShowPrimarySurface(void);
+// Moves the mouse of the system to a position on the 640x480 screen
+extern void             MoveSystemMouse(INT32 iX, INT32 iY);
 extern BOOLEAN								gfFullScreen;						// Set before InitializeVideoManager()
 extern UINT32                 guiMouseBufferState;    // BUFFER_READY, BUFFER_DIRTY, BUFFER_DISABLED
 

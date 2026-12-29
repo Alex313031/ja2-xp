@@ -9,6 +9,7 @@
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <wchar.h>
 
 // Number of elements of an array. The compiler rejects its use on pointers
@@ -71,6 +72,8 @@ uint32_t SGPGetTickCount( void );
 
 void SGPSleep( uint32_t uiMilliseconds );
 #define Sleep SGPSleep
+
+#define OutputDebugString( pString ) fputs( (const char *)( pString ), stderr )
 
 int SGPstricmp( const char *pString1, const char *pString2 );
 int SGPstrnicmp( const char *pString1, const char *pString2, size_t uiCount );

@@ -75,7 +75,7 @@ enum
 
 INT32	giCurrentIntroBeingPlayed = SMKINTRO_NO_VIDEO;
 
-CHAR		*gpzSmackerFileNames[] = 
+CHAR8		*gpzSmackerFileNames[] = 
 {
 	//begining of the game
 	"INTRO\\Rebel_cr.smk",
@@ -192,7 +192,7 @@ BOOLEAN EnterIntroScreen()
 	}
 
 	//initialize smacker
-	SmkInitialize( ghWindow, 640, 480);
+	SmkInitialize( 640, 480);
 
 
 	//get the index opf the first video to watch

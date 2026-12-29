@@ -19,6 +19,8 @@
 	#include "FileMan.h"
 #endif
 
+#include "RealFile.h"
+
 #define EMPTY_SLOT		-1
 #define TO_INIT				0
 

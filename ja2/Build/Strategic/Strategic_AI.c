@@ -21,6 +21,8 @@
 	#include "Town_Militia.h"
 #endif
 
+#include "RealFile.h"
+
 #define SAI_VERSION		29
 
 /*

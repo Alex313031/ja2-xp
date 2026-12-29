@@ -18,6 +18,8 @@
 	#include "FileMan.h"
 #endif
 
+#include "RealFile.h"
+
 #include <SDL.h>
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -102,7 +104,7 @@ static SDL_Window*            gpWindow = NULL;
 static SDL_Renderer*          gpRenderer = NULL;
 static SDL_Texture*           gpScreenTexture = NULL;
 
-BOOLEAN                       gfFullScreen = FALSE;
+BOOLEAN                       gfFullScreen = TRUE;
 
 //
 // Globals for mouse cursor
@@ -361,6 +363,20 @@ void SuspendVideoManager(void)
 {
   guiVideoManagerState = VIDEO_SUSPENDED;
 
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+void MoveSystemMouse(INT32 iX, INT32 iY)
+{
+  int iWindowX, iWindowY;
+
+  if (gpRenderer != NULL)
+  {
+    // The middle of the pixel, so that SDL reports the same position
+    SDL_RenderLogicalToWindow(gpRenderer, iX + 0.5f, iY + 0.5f, &iWindowX, &iWindowY);
+    SDL_WarpMouseInWindow(gpWindow, iWindowX, iWindowY);
+  }
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1046,7 +1062,7 @@ void ScrollJA2Background(UINT32 uiDirection, INT16 sScrollXIncrement, INT16 sScr
 
 
 // Shows the primary surface in the window
-static void ShowPrimarySurface(void)
+void ShowPrimarySurface(void)
 {
   UINT32 uiPitch;
   PTR    pScreen;

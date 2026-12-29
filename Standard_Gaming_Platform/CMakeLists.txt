@@ -23,6 +23,7 @@ ja2_add_module(sgp
     sgp.c
     shading.c
     soundman.c
+    SoundMixer.c
     STCI.c
     timer.c
     video.c

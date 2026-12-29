@@ -23,6 +23,8 @@
 	#include "Game_Clock.h"
 #endif
 
+#include "RealFile.h"
+
 typedef struct 
 {
 	UINT32  uiFont;

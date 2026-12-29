@@ -87,6 +87,8 @@
 	#include "Render_Dirty.h"
 #endif
 
+#include "RealFile.h"
+
 #include "SaveLoadGame.h"
 
 //Used by PickGridNoToWalkIn

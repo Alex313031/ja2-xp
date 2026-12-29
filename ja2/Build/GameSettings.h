@@ -116,7 +116,6 @@ BOOLEAN LoadGameSettings();
 
 void InitGameOptions();
 
-BOOLEAN GetCDLocation( );
 
 void DisplayGameSettings( );
 

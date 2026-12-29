@@ -241,7 +241,6 @@ void			HandleHighLightedText( BOOLEAN fHighLight );
 
 
 
-extern	BOOLEAN CheckIfGameCdromIsInCDromDrive();
 extern	void ToggleItemGlow( BOOLEAN fOn );
 
 

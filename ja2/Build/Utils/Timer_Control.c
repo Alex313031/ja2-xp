@@ -14,10 +14,6 @@
 	#include "renderworld.h"
 #endif
 
-#ifndef WIN32_LEAN_AND_MEAN
-	#define WIN32_LEAN_AND_MEAN
-#endif
-
 INT32	giClockTimer = -1;
 INT32	giTimerDiag = 0;
 
@@ -67,8 +63,8 @@ INT32		giTimerTeamTurnUpdate			= 0;
 
 CUSTOMIZABLE_TIMER_CALLBACK gpCustomizableTimerCallback = NULL;
 
-// Clock Callback event ID
-MMRESULT	gTimerID;
+// Time up to which the clock has been updated, see GetTickCount()
+UINT32		guiLastClockUpdate = 0;
 
 // GLOBALS FOR CALLBACK
 UINT32				gCNT;
@@ -94,42 +90,39 @@ extern UINT32 guiFlashCursorBaseTime;
 extern INT32 giPotCharPathBaseTime; 
 
 
-UINT32 InitializeJA2TimerCallback( UINT32 uiDelay, LPTIMECALLBACK TimerProc, UINT32 uiUser );
-
-// CALLBACKS
-void CALLBACK FlashItem( UINT uiID, UINT uiMsg, DWORD uiUser, DWORD uiDw1, DWORD uiDw2 );
-
-
-void CALLBACK TimeProc( UINT uID,	UINT uMsg, DWORD dwUser, DWORD dw1,	DWORD dw2	)
+void UpdateJA2Clock( void )
 {
-	static BOOLEAN fInFunction = FALSE;
+	INT32 iTime;
 	//SOLDIERTYPE		*pSoldier;
 
-	if ( !fInFunction )
-	{
-		fInFunction = TRUE;
+	// Only full time slices count, the rest is kept for the next time
+	iTime = (INT32)( ( GetTickCount() - guiLastClockUpdate ) / BASETIMESLICE * BASETIMESLICE );
 
-		guiBaseJA2NoPauseClock += BASETIMESLICE;
+	if ( iTime > 0 )
+	{
+		guiLastClockUpdate += iTime;
+
+		guiBaseJA2NoPauseClock += iTime;
 
 
 		if ( !gfPauseClock )
 		{
-			guiBaseJA2Clock += BASETIMESLICE;
+			guiBaseJA2Clock += iTime;
 
 			for ( gCNT = 0; gCNT < NUMTIMERS; gCNT++ )
 			{
-				UPDATECOUNTER( gCNT );
+				UPDATECOUNTER( gCNT, iTime );
 			}
 
 			// Update some specialized countdown timers...
-			UPDATETIMECOUNTER( giTimerAirRaidQuote );
-			UPDATETIMECOUNTER( giTimerAirRaidDiveStarted );
-			UPDATETIMECOUNTER( giTimerAirRaidUpdate );
-			UPDATETIMECOUNTER( giTimerTeamTurnUpdate );
+			UPDATETIMECOUNTER( giTimerAirRaidQuote, iTime );
+			UPDATETIMECOUNTER( giTimerAirRaidDiveStarted, iTime );
+			UPDATETIMECOUNTER( giTimerAirRaidUpdate, iTime );
+			UPDATETIMECOUNTER( giTimerTeamTurnUpdate, iTime );
 
 			if ( gpCustomizableTimerCallback )
 			{
-				UPDATETIMECOUNTER( giTimerCustomizable );
+				UPDATETIMECOUNTER( giTimerCustomizable, iTime );
 			}
 
 #ifndef BOUNDS_CHECKER
@@ -141,8 +134,8 @@ void CALLBACK TimeProc( UINT uID,	UINT uMsg, DWORD dwUser, DWORD dw1,	DWORD dw2	
 			  for ( gCNT = gTacticalStatus.Team[ gbPlayerNum ].bFirstID; gCNT <= gTacticalStatus.Team[ gbPlayerNum ].bLastID; gCNT++ )
 			  {
 				  gPSOLDIER = MercPtrs[ gCNT ];
-					UPDATETIMECOUNTER( gPSOLDIER->PortraitFlashCounter );
-					UPDATETIMECOUNTER( gPSOLDIER->PanelAnimateCounter );
+					UPDATETIMECOUNTER( gPSOLDIER->PortraitFlashCounter, iTime );
+					UPDATETIMECOUNTER( gPSOLDIER->PanelAnimateCounter, iTime );
         }
       }
       else
@@ -155,28 +148,31 @@ void CALLBACK TimeProc( UINT uID,	UINT uMsg, DWORD dwUser, DWORD dw1,	DWORD dw2	
 
 				  if ( gPSOLDIER != NULL )
 				  {
-					  UPDATETIMECOUNTER( gPSOLDIER->UpdateCounter );
-					  UPDATETIMECOUNTER( gPSOLDIER->DamageCounter );
-					  UPDATETIMECOUNTER( gPSOLDIER->ReloadCounter );
-					  UPDATETIMECOUNTER( gPSOLDIER->FlashSelCounter );
-					  UPDATETIMECOUNTER( gPSOLDIER->BlinkSelCounter );
-					  UPDATETIMECOUNTER( gPSOLDIER->PortraitFlashCounter );
-					  UPDATETIMECOUNTER( gPSOLDIER->AICounter );
-					  UPDATETIMECOUNTER( gPSOLDIER->FadeCounter );
-					  UPDATETIMECOUNTER( gPSOLDIER->NextTileCounter );
-					  UPDATETIMECOUNTER( gPSOLDIER->PanelAnimateCounter );
+					  UPDATETIMECOUNTER( gPSOLDIER->UpdateCounter, iTime );
+					  UPDATETIMECOUNTER( gPSOLDIER->DamageCounter, iTime );
+					  UPDATETIMECOUNTER( gPSOLDIER->ReloadCounter, iTime );
+					  UPDATETIMECOUNTER( gPSOLDIER->FlashSelCounter, iTime );
+					  UPDATETIMECOUNTER( gPSOLDIER->BlinkSelCounter, iTime );
+					  UPDATETIMECOUNTER( gPSOLDIER->PortraitFlashCounter, iTime );
+					  UPDATETIMECOUNTER( gPSOLDIER->AICounter, iTime );
+					  UPDATETIMECOUNTER( gPSOLDIER->FadeCounter, iTime );
+					  UPDATETIMECOUNTER( gPSOLDIER->NextTileCounter, iTime );
+					  UPDATETIMECOUNTER( gPSOLDIER->PanelAnimateCounter, iTime );
 				  }
 			  }
       }
 #endif
 		}
-
-
-		fInFunction = FALSE;
 	}
 
 }
 
+
+UINT32 GetJA2Clock( void )
+{
+	UpdateJA2Clock( );
+	return( guiBaseJA2Clock );
+}
 
 
 BOOLEAN InitializeJA2Clock(void)
@@ -184,9 +180,6 @@ BOOLEAN InitializeJA2Clock(void)
 
 #ifdef CALLBACKTIMER
 
-
-	MMRESULT	mmResult;
-	TIMECAPS	tc;
 	INT32			cnt;
 
 	// Init timer delays
@@ -196,21 +189,7 @@ BOOLEAN InitializeJA2Clock(void)
 	}
 
 
-	// First get timer resolutions
-	mmResult = timeGetDevCaps( &tc, sizeof( tc ) );
-
-	if ( mmResult != TIMERR_NOERROR )
-	{
-		 DebugMsg( TOPIC_JA2, DBG_LEVEL_3, "Could not get timer properties");
-	}
-
-	// Set timer at lowest resolution. Could use middle of lowest/highest, we'll see how this performs first
-	gTimerID = timeSetEvent( BASETIMESLICE, BASETIMESLICE, TimeProc, (DWORD)0, TIME_PERIODIC );
- 
-	if ( !gTimerID )
-	{
-		 DebugMsg( TOPIC_JA2, DBG_LEVEL_3, "Could not create timer callback");
-	}
+	guiLastClockUpdate = GetTickCount();
 
 #endif
 
@@ -219,76 +198,13 @@ BOOLEAN InitializeJA2Clock(void)
 
 void    ShutdownJA2Clock(void)
 {
-  // Make sure we kill the timer
-#ifdef CALLBACKTIMER
-
-  timeKillEvent( gTimerID );
-
-#endif
-
-}
-
-UINT32 InitializeJA2TimerCallback( UINT32 uiDelay, LPTIMECALLBACK TimerProc, UINT32 uiUser )
-{
-	MMRESULT	mmResult;
-	TIMECAPS	tc;
-	MMRESULT	TimerID;
-
-
-	// First get timer resolutions
-	mmResult = timeGetDevCaps( &tc, sizeof( tc ) );
-
-	if ( mmResult != TIMERR_NOERROR )
-	{
-		 DebugMsg( TOPIC_JA2, DBG_LEVEL_3, "Could not get timer properties");
-	}
-
-	// Set timer at lowest resolution. Could use middle of lowest/highest, we'll see how this performs first
-	TimerID = timeSetEvent( (UINT)uiDelay, (UINT)uiDelay, TimerProc, (DWORD)uiUser, TIME_PERIODIC );
- 
-	if ( !TimerID )
-	{
-		 DebugMsg( TOPIC_JA2, DBG_LEVEL_3, "Could not create timer callback");
-	}
-
-  return ( (UINT32)TimerID );
-}
-
-
-void RemoveJA2TimerCallback( UINT32 uiTimer )
-{
-	timeKillEvent( uiTimer );
-}
-
-
-UINT32 InitializeJA2TimerID( UINT32 uiDelay, UINT32 uiCallbackID, UINT32 uiUser )
-{
-	switch( uiCallbackID )
-	{
-		case ITEM_LOCATOR_CALLBACK:
-
-			return( InitializeJA2TimerCallback( uiDelay, FlashItem, uiUser ) );
-			break;
-		
-	}
-
-	// invalid callback id
-	Assert( FALSE );
-	return( 0 );
-}
-
-
-//////////////////////////////////////////////////////////////////////////////////////////////
-// TIMER CALLBACK S
-//////////////////////////////////////////////////////////////////////////////////////////////
-void CALLBACK FlashItem( UINT uiID, UINT uiMsg, DWORD uiUser, DWORD uiDw1, DWORD uiDw2 )
-{
-
 }
 
 
 void PauseTime( BOOLEAN fPaused )
 {
+	// The time until now still counts with the old state
+	UpdateJA2Clock( );
 	gfPauseClock = fPaused;
 }
 

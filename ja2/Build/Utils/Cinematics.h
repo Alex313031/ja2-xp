@@ -2,17 +2,20 @@
 #define _CINEMATICS_H_
 
 
+#include "smacker.h"
+#include "SoundMixer.h"
+
 typedef struct {
 
 		CHAR8										*cFilename;
-//		HFILE										hFileHandle;
-		HWFILE									hFileHandle;
-		Smack										*SmackHandle;
-		SmackBuf								*SmackBuffer;
+		smk											SmackHandle;
+		HMIXERVOICE							hSound;									// NULL if there is no sound
 		UINT32									uiFlags;
-		LPDIRECTDRAWSURFACE2		lpDDS;
-		HWND										hWindow;
-		UINT32									uiFrame;
+		UINT32									uiFrame;								// Next frame to show
+		UINT32									uiNumFrames;
+		double									dFrameTime;							// Milliseconds per frame
+		UINT32									uiStartTime;
+		UINT32									uiWidth, uiHeight;
 		UINT32									uiLeft, uiTop;
 //		LPDIRECTDRAW2						lpDD;
 //		UINT32									uiNumFrames;
@@ -20,7 +23,7 @@ typedef struct {
 //		UINT8										*pCueData;
 							}	SMKFLIC;
 
-void				SmkInitialize(HWND hWindow, UINT32 uiWidth, UINT32 uiHeight);
+void				SmkInitialize(UINT32 uiWidth, UINT32 uiHeight);
 void				SmkShutdown(void);
 SMKFLIC			*SmkPlayFlic(CHAR8 *cFilename, UINT32 uiLeft, UINT32 uiTop, BOOLEAN fAutoClose);
 BOOLEAN			SmkPollFlics(void);

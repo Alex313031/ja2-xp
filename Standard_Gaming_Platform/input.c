@@ -18,6 +18,8 @@
 	#include "local.h"
 #endif
 
+#include <SDL.h>
+
 
 // Make sure to refer to the translation table which is within one of the following files (depending
 // on the language used). ENGLISH.C, JAPANESE.C, FRENCH.C, GERMAN.C, SPANISH.C, etc...
@@ -26,19 +28,12 @@ extern UINT16 gsKeyTranslationTable[1024];
 
 extern BOOLEAN gfApplicationActive;
 
-#ifndef JA2
-
-#undef GetCursorPos
-#define GetCursorPos SGPMouseGetPos
-
-#endif
-
 // The gfKeyState table is used to track which of the keys is up or down at any one time. This is used while polling
 // the interface.
 
 BOOLEAN   gfKeyState[256];			// TRUE = Pressed, FALSE = Not Pressed
 BOOLEAN   fCursorWasClipped = FALSE;
-RECT      gCursorClipRect;
+RECT      gCursorClipRect = { 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT };		// Always valid, right and bottom are outside
 
 
 
@@ -78,12 +73,6 @@ UINT16    gusTailIndex;
 // ATE: Added to signal if we have had input this frame - cleared by the SGP main loop
 BOOLEAN		gfSGPInputReceived = FALSE;
 
-// This is the WIN95 hook specific data and defines used to handle the keyboard and
-// mouse hook
-
-HHOOK ghKeyboardHook;
-HHOOK ghMouseHook;
-
 // If the following pointer is non NULL then input characters are redirected to
 // the related string
 
@@ -97,218 +86,223 @@ void    RedirectToString(UINT16 uiInputCharacter);
 void		HandleSingleClicksAndButtonRepeats( void );
 void		AdjustMouseForWindowOrigin(void);
 
-// These are the hook functions for both keyboard and mouse
-
-LRESULT CALLBACK KeyboardHandler(int Code, WPARAM wParam, LPARAM lParam)
+// Virtual key codes of Windows, they are the index of gsKeyTranslationTable. The
+// keys for letters and digits have the code of the ASCII character.
+typedef struct
 {
-#ifndef JA2
-  if((Code < 0) || (!gfApplicationActive))
-#else
-  if (Code < 0)
-#endif
-  { // Do not handle this message, pass it on to another window
-    return CallNextHookEx(ghKeyboardHook, Code, wParam, lParam);
-  }
+	SDL_Keycode	Key;
+	UINT8				ubVirtualKey;
+} KEYCODE;
 
-  if (lParam & TRANSITION_MASK)
-  { // The key has been released
-    KeyUp(wParam, lParam);
-		//gfSGPInputReceived =  TRUE;
-  }
-  else
-  { // Key was up
-    KeyDown(wParam, lParam);
-		gfSGPInputReceived =  TRUE;
-  }
-
-  return TRUE;
-}
-
-#ifdef JA2
-
-LRESULT CALLBACK MouseHandler(int Code, WPARAM wParam, LPARAM lParam)
+static const KEYCODE gKeyCodes[] =
 {
-  UINT32 uiParam;
+	{ SDLK_BACKSPACE,			8 },
+	{ SDLK_TAB,						9 },
+	{ SDLK_RETURN,				13 },
+	{ SDLK_KP_ENTER,			13 },
+	{ SDLK_LSHIFT,				16 },
+	{ SDLK_RSHIFT,				16 },
+	{ SDLK_LCTRL,					17 },
+	{ SDLK_RCTRL,					17 },
+	{ SDLK_LALT,					18 },
+	{ SDLK_RALT,					18 },
+	{ SDLK_PAUSE,					19 },
+	{ SDLK_CAPSLOCK,			20 },
+	{ SDLK_ESCAPE,				27 },
+	{ SDLK_SPACE,					32 },
+	{ SDLK_PRINTSCREEN,		44 },
+	{ SDLK_KP_MULTIPLY,		106 },
+	{ SDLK_KP_PLUS,				107 },
+	{ SDLK_KP_MINUS,			109 },
+	{ SDLK_KP_DIVIDE,			111 },
+	{ SDLK_NUMLOCKCLEAR,	144 },
+	{ SDLK_SCROLLLOCK,		145 },
+	{ SDLK_SEMICOLON,			186 },
+	{ SDLK_EQUALS,				187 },
+	{ SDLK_PLUS,					187 },
+	{ SDLK_COMMA,					188 },
+	{ SDLK_MINUS,					189 },
+	{ SDLK_PERIOD,				190 },
+	{ SDLK_SLASH,					191 },
+	{ SDLK_HASH,					191 },
+	{ SDLK_BACKQUOTE,			192 },
+	{ SDLK_LEFTBRACKET,		219 },
+	{ SDLK_BACKSLASH,			220 },
+	{ SDLK_RIGHTBRACKET,	221 },
+	{ SDLK_QUOTE,					222 },
+};
 
-#ifndef JA2
-  if((Code < 0) || (!gfApplicationActive))
-#else
-  if (Code < 0)
-#endif
-  { // Do not handle this message, pass it on to another window
-    return CallNextHookEx(ghMouseHook, Code, wParam, lParam);
-  }
-
-  switch (wParam)
-  {
-    case WM_LBUTTONDOWN
-    : // Update the current mouse position
-      gusMouseXPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).x;
-      gusMouseYPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).y;
-      uiParam = gusMouseYPos;
-      uiParam = uiParam << 16;
-      uiParam = uiParam | gusMouseXPos;
-      // Update the button state
-			gfLeftButtonState = TRUE;
-			//Set that we have input
-      gfSGPInputReceived =  TRUE;
-      // Trigger an input event
-      QueueEvent(LEFT_BUTTON_DOWN, 0, uiParam);
-	    break;
-    case WM_LBUTTONUP
-    : // Update the current mouse position
-      gusMouseXPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).x;
-      gusMouseYPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).y;
-      uiParam = gusMouseYPos;
-      uiParam = uiParam << 16;
-      uiParam = uiParam | gusMouseXPos;
-      // Update the button state
-      gfLeftButtonState = FALSE;
-			//Set that we have input
-      gfSGPInputReceived =  TRUE;
-      // Trigger an input event
-      QueueEvent(LEFT_BUTTON_UP, 0, uiParam);
-      break;
-    case WM_RBUTTONDOWN
-    : // Update the current mouse position
-      gusMouseXPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).x;
-      gusMouseYPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).y;
-      uiParam = gusMouseYPos;
-      uiParam = uiParam << 16;
-      uiParam = uiParam | gusMouseXPos;
-      // Update the button state
-      gfRightButtonState = TRUE;
-			//Set that we have input
-      gfSGPInputReceived =  TRUE;
-      // Trigger an input event
-      QueueEvent(RIGHT_BUTTON_DOWN, 0, uiParam);
-      break;
-    case WM_RBUTTONUP
-    : // Update the current mouse position
-      gusMouseXPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).x;
-      gusMouseYPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).y;
-      uiParam = gusMouseYPos;
-      uiParam = uiParam << 16;
-      uiParam = uiParam | gusMouseXPos;
-      // Update the button state
-      gfRightButtonState = FALSE;
-			//Set that we have input
-      gfSGPInputReceived =  TRUE;
-      // Trigger an input event
-      QueueEvent(RIGHT_BUTTON_UP, 0, uiParam);
-      break;
-    case WM_MOUSEMOVE
-    : // Update the current mouse position
-      gusMouseXPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).x;
-      gusMouseYPos = (UINT16)(((MOUSEHOOKSTRUCT *)lParam)->pt).y;
-      uiParam = gusMouseYPos;
-      uiParam = uiParam << 16;
-      uiParam = uiParam | gusMouseXPos;
-      // Trigger an input event
-      if (gfTrackMousePos == TRUE)
-      {
-        QueueEvent(MOUSE_POS, 0, uiParam);
-      }
-			//Set that we have input
-      gfSGPInputReceived =  TRUE;
-      break;
-  }
-  return TRUE;
-}
-
-#else
-
-// Wizardry mouse hander
-
-LRESULT CALLBACK MouseHandler(int Code, WPARAM wParam, LPARAM lParam)
+// Keys which exist in the center of the keyboard and on the numeric keypad.
+// KeyChange() tells them apart by the scan code of the PC keyboard.
+typedef struct
 {
-UINT32 uiParam;
-UINT32	uiXPos, uiYPos;
-RECT rcClient;
-BOOLEAN fOutsideClient=FALSE;
-static BOOLEAN fResizing=FALSE;
-LRESULT Result;
+	SDL_Scancode	Center;
+	SDL_Scancode	Numpad;
+	UINT8					ubVirtualKey;				// Center key, and numpad key without num lock
+	UINT8					ubNumLockKey;				// Numpad key with num lock
+	UINT8					ubScanCode;
+} NUMPADKEY;
 
-  uiXPos= (((MOUSEHOOKSTRUCT *)lParam)->pt).x;
-  uiYPos=	(((MOUSEHOOKSTRUCT *)lParam)->pt).y;
+static const NUMPADKEY gNumpadKeys[] =
+{
+	{ SDL_SCANCODE_INSERT,		SDL_SCANCODE_KP_0,			45,	96,		82 },
+	{ SDL_SCANCODE_DELETE,		SDL_SCANCODE_KP_PERIOD,	46,	110,	83 },
+	{ SDL_SCANCODE_END,				SDL_SCANCODE_KP_1,			35,	97,		79 },
+	{ SDL_SCANCODE_DOWN,			SDL_SCANCODE_KP_2,			40,	98,		80 },
+	{ SDL_SCANCODE_PAGEDOWN,	SDL_SCANCODE_KP_3,			34,	99,		81 },
+	{ SDL_SCANCODE_LEFT,			SDL_SCANCODE_KP_4,			37,	100,	75 },
+	{ SDL_SCANCODE_UNKNOWN,		SDL_SCANCODE_KP_5,			12,	101,	76 },
+	{ SDL_SCANCODE_RIGHT,			SDL_SCANCODE_KP_6,			39,	102,	77 },
+	{ SDL_SCANCODE_HOME,			SDL_SCANCODE_KP_7,			36,	103,	71 },
+	{ SDL_SCANCODE_UP,				SDL_SCANCODE_KP_8,			38,	104,	72 },
+	{ SDL_SCANCODE_PAGEUP,		SDL_SCANCODE_KP_9,			33,	105,	73 },
+};
 
 
-	if(!VideoIsFullScreen())
+// Translates a key to the values Windows passes for it. Returns FALSE if the
+// game has no use for the key.
+static BOOLEAN TranslateKey(const SDL_Keysym *pKey, UINT32 *puiVirtualKey, UINT32 *puiParam)
+{
+	UINT32 uiLoop;
+
+	*puiParam = 0;
+
+	for ( uiLoop = 0; uiLoop < lengthof( gNumpadKeys ); uiLoop++ )
 	{
-		if(wParam==WM_NCLBUTTONDOWN)
-				fResizing=TRUE;
-
-		VideoGetClientRect(&rcClient);
-		if((uiXPos < (UINT32)rcClient.left) || (uiXPos > (UINT32)rcClient.right) || (uiYPos < (UINT32)rcClient.top) || (uiYPos > (UINT32)rcClient.bottom))
-			fOutsideClient=TRUE;
+		if ( pKey->scancode == SDL_SCANCODE_UNKNOWN )
+			break;
+		if ( pKey->scancode == gNumpadKeys[ uiLoop ].Center )
+		{
+			*puiVirtualKey = gNumpadKeys[ uiLoop ].ubVirtualKey;
+			*puiParam = ( (UINT32)gNumpadKeys[ uiLoop ].ubScanCode << 16 ) | EXT_CODE_MASK;
+			return( TRUE );
+		}
+		if ( pKey->scancode == gNumpadKeys[ uiLoop ].Numpad )
+		{
+			*puiVirtualKey = ( pKey->mod & KMOD_NUM ) ? gNumpadKeys[ uiLoop ].ubNumLockKey : gNumpadKeys[ uiLoop ].ubVirtualKey;
+			*puiParam = (UINT32)gNumpadKeys[ uiLoop ].ubScanCode << 16;
+			return( TRUE );
+		}
 	}
 
-  if((Code < 0) || (!gfApplicationActive) || fOutsideClient || fResizing)
-  { // Do not handle this message, pass it on to another window
-    Result = CallNextHookEx(ghMouseHook, Code, wParam, lParam);
-
-		if((wParam==WM_LBUTTONUP) || (wParam==WM_NCLBUTTONUP))
-			fResizing=FALSE;
-
-		return(Result);
-  }
-
-  switch (wParam)
-  {
-    case WM_LBUTTONUP:
-    case WM_LBUTTONDOWN:
-    case WM_RBUTTONDOWN:
-    case WM_RBUTTONUP:
-    case WM_MOUSEMOVE:
-			if(VideoIsFullScreen())
-			{
-	      gusMouseXPos = (UINT16)(uiXPos);
-		    gusMouseYPos = (UINT16)(uiYPos);
-			}
-			else
-			{
-		    gusMouseXPos = (UINT16)(uiXPos-rcClient.left);
-	      gusMouseYPos = (UINT16)(uiYPos-rcClient.top);
-			}
-		  uiParam = (UINT32)gusMouseYPos<<16 | (UINT32)gusMouseXPos;
-			//Set that we have input
-      gfSGPInputReceived =  TRUE;
-	    break;
-  }
- 
-	if ( wParam == WM_MOUSEWHEEL )
+	if ( pKey->sym >= SDLK_a && pKey->sym <= SDLK_z )
 	{
-		return( FALSE );
+		*puiVirtualKey = 'A' + ( pKey->sym - SDLK_a );
+		return( TRUE );
 	}
- 
-  switch (wParam)
-  {
-    case WM_LBUTTONDOWN:
-			gfLeftButtonState = TRUE;
-      QueueEvent(LEFT_BUTTON_DOWN, 0, uiParam);
-	    break;
-    case WM_LBUTTONUP:
-			gfLeftButtonState = FALSE;
-      QueueEvent(LEFT_BUTTON_UP, 0, uiParam);
-      break;
-    case WM_RBUTTONDOWN:
-      gfRightButtonState = TRUE;
-      QueueEvent(RIGHT_BUTTON_DOWN, 0, uiParam);
-      break;
-    case WM_RBUTTONUP:
-      gfRightButtonState = FALSE;
-      QueueEvent(RIGHT_BUTTON_UP, 0, uiParam);
-      break;
-    case WM_MOUSEMOVE:
-      if(gfTrackMousePos)
-        QueueEvent(MOUSE_POS, 0, uiParam);
-      break;
-  }
 
-  return(TRUE);
+	// By position, as some keyboards need shift for the digits
+	if ( pKey->scancode >= SDL_SCANCODE_1 && pKey->scancode <= SDL_SCANCODE_0 )
+	{
+		*puiVirtualKey = '0' + ( pKey->scancode - SDL_SCANCODE_1 + 1 ) % 10;
+		return( TRUE );
+	}
+
+	if ( pKey->sym >= SDLK_F1 && pKey->sym <= SDLK_F12 )
+	{
+		*puiVirtualKey = 112 + ( pKey->sym - SDLK_F1 );
+		return( TRUE );
+	}
+
+	for ( uiLoop = 0; uiLoop < lengthof( gKeyCodes ); uiLoop++ )
+	{
+		if ( pKey->sym == gKeyCodes[ uiLoop ].Key )
+		{
+			*puiVirtualKey = gKeyCodes[ uiLoop ].ubVirtualKey;
+			return( TRUE );
+		}
+	}
+	return( FALSE );
 }
 
-#endif
+
+// Sets the mouse position, restricted to the current region
+static void SetMousePos(INT32 iX, INT32 iY)
+{
+	gusMouseXPos = (UINT16)max( gCursorClipRect.left, min( gCursorClipRect.right - 1, iX ) );
+	gusMouseYPos = (UINT16)max( gCursorClipRect.top, min( gCursorClipRect.bottom - 1, iY ) );
+}
+
+
+// Sets the mouse position from an SDL event. The mouse of the system is moved
+// back if it has left the current region.
+static void UpdateMousePos(INT32 iX, INT32 iY)
+{
+	SetMousePos( iX, iY );
+
+	if ( fCursorWasClipped && ( iX != gusMouseXPos || iY != gusMouseYPos ) )
+		MoveSystemMouse( gusMouseXPos, gusMouseYPos );
+}
+
+
+void HandleInputEvent(const SDL_Event *pEvent)
+{
+	UINT32 uiVirtualKey;
+	UINT32 uiParam;
+	BOOLEAN fDown;
+
+	switch( pEvent->type )
+	{
+		case SDL_KEYDOWN:
+			if ( TranslateKey( &pEvent->key.keysym, &uiVirtualKey, &uiParam ) )
+				KeyDown( uiVirtualKey, uiParam );
+			gfSGPInputReceived =  TRUE;
+			break;
+
+		case SDL_KEYUP:
+			if ( TranslateKey( &pEvent->key.keysym, &uiVirtualKey, &uiParam ) )
+				KeyUp( uiVirtualKey, uiParam );
+			break;
+
+		case SDL_MOUSEBUTTONDOWN:
+		case SDL_MOUSEBUTTONUP:
+			// Update the current mouse position
+			UpdateMousePos( pEvent->button.x, pEvent->button.y );
+			uiParam = ( (UINT32)gusMouseYPos << 16 ) | gusMouseXPos;
+			fDown = ( pEvent->type == SDL_MOUSEBUTTONDOWN );
+			// Update the button state and trigger an input event
+			if ( pEvent->button.button == SDL_BUTTON_LEFT )
+			{
+				gfLeftButtonState = fDown;
+				QueueEvent( (UINT16)( fDown ? LEFT_BUTTON_DOWN : LEFT_BUTTON_UP ), 0, uiParam );
+			}
+			else if ( pEvent->button.button == SDL_BUTTON_RIGHT )
+			{
+				gfRightButtonState = fDown;
+				QueueEvent( (UINT16)( fDown ? RIGHT_BUTTON_DOWN : RIGHT_BUTTON_UP ), 0, uiParam );
+			}
+			//Set that we have input
+			gfSGPInputReceived =  TRUE;
+			break;
+
+		case SDL_MOUSEMOTION:
+			// Update the current mouse position
+			UpdateMousePos( pEvent->motion.x, pEvent->motion.y );
+			// Trigger an input event
+			if ( gfTrackMousePos == TRUE )
+			{
+				QueueEvent( MOUSE_POS, 0, ( (UINT32)gusMouseYPos << 16 ) | gusMouseXPos );
+			}
+			//Set that we have input
+			gfSGPInputReceived =  TRUE;
+			break;
+
+		case SDL_MOUSEWHEEL:
+			// The same values as in WM_MOUSEWHEEL, see GetMouseWheelDeltaValue()
+			if ( pEvent->wheel.y != 0 )
+			{
+				QueueEvent( MOUSE_WHEEL, (UINT32)( pEvent->wheel.y * WHEEL_DELTA ) << 16, ( (UINT32)gusMouseYPos << 16 ) | gusMouseXPos );
+			}
+			break;
+	}
+}
+
+
+void GetCursorPos(POINT *pMousePos)
+{
+	pMousePos->x = gusMouseXPos;
+	pMousePos->y = gusMouseYPos;
+}
 
 BOOLEAN InitializeInputManager(void)
 {
@@ -343,21 +337,12 @@ BOOLEAN InitializeInputManager(void)
   // Initialize the string input mechanism
   gfCurrentStringInputState = FALSE;
   gpCurrentStringDescriptor = NULL;
-  // Activate the hook functions for both keyboard and Mouse
-  ghKeyboardHook = SetWindowsHookEx(WH_KEYBOARD, (HOOKPROC) KeyboardHandler, (HINSTANCE) 0, GetCurrentThreadId());
-  DbgMessage(TOPIC_INPUT, DBG_LEVEL_2, String("Set keyboard hook returned %d", ghKeyboardHook));
-
-  ghMouseHook = SetWindowsHookEx(WH_MOUSE, (HOOKPROC) MouseHandler, (HINSTANCE) 0, GetCurrentThreadId());
-  DbgMessage(TOPIC_INPUT, DBG_LEVEL_2, String("Set mouse hook returned %d", ghMouseHook));
   return TRUE;
 }
 
 void ShutdownInputManager(void)
-{ // There's very little to do when shutting down the input manager. In the future, this is where the keyboard and
-  // mouse hooks will be destroyed
+{ // There's very little to do when shutting down the input manager.
   UnRegisterDebugTopic(TOPIC_INPUT, "Input Manager");
-  UnhookWindowsHookEx(ghKeyboardHook);
-  UnhookWindowsHookEx(ghMouseHook);
 }
 
 void QueuePureEvent(UINT16 ubInputEvent, UINT32 usParam, UINT32 uiParam)
@@ -950,14 +935,6 @@ void KeyChange(UINT32 usParam, UINT32 uiParam, UINT8 ufKeyState)
       gfKeyState[ubKey] = FALSE;
       QueueEvent(KEY_UP, ubChar, uiTmpLParam);
     }
-		//else if the alt tab key was pressed
-		else if( ubChar == TAB && gfAltState )
-		{
-			// therefore minimize the application
-			ShowWindow( ghWindow, SW_MINIMIZE ); 
-      gfKeyState[ ALT ] = FALSE;
-			gfAltState = FALSE;
-		}
   }
 }
 
@@ -1515,27 +1492,19 @@ void RestrictMouseCursor(SGPRect *pRectangle)
 {
   // Make a copy of our rect....
   memcpy( &gCursorClipRect, pRectangle, sizeof( gCursorClipRect ) );
-  ClipCursor((RECT *)pRectangle);
 	fCursorWasClipped = TRUE;
+	UpdateMousePos( gusMouseXPos, gusMouseYPos );
 }
 
 void FreeMouseCursor(void)
 {
-  ClipCursor(NULL);
+	SetRect( &gCursorClipRect, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT );
 	fCursorWasClipped = FALSE;
-}
-
-void RestoreCursorClipRect( void )
-{
-  if ( fCursorWasClipped )
-  {
-    ClipCursor( &gCursorClipRect );
-  }
 }
 
 void GetRestrictedClipCursor( SGPRect *pRectangle )
 {
-	GetClipCursor((RECT *) pRectangle );
+  memcpy( pRectangle, &gCursorClipRect, sizeof( gCursorClipRect ) );
 }
 
 BOOLEAN IsCursorRestricted( void )
@@ -1545,23 +1514,9 @@ BOOLEAN IsCursorRestricted( void )
 
 void SimulateMouseMovement( UINT32 uiNewXPos, UINT32 uiNewYPos )
 {
-	FLOAT flNewXPos, flNewYPos;
-
-	// Wizardry NOTE: This function currently doesn't quite work right for in any Windows resolution other than 640x480.
-	// mouse_event() uses your current Windows resolution to calculate the resulting x,y coordinates.  So in order to get
-	// the right coordinates, you'd have to find out the current Windows resolution through a system call, and then do:
-	//		uiNewXPos = uiNewXPos * SCREEN_WIDTH  / WinScreenResX;
-	//		uiNewYPos = uiNewYPos * SCREEN_HEIGHT / WinScreenResY;
-	//
-	// JA2 doesn't have this problem, 'cause they use DirectDraw calls that change the Windows resolution properly.
-	//
-	// Alex Meduna, Dec. 3, 1997
-
-	// Adjust coords based on our resolution
-	flNewXPos = ( (FLOAT)uiNewXPos / SCREEN_WIDTH ) * 65536;
-	flNewYPos = ( (FLOAT)uiNewYPos / SCREEN_HEIGHT ) * 65536;
-
-	mouse_event( MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_MOVE, (UINT32)flNewXPos, (UINT32)flNewYPos, 0, 0 );
+	SetMousePos( (INT32)uiNewXPos, (INT32)uiNewYPos );
+	MoveSystemMouse( gusMouseXPos, gusMouseYPos );
+	gfSGPInputReceived =  TRUE;
 }
 
 
@@ -1580,11 +1535,15 @@ BOOLEAN InputEventInside(InputAtom *Event, UINT32 uiX1, UINT32 uiY1, UINT32 uiX2
 void DequeueAllKeyBoardEvents()
 {
 	InputAtom  InputEvent;
-	MSG				 KeyMessage;
+	SDL_Event	 KeyEvent;
 
 
-	//dequeue all the events waiting in the windows queue
-	while( PeekMessage( &KeyMessage, ghWindow, WM_KEYFIRST, WM_KEYLAST, PM_REMOVE ) );
+	//dequeue all the events waiting in the SDL queue
+	SDL_PumpEvents( );
+	while( SDL_PeepEvents( &KeyEvent, 1, SDL_GETEVENT, SDL_KEYDOWN, SDL_KEYUP ) == 1 )
+	{
+		HandleInputEvent( &KeyEvent );
+	}
 
 	//Deque all the events waiting in the SGP queue
 	while (DequeueEvent(&InputEvent) == TRUE)

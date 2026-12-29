@@ -47,6 +47,9 @@ extern BOOLEAN		gfCapturingVideo;
 
 // function prototypes
 void SGPExit(void);
+// Handles all waiting events of SDL. Has to be called regularly. Waits for an event
+// if the application is not active.
+void HandleMessages(void);
 void ShutdownWithErrorBox(CHAR8 *pcMessage);
 
 #ifdef __cplusplus

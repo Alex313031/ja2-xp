@@ -42,6 +42,8 @@
 	#include "AIList.h"
 #endif
 
+#include "RealFile.h"
+
 extern void PauseAITemporarily( void );
 extern void UpdateEnemyUIBar( void );
 extern void DisplayHiddenTurnbased( SOLDIERTYPE * pActingSoldier );

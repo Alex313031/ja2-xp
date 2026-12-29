@@ -24,6 +24,8 @@
 	#include "Game_Event_Hook.h"
 #endif
 
+#include "RealFile.h"
+
 
 // the max loyalty rating for any given town
 #define MAX_LOYALTY_VALUE 100

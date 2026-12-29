@@ -55,10 +55,10 @@ void SetClippingRegionAndImageWidth(
 //  that your line will be within the region you want it to be in, set
 //	fClip == FALSE.
 void PixelDraw( BOOLEAN fClip, INT32 xp, INT32 yp, INT16 sColor, INT8 *pScreen );
-void LineDraw( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr);
-void LineDraw8( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr);
-void RectangleDraw( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr);
-void RectangleDraw8( BOOL fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr);
+void LineDraw( int fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr);
+void LineDraw8( int fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr);
+void RectangleDraw( int fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr);
+void RectangleDraw8( int fClip, int XStart, int YStart, int XEnd, int YEnd, short Color, char *ScreenPtr);
 
 // *****************************************************************************
 

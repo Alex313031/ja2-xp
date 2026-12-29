@@ -87,8 +87,6 @@ extern void		ShutdownMemoryManager( void );
 
 
 
-extern PTR     *MemAllocLocked( UINT32 size );
-extern void		MemFreeLocked( PTR, UINT32 size );
 
 // get total free on the system at this moment
 extern UINT32	MemGetFree( void );

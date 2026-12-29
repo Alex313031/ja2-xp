@@ -12,14 +12,11 @@
 	#include "timer.h"
 #endif
 
-#ifndef WIN32_LEAN_AND_MEAN
-	#define WIN32_LEAN_AND_MEAN
-#endif
-
 UINT32 guiStartupTime;
 UINT32 guiCurrentTime;
 
-void CALLBACK Clock( HWND hWindow, UINT uMessage, UINT idEvent, DWORD dwTime )
+// Called by the main loop. Originally this was a timer with 10 ms.
+void UpdateClockManager( void )
 {
   guiCurrentTime = GetTickCount();
   if (guiCurrentTime < guiStartupTime)
@@ -37,7 +34,6 @@ BOOLEAN InitializeClockManager(void)
 
   // Register the start time (use WIN95 API call)
   guiCurrentTime = guiStartupTime = GetTickCount();
-  SetTimer(ghWindow, MAIN_TIMER_ID, 10, (TIMERPROC)Clock);
 
 
   return TRUE;
@@ -45,10 +41,6 @@ BOOLEAN InitializeClockManager(void)
 
 void    ShutdownClockManager(void)
 {
-
-  // Make sure we kill the timer
-  KillTimer(ghWindow, MAIN_TIMER_ID);
-
 }
 
 TIMER   GetClock(void)

@@ -37,6 +37,8 @@
 	#include "MessageBoxScreen.h"
 #endif
 
+#include "RealFile.h"
+
 
 void BuildListFile( );
 

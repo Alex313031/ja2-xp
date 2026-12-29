@@ -4,6 +4,8 @@
 	#include "builddefines.h"
 #endif
 
+#include "RealFile.h"
+
 #ifdef JA2EDITOR
 
 

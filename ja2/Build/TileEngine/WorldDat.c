@@ -12,6 +12,8 @@
 	#include "FileMan.h"
 #endif
 
+#include "RealFile.h"
+
 // THIS FILE CONTAINS DEFINITIONS FOR TILESET FILES
 
 void SetTilesetThreeTerrainValues();

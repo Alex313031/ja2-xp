@@ -64,6 +64,13 @@ typedef struct StringInput
 extern "C" {
 #endif
 
+// Handles the keyboard and mouse events of SDL
+union SDL_Event;
+extern void					HandleInputEvent(const union SDL_Event *pEvent);
+
+// Mouse position on the 640x480 screen. Same name and use as the Win32 function.
+extern void					GetCursorPos(POINT *pMousePos);
+
 extern BOOLEAN			InitializeInputManager(void);
 extern void					ShutdownInputManager(void);
 extern BOOLEAN			DequeueEvent(InputAtom *Event);
@@ -94,11 +101,13 @@ extern void					RestrictMouseCursor(SGPRect *pRectangle);
 extern void					FreeMouseCursor(void);
 extern BOOLEAN			IsCursorRestricted( void );
 extern void					GetRestrictedClipCursor( SGPRect *pRectangle );
-extern void         RestoreCursorClipRect( void );
 
 
 void SimulateMouseMovement( UINT32 uiNewXPos, UINT32 uiNewYPos );
 BOOLEAN InputEventInside(InputAtom *Event, UINT32 uiX1, UINT32 uiY1, UINT32 uiX2, UINT32 uiY2);
+
+// Value of one step of the mouse wheel in Windows
+#define WHEEL_DELTA								120
 
 INT16 GetMouseWheelDeltaValue( UINT32 wParam );
 

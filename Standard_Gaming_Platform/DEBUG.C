@@ -47,6 +47,8 @@
 	#endif
 #endif
 
+#include "RealFile.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -297,7 +299,7 @@ void DbgTopicRegistration( UINT8 ubCmd, UINT16 *usTopicID, CHAR8 *zMessage )
 
 void RemoveDebugText( void )
 {
-	DeleteFile( gpcDebugLogFileName );
+	RealFileDelete( gpcDebugLogFileName );
 }
 
 
@@ -344,7 +346,7 @@ void DbgClearAllTopics( void )
 //
 //**************************************************************************
 
-void DbgMessageReal(UINT16 uiTopicId, UINT8 uiCommand, UINT8 uiDebugLevel, CHAR *strMessage)
+void DbgMessageReal(UINT16 uiTopicId, UINT8 uiCommand, UINT8 uiDebugLevel, CHAR8 *strMessage)
 {
 #ifndef _NO_DEBUG_TXT
   FILE      *OutFile;
@@ -448,7 +450,7 @@ void			_DebugMessage(UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile)
 	// Build the output string
 	//
 
-	sprintf( ubOutputString, "{ %ld } %s [Line %d in %s]\n", GetTickCount(), pString, uiLineNum, pSourceFile );
+	SGPsprintf( (CHAR8 *)ubOutputString, sizeof( ubOutputString ), "{ %ld } %s [Line %d in %s]\n", GetTickCount(), pString, uiLineNum, pSourceFile );
 
 	//
 	// Output to debugger
@@ -488,18 +490,17 @@ extern HVOBJECT FontObjs[25];
 #ifdef JA2 //JAGGED ALLIANCE 2 VERSION ONLY
 void _FailMessage( UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile )
 { 
-	MSG Message;
 	UINT8 ubOutputString[512];
 #ifndef _NO_DEBUG_TXT
 	FILE *DebugFile;
 #endif
 	BOOLEAN fDone = FALSE;
 	//Build the output strings
-	sprintf( ubOutputString, "{ %ld } Assertion Failure [Line %d in %s]\n", GetTickCount(), uiLineNum, pSourceFile );
+	SGPsprintf( (CHAR8 *)ubOutputString, sizeof( ubOutputString ), "{ %ld } Assertion Failure [Line %d in %s]\n", GetTickCount(), uiLineNum, pSourceFile );
 	if( pString )
-		sprintf( gubAssertString, pString );	
+		SGPsprintf( (CHAR8 *)gubAssertString, sizeof( gubAssertString ), "%s", pString );	
 	else
-		sprintf( gubAssertString, "" );
+		gubAssertString[0] = '\0';
 
 	//Output to debugger
 	if (gfRecordToDebugger)
@@ -519,7 +520,7 @@ void _FailMessage( UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile )
 #if 0
 	if( !FontObjs[0] )
 	{ //Font manager hasn't yet been initialized so use the windows error system
-		sprintf( gubErrorText, "Assertion Failure -- Line %d in %s", uiLineNum, pSourceFile );
+		SGPsprintf( (CHAR8 *)gubErrorText, sizeof( gubErrorText ), "Assertion Failure -- Line %d in %s", uiLineNum, pSourceFile );
 		MessageBox( NULL, gubErrorText, "Jagged Alliance 2", MB_OK );
 		gfProgramIsRunning = FALSE;
 		return;
@@ -530,26 +531,14 @@ void _FailMessage( UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile )
 	//NASTY HACK, THE GAME IS GOING TO DIE ANYWAY, SO WHO CARES WHAT WE DO.
 	//This will actually bring up a screen that prints out the assert message
 	//until the user hits esc or alt-x.
-	sprintf( gubErrorText, "Assertion Failure -- Line %d in %s", uiLineNum, pSourceFile );
+	SGPsprintf( (CHAR8 *)gubErrorText, sizeof( gubErrorText ), "Assertion Failure -- Line %d in %s", uiLineNum, pSourceFile );
 	SetPendingNewScreen( ERROR_SCREEN );
 	SetCurrentScreen( ERROR_SCREEN );
 	while (gfProgramIsRunning)
 	{
-		if (PeekMessage(&Message, NULL, 0, 0, PM_NOREMOVE))
-		{ // We have a message on the WIN95 queue, let's get it
-			if (!GetMessage(&Message, NULL, 0, 0))
-			{ // It's quitting time
-				continue;
-			}
-			// Ok, now that we have the message, let's handle it
-			TranslateMessage(&Message);
-			DispatchMessage(&Message);      
-		}
-		else
-		{ // Windows hasn't processed any messages, therefore we handle the rest
-			GameLoop();        
-			gfSGPInputReceived  =  FALSE;			
-		}
+		HandleMessages();
+		GameLoop();        
+		gfSGPInputReceived  =  FALSE;			
 	}
 #endif
 	exit(0);
@@ -568,9 +557,9 @@ void _FailMessage(UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile)
 
 
 	// Build the output string
-	sprintf( ubOutputString, "{ %ld } Assertion Failure: %s [Line %d in %s]\n", GetTickCount(), pString, uiLineNum, pSourceFile );
+	SGPsprintf( (CHAR8 *)ubOutputString, sizeof( ubOutputString ), "{ %ld } Assertion Failure: %s [Line %d in %s]\n", GetTickCount(), pString, uiLineNum, pSourceFile );
 	if( pString )
-		sprintf( gubAssertString, pString );
+		SGPsprintf( (CHAR8 *)gubAssertString, sizeof( gubAssertString ), "%s", pString );
 	// Output to debugger
 	if (gfRecordToDebugger)
 	{
@@ -619,7 +608,7 @@ UINT8 *String(const char *String, ...)
   }
 
   va_start(ArgPtr, String);
-  vsprintf(gbTmpDebugString[usIndex], String, ArgPtr);
+  SGPvsprintf((CHAR8 *)gbTmpDebugString[usIndex], MAX_MSG_LENGTH2, String, ArgPtr);
   va_end(ArgPtr);
 
   return gbTmpDebugString[usIndex];

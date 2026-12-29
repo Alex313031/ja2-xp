@@ -6,6 +6,8 @@
 	#include "stdio.h"
 #endif
 
+#include "RealFile.h"
+
 
 
 #ifdef _ANIMSUBSYSTEM_DEBUG

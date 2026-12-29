@@ -38,7 +38,7 @@
 INT16	gsCurrentLibrary = -1;
 
 
-INT			CompareFileNames( CHAR8 **arg1, FileHeaderStruct **arg2 );
+INT32			CompareFileNames( CHAR8 **arg1, FileHeaderStruct **arg2 );
 BOOLEAN	GetFileHeaderFromLibrary( INT16 sLibraryID, STR pstrFileName, FileHeaderStruct **pFileHeader );
 void		AddSlashToPath( STR pName );
 HWFILE	CreateLibraryFileHandle( INT16 sLibraryID, UINT32 uiFileNum );
@@ -483,7 +483,7 @@ BOOLEAN	GetFileHeaderFromLibrary( INT16 sLibraryID, STR pstrFileName, FileHeader
 //
 //************************************************************************
 
-INT CompareFileNames( CHAR8 *arg1[], FileHeaderStruct **arg2 )
+INT32 CompareFileNames( CHAR8 *arg1[], FileHeaderStruct **arg2 )
 {
 	CHAR8		sSearchKey[ FILENAME_SIZE ];
 	CHAR8		sFileNameWithPath[ FILENAME_SIZE ];

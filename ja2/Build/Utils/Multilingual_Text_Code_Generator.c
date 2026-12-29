@@ -34,6 +34,7 @@ CREATED:	Feb 16, 1999
 #include "Language_Defines.h"
 #include "DEBUG.H"
 #include "FileMan.h"
+#include "RealFile.h"
 
 //Currently in JA2's _EnglishText, these tokens make up all of the
 //format specifiers that are actually used.  Feel free to add more,
