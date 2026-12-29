@@ -218,14 +218,14 @@ UINT16 gwGroupTypeString[ NUM_ENEMY_INTENTIONS ][ 20 ] =
 };
 
 
-void StringFromValue( UINT16 *str, INT32 iValue, UINT32 uiMax )
+void StringFromValue( UINT16 *str, UINT32 uiLength, INT32 iValue, UINT32 uiMax )
 {
 	if( iValue < 0 )			//a blank string is determined by a negative value.
 		str[0] = '\0';
 	else if( (UINT32)iValue > uiMax )	//higher than max attribute value, so convert it to the max.
-		swprintf( str, lengthof( str ), L"%d", uiMax );
+		swprintf( str, uiLength, L"%d", uiMax );
 	else										//this is a valid static value, so convert it to a string.
-		swprintf( str, lengthof( str ), L"%d", iValue );
+		swprintf( str, uiLength, L"%d", iValue );
 }
 
 BOOLEAN CreateAIViewer()
@@ -371,13 +371,13 @@ BOOLEAN CreateAIViewer()
 
 	//Add the enemy population override fields
 	InitTextInputModeWithScheme( DEFAULT_SCHEME );
-	StringFromValue( str, gsAINumAdmins, MAX_STRATEGIC_TEAM_SIZE );
+	StringFromValue( str, lengthof( str ), gsAINumAdmins, MAX_STRATEGIC_TEAM_SIZE );
 	AddTextInputField( 10, VIEWER_BOTTOM + 30, 25, 15, MSYS_PRIORITY_NORMAL, str, 2, INPUTTYPE_NUMERICSTRICT );
-	StringFromValue( str, gsAINumTroops, MAX_STRATEGIC_TEAM_SIZE );
+	StringFromValue( str, lengthof( str ), gsAINumTroops, MAX_STRATEGIC_TEAM_SIZE );
 	AddTextInputField( 10, VIEWER_BOTTOM + 50, 25, 15, MSYS_PRIORITY_NORMAL, str, 2, INPUTTYPE_NUMERICSTRICT );
-	StringFromValue( str, gsAINumElites, MAX_STRATEGIC_TEAM_SIZE );
+	StringFromValue( str, lengthof( str ), gsAINumElites, MAX_STRATEGIC_TEAM_SIZE );
 	AddTextInputField( 10, VIEWER_BOTTOM + 70, 25, 15, MSYS_PRIORITY_NORMAL, str, 2, INPUTTYPE_NUMERICSTRICT );
-	StringFromValue( str, gsAINumCreatures, MAX_STRATEGIC_TEAM_SIZE );
+	StringFromValue( str, lengthof( str ), gsAINumCreatures, MAX_STRATEGIC_TEAM_SIZE );
 	AddTextInputField( 10, VIEWER_BOTTOM + 90, 25, 15, MSYS_PRIORITY_NORMAL, str, 2, INPUTTYPE_NUMERICSTRICT );
 
 	//Press buttons in based on current settings

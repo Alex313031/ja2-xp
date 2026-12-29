@@ -1708,7 +1708,7 @@ void GetQuestEndedString( UINT8 ubQuestValue, STR16 sQuestString )
 #ifdef JA2TESTVERSION
 void PerformCheckOnHistoryRecord( UINT32 uiErrorCode, INT16 sSectorX, INT16 sSectorY, INT8 bSectorZ )
 {
-	CHAR	zString[512];
+	CHAR8	zString[512];
 
 	if( sSectorX > 16 || sSectorY > 16 || bSectorZ > 3 || sSectorX < -1 || sSectorY < -1 || bSectorZ < 0 )
 	{

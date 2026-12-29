@@ -93,8 +93,8 @@ extern INT32						gp14PointHumanist;
 extern HVOBJECT				gvo14PointHumanist;
 
 #ifdef JA2EDITOR
-INT32						gpHugeFont;
-HVOBJECT				gvoHugeFont;
+extern INT32						gpHugeFont;
+extern HVOBJECT				gvoHugeFont;
 #endif
 
 extern INT32           giSubTitleWinFont;

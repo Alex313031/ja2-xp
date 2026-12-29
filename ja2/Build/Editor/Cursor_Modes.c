@@ -35,7 +35,8 @@ UINT16 gusSavedBuildingSelectionType = AREASELECTION;
 INT16 sGridX, sGridY;
 INT16 sBadMarker = -1;
 
-UINT16 *wszSelType[6]= { L"Small", L"Medium", L"Large", L"XLarge", L"Width: xx", L"Area" };
+UINT16 gwszSelTypeWidth[ SEL_TYPE_WIDTH_LENGTH ] = L"Width: xx";
+UINT16 *wszSelType[6]= { L"Small", L"Medium", L"Large", L"XLarge", gwszSelTypeWidth, L"Area" };
 
 BOOLEAN gfAllowRightButtonSelections = FALSE;
 BOOLEAN gfCurrentSelectionWithRightButton = FALSE;

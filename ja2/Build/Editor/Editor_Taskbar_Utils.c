@@ -691,31 +691,31 @@ void RenderMapEntryPointsAndLights()
 	}
 }
 
-void BuildTriggerName( OBJECTTYPE *pItem, UINT16 *szItemName )
+void BuildTriggerName( OBJECTTYPE *pItem, UINT16 *szItemName, UINT32 uiLength )
 {
 	if( pItem->usItem == SWITCH )
 	{
 		if( pItem->bFrequency == PANIC_FREQUENCY )
-			swprintf( szItemName, lengthof( szItemName ), L"Panic Trigger1" );
+			swprintf( szItemName, uiLength, L"Panic Trigger1" );
 		else if( pItem->bFrequency == PANIC_FREQUENCY_2 )
-			swprintf( szItemName, lengthof( szItemName ), L"Panic Trigger2" );
+			swprintf( szItemName, uiLength, L"Panic Trigger2" );
 		else if( pItem->bFrequency == PANIC_FREQUENCY_3 )
-			swprintf( szItemName, lengthof( szItemName ), L"Panic Trigger3" );
+			swprintf( szItemName, uiLength, L"Panic Trigger3" );
 		else
-			swprintf( szItemName, lengthof( szItemName ), L"Trigger%d", pItem->bFrequency - 50 );
+			swprintf( szItemName, uiLength, L"Trigger%d", pItem->bFrequency - 50 );
 	}
 	else
 	{ //action item
 		if( pItem->bDetonatorType == BOMB_PRESSURE )
-			swprintf( szItemName, lengthof( szItemName ), L"Pressure Action" );
+			swprintf( szItemName, uiLength, L"Pressure Action" );
 		else if( pItem->bFrequency == PANIC_FREQUENCY )
-			swprintf( szItemName, lengthof( szItemName ), L"Panic Action1" );
+			swprintf( szItemName, uiLength, L"Panic Action1" );
 		else if( pItem->bFrequency == PANIC_FREQUENCY_2 )
-			swprintf( szItemName, lengthof( szItemName ), L"Panic Action2" );
+			swprintf( szItemName, uiLength, L"Panic Action2" );
 		else if( pItem->bFrequency == PANIC_FREQUENCY_3 )
-			swprintf( szItemName, lengthof( szItemName ), L"Panic Action3" );
+			swprintf( szItemName, uiLength, L"Panic Action3" );
 		else
-			swprintf( szItemName, lengthof( szItemName ), L"Action%d", pItem->bFrequency - 50 );
+			swprintf( szItemName, uiLength, L"Action%d", pItem->bFrequency - 50 );
 	}
 }
 
@@ -805,7 +805,7 @@ void RenderSelectedItemBlownUp()
 	SetFontShadow( FONT_NEARBLACK );
 	if( gpItem->usItem == ACTION_ITEM || gpItem->usItem == SWITCH )
 	{
-		BuildTriggerName( gpItem, szItemName );
+		BuildTriggerName( gpItem, szItemName, lengthof( szItemName ) );
 	}
 	else if( Item[ gpItem->usItem ].usItemClass == IC_KEY )
 	{
@@ -886,7 +886,7 @@ void RenderEditorInfo( )
 			break;
 		case TASK_TERRAIN:
 			if( gusSelectionType == LINESELECTION )
-				swprintf( wszSelType[LINESELECTION], lengthof( wszSelType[LINESELECTION] ), L"Width: %d", gusSelectionWidth );
+				swprintf( gwszSelTypeWidth, lengthof( gwszSelTypeWidth ), L"Width: %d", gusSelectionWidth );
 			DrawEditorInfoBox( wszSelType[gusSelectionType], FONT12POINT1, 220, 430, 60, 30 );
 			swprintf( FPSText, lengthof( FPSText ), L"%d%%", gusSelectionDensity );
 			DrawEditorInfoBox( FPSText, FONT12POINT1, 310, 430, 40, 30 );
@@ -898,7 +898,7 @@ void RenderEditorInfo( )
 		case TASK_BUILDINGS:
 			UpdateBuildingsInfo();
 			if( gusSelectionType == LINESELECTION )
-				swprintf( wszSelType[LINESELECTION], lengthof( wszSelType[LINESELECTION] ), L"Width: %d", gusSelectionWidth );
+				swprintf( gwszSelTypeWidth, lengthof( gwszSelTypeWidth ), L"Width: %d", gusSelectionWidth );
 			DrawEditorInfoBox( wszSelType[gusSelectionType], FONT12POINT1, 530, 430, 60, 30 );
 			break;
 		case TASK_MERCS:
@@ -907,7 +907,7 @@ void RenderEditorInfo( )
 		case TASK_MAPINFO:
 			UpdateMapInfo();
 			if( gusSelectionType == LINESELECTION )
-				swprintf( wszSelType[LINESELECTION], lengthof( wszSelType[LINESELECTION] ), L"Width: %d", gusSelectionWidth );
+				swprintf( gwszSelTypeWidth, lengthof( gwszSelTypeWidth ), L"Width: %d", gusSelectionWidth );
 			DrawEditorInfoBox( wszSelType[gusSelectionType], FONT12POINT1, 440, 430, 60, 30 );
 			break;
 	}

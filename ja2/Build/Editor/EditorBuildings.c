@@ -225,7 +225,7 @@ void CopyBuilding( INT32 iMapIndex )
 
 //depending on the offset, we will either sort in increasing order, or decreasing order.
 //This will prevent overlapping problems.
-void SortBuildingLayout( iMapIndex )
+void SortBuildingLayout( INT32 iMapIndex )
 {
 	BUILDINGLAYOUTNODE *head, *curr, *prev, *prevBest, *best;
 	INT32 iBestIndex;
@@ -694,7 +694,7 @@ void DoorToggleLockedCallback( GUI_BUTTON *btn, INT32 reason )
 void AddLockedDoorCursors()
 {
 	DOOR *pDoor;
-	INT i;
+	INT32 i;
 	for( i = 0; i < gubNumDoors; i++ )
 	{
 		pDoor = &DoorTable[ i ];
@@ -705,7 +705,7 @@ void AddLockedDoorCursors()
 void RemoveLockedDoorCursors()
 {
 	DOOR *pDoor;
-	INT i;
+	INT32 i;
 	LEVELNODE* pNode;
 	LEVELNODE* pTemp;
 	for( i = 0; i < gubNumDoors; i++ )

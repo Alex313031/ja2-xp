@@ -30,6 +30,9 @@ void DecreaseSelectionDensity();
 void RemoveCursors();
 
 extern UINT16 *wszSelType[6];
+// The text of LINESELECTION, it changes with the width
+#define SEL_TYPE_WIDTH_LENGTH		16
+extern UINT16 gwszSelTypeWidth[ SEL_TYPE_WIDTH_LENGTH ];
 
 extern BOOLEAN gfCurrentSelectionWithRightButton;
 

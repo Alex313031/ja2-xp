@@ -146,7 +146,7 @@ BOOLEAN gfRenderGrid;
 //layer.  When clear, the entire map is shown in full color.
 BOOLEAN gfRenderProgress;
 //When set, only the map section is rerendered.
-BOOLEAN gfRenderMap;
+static BOOLEAN gfRenderMap;
 //Set whenever the ctrl key is held down.  This is used in conjunction with gfFileIO to determine whether the 
 //selected sector is to be saved instead of loaded when clear.
 BOOLEAN gfCtrlPressed;
@@ -205,9 +205,9 @@ INT16 gsSectorX, gsSectorY;
 //The layer of the sector that is currently loaded in memory.
 INT32 gsSectorLayer;
 //The sector coordinates of the mouse position (yellow)
-INT16 gsHiSectorX, gsHiSectorY;
+static INT16 gsHiSectorX, gsHiSectorY;
 //The sector coordinates of the selected sector (red)
-INT16 gsSelSectorX, gsSelSectorY;
+static INT16 gsSelSectorX, gsSelSectorY;
 
 //Used to determine how long the F5 key has been held down for to determine whether or not the
 //summary is going to be persistant or not.

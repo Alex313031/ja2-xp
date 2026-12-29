@@ -183,7 +183,7 @@ void SetupTextInputForMercSchedule();
 void ExtractAndUpdateMercAttributes();
 void ExtractAndUpdateMercProfile();
 void ExtractAndUpdateMercSchedule();
-void CalcStringForValue( UINT16 *str, INT32 iValue, UINT32 uiMax );
+void CalcStringForValue( UINT16 *str, UINT32 uiLength, INT32 iValue, UINT32 uiMax );
 void ChangeBodyType( INT8 bOffset );  //+1 or -1 only
 
 //internal merc variables
@@ -303,8 +303,8 @@ INT8 gbCurrCreature = BLOODCAT;
 BOOLEAN gfSaveBuffer = FALSE;
 BASIC_SOLDIERCREATE_STRUCT gSaveBufferBasicPlacement;
 SOLDIERCREATE_STRUCT gSaveBufferDetailedPlacement;
-void CopyMercPlacement();
-void PasteMercPlacement();
+void CopyMercPlacement( INT32 iMapIndex );
+void PasteMercPlacement( INT32 iMapIndex );
 
 void GameInitEditorMercsInfo()
 {
@@ -1723,7 +1723,7 @@ void SetupTextInputForMercProfile()
 	if( sNum == NO_PROFILE )
 		str[0] = '\0';
 	else
-		CalcStringForValue( str, gpSelected->pDetailedPlacement->ubProfile, NUM_PROFILES );
+		CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->ubProfile, NUM_PROFILES );
 	AddTextInputField( 200, 430, 30, 20, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
 
 }
@@ -1734,31 +1734,31 @@ void SetupTextInputForMercAttributes()
 
 	InitTextInputModeWithScheme( DEFAULT_SCHEME );
 
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bExpLevel, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bExpLevel, 100 );
 	AddTextInputField( 200, 365, 20, 15, MSYS_PRIORITY_NORMAL, str, 1, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bLife, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bLife, 100 );
 	AddTextInputField( 200, 390, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bLifeMax, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bLifeMax, 100 );
 	AddTextInputField( 200, 415, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bMarksmanship, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bMarksmanship, 100 );
 	AddTextInputField( 200, 440, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bStrength, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bStrength, 100 );
 	AddTextInputField( 300, 365, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bAgility, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bAgility, 100 );
 	AddTextInputField( 300, 390, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bDexterity, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bDexterity, 100 );
 	AddTextInputField( 300, 415, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bWisdom, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bWisdom, 100 );
 	AddTextInputField( 300, 440, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bLeadership, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bLeadership, 100 );
 	AddTextInputField( 400, 365, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bExplosive, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bExplosive, 100 );
 	AddTextInputField( 400, 390, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bMedical, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bMedical, 100 );
 	AddTextInputField( 400, 415, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bMechanical, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bMechanical, 100 );
 	AddTextInputField( 400, 440, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
-	CalcStringForValue( str, gpSelected->pDetailedPlacement->bMorale, 100 );
+	CalcStringForValue( str, lengthof( str ), gpSelected->pDetailedPlacement->bMorale, 100 );
 	AddTextInputField( 500, 365, 20, 15, MSYS_PRIORITY_NORMAL, str, 3, INPUTTYPE_NUMERICSTRICT );
 
 	if( !gfCanEditMercs )
@@ -1768,14 +1768,14 @@ void SetupTextInputForMercAttributes()
 //In the merc editing, all detailed placement values for generated attributes are set to -1.  
 //When making a generated attribute static, we then set the value to its applicable value.
 //This function is similar to the itoa function except that -1 is converted to a null string.
-void CalcStringForValue( UINT16 *str, INT32 iValue, UINT32 uiMax )
+void CalcStringForValue( UINT16 *str, UINT32 uiLength, INT32 iValue, UINT32 uiMax )
 {
 	if( iValue < 0 )			//a blank string is determined by a negative value.
 		str[0] = '\0';
 	else if( (UINT32)iValue > uiMax )	//higher than max attribute value, so convert it to the max.
-		swprintf( str, lengthof( str ), L"%d", uiMax );
+		swprintf( str, uiLength, L"%d", uiMax );
 	else										//this is a valid static value, so convert it to a string.
-		swprintf( str, lengthof( str ), L"%d", iValue );
+		swprintf( str, uiLength, L"%d", iValue );
 }
 
 void ExtractAndUpdateMercAttributes()

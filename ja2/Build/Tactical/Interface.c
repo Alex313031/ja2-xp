@@ -221,6 +221,7 @@ UINT32					guiITEMPOINTERHATCHES;
 // UI Globals
 MOUSE_REGION	gViewportRegion;
 MOUSE_REGION	gRadarRegion;
+MOUSE_REGION    gBottomPanalRegion;
 
 
 UINT16 gsUpArrowX;

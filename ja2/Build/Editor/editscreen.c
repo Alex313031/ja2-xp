@@ -118,7 +118,7 @@ BOOLEAN			gfConfirmExitPending = FALSE;
 BOOLEAN			gfIntendOnEnteringEditor = FALSE;
 
 //original
-UINT8				gubFilename[ 200 ];
+extern UINT8				gubFilename[ 200 ];
 INT16				gsBanksSubIndex = 0;
 INT16				gsOldBanksSubIndex = 1;
 INT16				gsCliffsSubIndex = 0;
@@ -198,7 +198,7 @@ BOOLEAN fFirstTimeInEditModeInit = TRUE;
 BOOLEAN fSelectionWindow = FALSE;
 BOOLEAN gfRealGunNut = TRUE;
 
-INT16 sGridX, sGridY;
+extern INT16 sGridX, sGridY;
 UINT32 iMapIndex;
 BOOLEAN fNewMap = FALSE;
 
