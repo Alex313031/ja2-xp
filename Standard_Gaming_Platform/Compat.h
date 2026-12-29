@@ -214,5 +214,14 @@ int SGPvswprintf( wchar_t *pDest, size_t uiSize, const wchar_t *pFormat, va_list
 #define vswprintf SGPvswprintf
 int SGPsprintf( char *pDest, size_t uiSize, const char *pFormat, ... );
 int SGPvsprintf( char *pDest, size_t uiSize, const char *pFormat, va_list Args );
+int SGPfprintf( FILE *pFile, const char *pFormat, ... );		// Not more than 4095 characters
+
+// The narrow functions of the original source do not get the size of the buffer
+#undef sprintf
+#define sprintf( pDest, ... ) SGPsprintf( pDest, SIZE_MAX, __VA_ARGS__ )
+#undef vsprintf
+#define vsprintf( pDest, pFormat, Args ) SGPvsprintf( pDest, SIZE_MAX, pFormat, Args )
+#undef fprintf
+#define fprintf SGPfprintf
 
 #endif

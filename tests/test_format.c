@@ -48,6 +48,13 @@ int main( void )
 	CHECKW( L"   ab", L"%*s", 5, L"ab" );
 	CHECK( "ab          |", "%-12ls|", L"ab" );
 
+	// The narrow functions as the original source calls them
+	{
+		char z[ 40 ] = "a";
+
+		CHECK_TRUE( sprintf( z, "%s\\%S%ld", z, L"SavedGames", -2 ) == 14 && strcmp( z, "a\\SavedGames-2" ) == 0 );
+	}
+
 	// Numbers
 	CHECKW( L"5 05  5 -7 +3  4", L"%d %02d %2d %d %+d % d", 5, 5, 5, -7, 3, 4 );
 	CHECKW( L"-1 4294967295 ff", L"%ld %lu %x", -1, 0xffffffffu, 255 );

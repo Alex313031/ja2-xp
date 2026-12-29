@@ -1838,7 +1838,7 @@ INT8 DecideActionRed(SOLDIERTYPE *pSoldier, UINT8 ubUnconsciousOK)
      // sight range), and there's at least one other team-mate around, and
      // spotters haven't already been called for, then DO SO!
  
-     if ( ( CalcMaxTossRange( pSoldier, pSoldier->inv[BestThrow.bWeaponIn].usItem, TRUE ) > MaxDistanceVisible() ) &&
+     if ( ( CalcMaxTossRange( pSoldier, (UINT16)( BestThrow.bWeaponIn == NO_SLOT ? NOTHING : pSoldier->inv[BestThrow.bWeaponIn].usItem ), TRUE ) > MaxDistanceVisible() ) &&
 				 (gTacticalStatus.Team[pSoldier->bTeam].bMenInSector > 1) &&
 				 (gTacticalStatus.ubSpottersCalledForBy == NOBODY))
       {

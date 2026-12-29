@@ -579,3 +579,16 @@ int SGPsprintf( char *pDest, size_t uiSize, const char *pFormat, ... )
 	va_end( Args );
 	return iLength;
 }
+
+
+int SGPfprintf( FILE *pFile, const char *pFormat, ... )
+{
+	char zText[ 4096 ];
+	va_list Args;
+	int iLength;
+
+	va_start( Args, pFormat );
+	iLength = SGPvsprintf( zText, sizeof( zText ), pFormat, Args );
+	va_end( Args );
+	return fputs( zText, pFile ) < 0 ? -1 : iLength;
+}
