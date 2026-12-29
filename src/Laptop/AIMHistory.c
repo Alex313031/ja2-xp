@@ -60,7 +60,7 @@ extern UINT8			gubCurPageNum;		// defined in AIMPolicies.c
 BOOLEAN		gfInToc =  FALSE;
 UINT8			gubAimHistoryMenuButtonDown=255;
 BOOLEAN		gfExitingAimHistory;
-BOOLEAN		AimHistorySubPagesVisitedFlag[ NUM_AIM_HISTORY_PAGES ];
+BOOLEAN		AimHistorySubPagesVisitedFlag[ NUM_AIM_HISTORY_PAGES + 1 ];
 
 
 
@@ -121,7 +121,7 @@ void GameInitAimHistory()
 
 void EnterInitAimHistory()
 {
-	memset( &AimHistorySubPagesVisitedFlag, 0, NUM_AIM_HISTORY_PAGES);
+	memset( &AimHistorySubPagesVisitedFlag, 0, NUM_AIM_HISTORY_PAGES + 1);
 }
 
 
