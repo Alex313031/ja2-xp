@@ -169,10 +169,12 @@ int SGPswscanf( const wchar_t *pString, const wchar_t *pFormat, ... );
 #define wmemcpy wmemcpy_IS_NOT_AVAILABLE
 #undef wmemset
 #define wmemset wmemset_IS_NOT_AVAILABLE
+#ifndef __APPLE__	// stdlib.h already forbids them there
 #undef mbstowcs
 #define mbstowcs mbstowcs_IS_NOT_AVAILABLE
 #undef wcstombs
 #define wcstombs wcstombs_IS_NOT_AVAILABLE
+#endif
 
 #undef stricmp
 #undef _stricmp

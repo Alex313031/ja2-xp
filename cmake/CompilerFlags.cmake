@@ -11,6 +11,9 @@ target_compile_options(ja2_flags INTERFACE
                             # the C library must not be used, see Compat.h
     -fno-builtin-wcslen     # Clang replaces the loop in SGPwcslen by a call of wcslen,
                             # which expects 4 bytes
+    # With 2 bytes the wchar.h of Apple forbids the names of all wide character functions,
+    # also for the ones in Compat.h. This skips its content
+    $<$<PLATFORM_ID:Darwin>:-D_WCHAR_H_>
     -ffp-contract=off       # same float results on CPUs with fused multiply-add
     "-fmacro-prefix-map=${CMAKE_SOURCE_DIR}/=" # short file names in assert messages
 

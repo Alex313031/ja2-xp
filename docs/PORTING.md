@@ -34,6 +34,8 @@ Optimizing Clang replaces the loop in `SGPwcslen` by a call of `wcslen` of the s
 ## macOS
 
 - No code of its own, it uses the same as Linux. One file contains the program for Intel and Apple processors.
+- When `wchar_t` has 2 bytes, `wchar.h` of Apple forbids the names of all wide character functions, also for the replacements
+  in `SGP/Compat.h`. The option `-D_WCHAR_H_` skips the content of that header (`cmake/CompilerFlags.cmake`).
 - It is a plain program and not an `.app`, because it lies next to the data of the game like on the other systems. It is only
   signed "ad hoc", so macOS asks before the first start.
 
