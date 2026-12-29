@@ -99,6 +99,7 @@ Paths are relative to `src/`.
 |---|---|---|
 | `Tactical/Animation_Control.h`, `MAX_ANIMATIONS` | The demo had 300 entries, but the code also uses the animations 300 to 310 | 320 like in the full game |
 | `Utils/Multi_Language_Graphic_Utils.h` | The values `MLG_COLLAGE` and `MLG_AVAILABLE` were missing, the demo could not be compiled | Added |
+| `Strategic/Map_Screen_Interface.c`, `HandleBlitOfSectorLocatorIcon` | The picture of the demo for the blinking sector only has the 13 red frames. When a merc spoke on the map screen the yellow ones were drawn, from memory behind the picture | The demo uses the red frames |
 
 The replacements for data that the demo does not have are described in [PORTING.md](PORTING.md#demo).
 

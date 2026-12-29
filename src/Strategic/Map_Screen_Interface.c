@@ -6389,8 +6389,14 @@ void HandleBlitOfSectorLocatorIcon( INT16 sSectorX, INT16 sSectorY, INT16 sSecto
 			ubFrame = (UINT8)(ubFrame % 13);
 			break;
 		case LOCATOR_COLOR_YELLOW:
+		#ifdef JA2DEMO
+			// the picture of the demo only has the 13 red frames
+			ubBaseFrame = 0;
+			ubFrame = (UINT8)(ubFrame % 13);
+		#else
 			ubBaseFrame = 13;
 			ubFrame = (UINT8)(13 + (ubFrame % 13) );
+		#endif
 			break;
 		default:
 			//not supported
