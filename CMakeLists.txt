@@ -29,12 +29,20 @@ if(JA2_DEMO_ADS AND NOT JA2_DEMO)
 endif()
 
 include(cmake/CompilerFlags.cmake)
+set(SDL2_NO_MWINDOWS ON)    # the tests are console programs
 find_package(SDL2 REQUIRED CONFIG)
+
+# On Windows everything is in one .exe, without any other DLL
+set(JA2_SDL2 SDL2::SDL2)
+if(WIN32)
+    set(JA2_SDL2 SDL2::SDL2-static)
+    add_link_options(-static)
+endif()
 
 add_subdirectory(third_party/libsmacker)
 
 add_library(ja2_common INTERFACE)
-target_link_libraries(ja2_common INTERFACE ja2_flags SDL2::SDL2 smacker)
+target_link_libraries(ja2_common INTERFACE ja2_flags ${JA2_SDL2} smacker)
 target_compile_definitions(ja2_common INTERFACE
     JA2
     CALLBACKTIMER

@@ -55,6 +55,10 @@ typedef struct
 	int32_t bottom;
 } RECT;
 
+// Windows has functions with the same names, SDL uses them
+#define SetRect SGPSetRect
+#define GetCursorPos SGPGetCursorPos
+
 void SetRect( RECT *pRect, int32_t iLeft, int32_t iTop, int32_t iRight, int32_t iBottom );
 
 typedef struct
