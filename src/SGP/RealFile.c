@@ -10,7 +10,28 @@
 #include <sys/types.h>
 #ifdef _WIN32
 	#include <direct.h>
+	// Compat.h and FileMan.h have their own versions of these names
+	#define WIN32_LEAN_AND_MEAN
+	#define NOGDI
+	#define NOUSER
+	#define NOMINMAX
+	#define POINT			WIN32_POINT
+	#define RECT			WIN32_RECT
+	#define FILETIME	WIN32_FILETIME
 	#include <windows.h>
+	#undef POINT
+	#undef RECT
+	#undef FILETIME
+	#undef OutputDebugString
+	#undef FILE_ATTRIBUTE_READONLY
+	#undef FILE_ATTRIBUTE_HIDDEN
+	#undef FILE_ATTRIBUTE_SYSTEM
+	#undef FILE_ATTRIBUTE_DIRECTORY
+	#undef FILE_ATTRIBUTE_ARCHIVE
+	#undef FILE_ATTRIBUTE_NORMAL
+	#undef FILE_ATTRIBUTE_TEMPORARY
+	#undef FILE_ATTRIBUTE_COMPRESSED
+	#undef FILE_ATTRIBUTE_OFFLINE
 #else
 	#include <sys/statvfs.h>
 	#include <unistd.h>

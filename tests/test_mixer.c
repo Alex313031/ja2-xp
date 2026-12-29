@@ -2,6 +2,7 @@
 // Checks the sound mixer: IMA ADPCM decoder against the one of SDL, volume,
 // pan, loops and playback rate. No sound device is needed.
 //
+#define SDL_MAIN_HANDLED		// main() is the one below, also on Windows
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
