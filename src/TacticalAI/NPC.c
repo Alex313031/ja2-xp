@@ -2021,9 +2021,15 @@ void Converse( UINT8 ubNPC, UINT8 ubMerc, INT8 bApproach, uintptr_t uiApproachDa
 						// Look for item....
 						bInvPos = FindObj( pSoldier, pQuotePtr->usGiftItem );
 
-						AssertMsg( bInvPos != NO_SLOT, "NPC.C:  Gift item does not exist in NPC." );
-
-						TalkingMenuGiveItem( ubNPC, &(pSoldier->inv[ bInvPos ] ), bInvPos );
+						if ( bInvPos != NO_SLOT )
+						{
+							TalkingMenuGiveItem( ubNPC, &(pSoldier->inv[ bInvPos ] ), bInvPos );
+						}
+						else
+						{
+							// The player has taken the item before. Go on as if it was given, the next record may unlock the UI
+							TriggerNPCWithGivenApproach( ubNPC, APPROACH_DONE_GIVING_ITEM, TRUE );
+						}
 					}
 				}	
 				// Action before movement?
