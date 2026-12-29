@@ -18,8 +18,8 @@ target_link_libraries(test_mixer PRIVATE ja2_common)
 add_test(NAME mixer COMMAND test_mixer)
 
 # Library for the automatic game tests, see tests/game/README.md.
-# Not part of a normal build: cmake --build <folder> --target ja2driver
-if(UNIX AND NOT APPLE)
+# It replaces functions of the shared SDL2. Not part of a normal build: cmake --build <folder> --target ja2driver
+if(UNIX AND NOT APPLE AND NOT JA2_STATIC_SDL)
     add_library(ja2driver SHARED EXCLUDE_FROM_ALL game/driver.c)
     target_include_directories(ja2driver PRIVATE ${SDL2_INCLUDE_DIRS})
     target_compile_options(ja2driver PRIVATE -g -Wall)

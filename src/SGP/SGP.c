@@ -379,7 +379,9 @@ static void ShowUsage(void)
 				"  --userdir <folder>  Folder for savegames and settings\n"
 				"  --fullscreen        Use the whole screen\n"
 				"  --window            Run in a window (default)\n"
-				"  /NOSOUND            No sound and music" );
+				"  /NOSOUND            No sound and music\n"
+				"  --version           Show the version of this port\n"
+				"  --help              Show this text" );
 }
 
 
@@ -413,6 +415,15 @@ int main(int argc, char **argv)
 		else if (strcmp(argv[iArg], "--help") == 0)
 		{
 			ShowUsage();
+			return( 0 );
+		}
+		else if (strcmp(argv[iArg], "--version") == 0)
+		{
+#ifdef JA2DEMO
+			puts("ja2-cealed demo " JA2_VERSION);
+#else
+			puts("ja2-cealed " JA2_VERSION);
+#endif
 			return( 0 );
 		}
 		else

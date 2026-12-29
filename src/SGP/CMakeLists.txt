@@ -31,3 +31,4 @@ ja2_add_module(sgp
     VObject_Blitters.c
     VSurface.c
 )
+set_property(SOURCE SGP.c APPEND PROPERTY COMPILE_DEFINITIONS JA2_VERSION="${JA2_VERSION}")

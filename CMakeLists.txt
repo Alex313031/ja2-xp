@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 project(ja2-cealed LANGUAGES C)
+set(JA2_VERSION "1.0.0-rc.1")    # the only place for the version, also read by tools/package.sh
 
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
@@ -24,6 +25,7 @@ option(JA2_DEMO_ADS "Show the advertisements of the demo" OFF)
 option(JA2_BETA     "Beta version features" OFF)
 option(JA2_TEST     "Test version features, includes beta and editor" OFF)
 option(JA2_EDITOR   "Include the map editor" OFF)
+option(JA2_STATIC_SDL "Link SDL2 into the program" OFF)
 if(JA2_DEMO_ADS AND NOT JA2_DEMO)
     message(FATAL_ERROR "JA2_DEMO_ADS needs JA2_DEMO")
 endif()
@@ -32,11 +34,20 @@ include(cmake/CompilerFlags.cmake)
 set(SDL2_NO_MWINDOWS ON)    # the tests are console programs
 find_package(SDL2 REQUIRED CONFIG)
 
-# On Windows everything is in one .exe, without any other DLL
 set(JA2_SDL2 SDL2::SDL2)
-if(WIN32)
+if(JA2_STATIC_SDL)
     set(JA2_SDL2 SDL2::SDL2-static)
-    add_link_options(-static)
+endif()
+if(WIN32)
+    add_link_options(-static)   # no DLLs of the compiler, SDL2.dll is the only one
+    if(NOT JA2_STATIC_SDL)
+        # Windows looks for it in the folder of the program
+        foreach(dir bin tests)
+            list(APPEND copy_dll COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/${dir}
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL2::SDL2> ${CMAKE_BINARY_DIR}/${dir}/SDL2.dll)
+        endforeach()
+        add_custom_target(sdl2_dll ALL ${copy_dll})
+    endif()
 endif()
 
 add_subdirectory(third_party/libsmacker)
