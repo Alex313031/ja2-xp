@@ -230,7 +230,8 @@ def _all_items(action, part, parts):
     _panel(who)
     items = [i for i in range(1, const('MAXITEMS')) if v('Item[%d].usItemClass' % i) not in (0, 1)]
     for item in items[part::parts]:
-        heal(who)
+        for i in mercs():
+            heal(i)
         try:
             action(who, item)
         except Dead:
