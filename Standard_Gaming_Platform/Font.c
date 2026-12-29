@@ -749,14 +749,7 @@ UINT8				*pDestBuf;
 		}
 
 		// Blit directly
-		if ( gbPixelDepth == 8 )
-		{
-			Blt8BPPDataTo8BPPBufferMonoShadowClip(pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground8, FontBackground8);
-		}
-		else
-		{
-			Blt8BPPDataTo16BPPBufferMonoShadowClip((UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16 );
-		}
+		Blt8BPPDataTo16BPPBufferMonoShadowClip((UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16 );
 		destx+=GetWidth(FontObjs[FontDefault], transletter);
 	}
 
@@ -858,14 +851,7 @@ UINT8				*pDestBuf;
 		}
 
 		// Blit directly
-		if ( gbPixelDepth == 8 )
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip( (UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion );
-		}
-		else
-		{
-			Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion );
-		}
+		Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion );
 		destx+=GetWidth(FontObjs[FontDefault], transletter);
 	}
 
@@ -909,14 +895,7 @@ UINT8				*pDestBuf;
 		}
 
 		// Blit directly
-		if ( gbPixelDepth == 8 )
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip( (UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion );
-		}
-		else
-		{
-			Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion );
-		}
+		Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion );
 		destx+=GetWidth(FontObjs[FontDefault], transletter);
 	}
 
@@ -973,14 +952,7 @@ wchar_t	string[512];
 		}
 
 		// Blit directly
-		if ( gbPixelDepth == 8 )
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip( (UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion );
-		}
-		else
-		{
-			Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion );
-		}
+		Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion );
 
 		destx+=GetWidth(FontObjs[FontType], transletter);
 	}
@@ -1018,14 +990,7 @@ wchar_t	string[512];
 		}
 
 		// Blit directly
-		if ( gbPixelDepth == 8 )
-		{
-			Blt8BPPDataTo8BPPBufferMonoShadowClip(pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground8, FontBackground8);
-		}
-		else
-		{
-			Blt8BPPDataTo16BPPBufferMonoShadowClip((UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16 );
-		}
+		Blt8BPPDataTo16BPPBufferMonoShadowClip((UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16 );
 		destx+=GetWidth(FontObjs[FontDefault], transletter);
 	}
 
@@ -1078,14 +1043,7 @@ UINT16	usOldForeColor;
 		}
 
 		// Blit directly
-		if ( gbPixelDepth == 8 )
-		{
-			Blt8BPPDataTo8BPPBufferMonoShadowClip(pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground8, FontBackground8);
-		}
-		else
-		{
-			Blt8BPPDataTo16BPPBufferMonoShadowClip((UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16 );
-		}
+		Blt8BPPDataTo16BPPBufferMonoShadowClip((UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16 );
 		destx+=GetWidth(FontObjs[FontDefault], transletter);
 	}
 
@@ -1143,14 +1101,7 @@ UINT8				*pDestBuf;
 		}
 
 		// Blit directly
-		if ( gbPixelDepth == 8 )
-		{
-			Blt8BPPDataTo8BPPBufferMonoShadowClip(pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground8, FontBackground8);
-		}
-		else
-		{
-			Blt8BPPDataTo16BPPBufferMonoShadowClip((UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16 );
-		}
+		Blt8BPPDataTo16BPPBufferMonoShadowClip((UINT16*)pDestBuf, uiDestPitchBYTES, FontObjs[FontDefault], destx, desty, transletter, &FontDestRegion, FontForeground16, FontBackground16, FontShadow16 );
 		destx+=GetWidth(FontObjs[FontDefault], transletter);
 	}
 

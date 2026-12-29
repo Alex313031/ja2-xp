@@ -24,6 +24,8 @@ ja2_add_module(utils
     Multilingual_Text_Code_Generator.c
     Music_Control.c
     PopUpBox.c
+    Quantize.c
+    Quantize_Wrap.c
     Slider.c
     Sound_Control.c
     STIConvert.c

@@ -3675,14 +3675,6 @@ void DrawGenericButton(GUI_BUTTON *b)
 											(INT32)b->YLoc,
 											(UINT16)ImgNum, &ClipRect );
 		}
-		else if(gbPixelDepth==8)
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip( (UINT16*)pDestBuf,
-											uiDestPitchBYTES, BPic,
-											(INT32)(b->XLoc + (q*iBorderWidth)),
-											(INT32)b->YLoc,
-											(UINT16)ImgNum, &ClipRect );
-		}
 
 		if(q==0)
 			ImgNum=5;
@@ -3692,13 +3684,6 @@ void DrawGenericButton(GUI_BUTTON *b)
 		if(gbPixelDepth==16)
 		{
 			Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf,
-											uiDestPitchBYTES, BPic,
-											(INT32)(b->XLoc + (q*iBorderWidth)),
-											cy, (UINT16)ImgNum, &ClipRect );
-		}
-		else if(gbPixelDepth==8)
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip((UINT16*)pDestBuf,
 											uiDestPitchBYTES, BPic,
 											(INT32)(b->XLoc + (q*iBorderWidth)),
 											cy, (UINT16)ImgNum, &ClipRect );
@@ -3713,24 +3698,11 @@ void DrawGenericButton(GUI_BUTTON *b)
 											cx, (INT32)b->YLoc,
 											2, &ClipRect );
 		}
-		else if(gbPixelDepth==8)
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip( (UINT16*)pDestBuf,
-											uiDestPitchBYTES, BPic,
-											cx, (INT32)b->YLoc,
-											2, &ClipRect );
-		}
 
 
 		if(gbPixelDepth==16)
 		{
 			Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf,
-											uiDestPitchBYTES, BPic,
-											cx, cy, 7, &ClipRect );
-		}
-		else if(gbPixelDepth==8)
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip( (UINT16*)pDestBuf,
 											uiDestPitchBYTES, BPic,
 											cx, cy, 7, &ClipRect );
 		}
@@ -3748,25 +3720,10 @@ void DrawGenericButton(GUI_BUTTON *b)
 											(INT32)(b->YLoc + (q*iBorderHeight) - (iBorderHeight-hremain)),
 											3, &ClipRect );
 		}
-		else if(gbPixelDepth==8)
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip( (UINT16*)pDestBuf,
-											uiDestPitchBYTES, BPic,
-											(INT32)b->XLoc,
-											(INT32)(b->YLoc + (q*iBorderHeight) - (iBorderHeight-hremain)),
-											3, &ClipRect );
-		}
 
 		if(gbPixelDepth==16)
 		{
 			Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf,
-											uiDestPitchBYTES, BPic,
-											cx,	(INT32)(b->YLoc + (q*iBorderHeight) - (iBorderHeight-hremain)),
-											4, &ClipRect );
-		}
-		else if(gbPixelDepth==8)
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip((UINT16*)pDestBuf,
 											uiDestPitchBYTES, BPic,
 											cx,	(INT32)(b->YLoc + (q*iBorderHeight) - (iBorderHeight-hremain)),
 											4, &ClipRect );
@@ -3783,25 +3740,10 @@ void DrawGenericButton(GUI_BUTTON *b)
 											(INT32)(b->YLoc + (q*iBorderHeight)),
 											3, &ClipRect );
 		}
-		else if(gbPixelDepth==8)
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip((UINT16*)pDestBuf,
-											uiDestPitchBYTES, BPic,
-											(INT32)b->XLoc,
-											(INT32)(b->YLoc + (q*iBorderHeight)),
-											3, &ClipRect );
-		}
 
 		if(gbPixelDepth==16)
 		{
 			Blt8BPPDataTo16BPPBufferTransparentClip( (UINT16*)pDestBuf,
-											uiDestPitchBYTES, BPic,
-											cx,	(INT32)(b->YLoc + (q*iBorderHeight)),
-											4, &ClipRect );
-		}
-		else if(gbPixelDepth==8)
-		{
-			Blt8BPPDataTo8BPPBufferTransparentClip((UINT16*)pDestBuf,
 											uiDestPitchBYTES, BPic,
 											cx,	(INT32)(b->YLoc + (q*iBorderHeight)),
 											4, &ClipRect );

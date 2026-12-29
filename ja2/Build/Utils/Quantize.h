@@ -1,43 +1,41 @@
 #ifndef __QUANTIZE_H_
 #define __QUANTIZE_H_
 
+#include "Types.h"
+
 typedef struct _NODE {
-    BOOL bIsLeaf;               // TRUE if node has no children
-    UINT nPixelCount;           // Number of pixels represented by this leaf
-    UINT nRedSum;               // Sum of red components
-    UINT nGreenSum;             // Sum of green components
-    UINT nBlueSum;              // Sum of blue components
+    BOOLEAN bIsLeaf;               // TRUE if node has no children
+    UINT32 nPixelCount;           // Number of pixels represented by this leaf
+    UINT32 nRedSum;               // Sum of red components
+    UINT32 nGreenSum;             // Sum of green components
+    UINT32 nBlueSum;              // Sum of blue components
     struct _NODE* pChild[8];    // Pointers to child nodes
     struct _NODE* pNext;        // Pointer to next reducible node
 } NODE;
 
-class CQuantizer
+// The palette entry has the same byte order as the pixels of the image that is quantized
+typedef struct
 {
-protected:
+    UINT8 rgbBlue;
+    UINT8 rgbGreen;
+    UINT8 rgbRed;
+    UINT8 rgbReserved;
+} QuantizerColor;
+
+// This was the C++ class CQuantizer
+typedef struct
+{
     NODE* m_pTree;
-    UINT m_nLeafCount;
+    UINT32 m_nLeafCount;
     NODE* m_pReducibleNodes[9];
-    UINT m_nMaxColors;
-    UINT m_nColorBits;
+    UINT32 m_nMaxColors;
+    UINT32 m_nColorBits;
+} QUANTIZER;
 
-public:
-    CQuantizer (UINT nMaxColors, UINT nColorBits);
-    virtual ~CQuantizer ();
-    ProcessImage (BYTE *pData, int iWidth, int iHeight );
-    UINT GetColorCount ();
-    void GetColorTable (RGBQUAD* prgb);
-
-protected:
-    int GetLeftShiftCount (DWORD dwVal);
-    int GetRightShiftCount (DWORD dwVal);
-    void AddColor (NODE** ppNode, BYTE r, BYTE g, BYTE b, UINT nColorBits,
-        UINT nLevel, UINT* pLeafCount, NODE** pReducibleNodes);
-    NODE* CreateNode (UINT nLevel, UINT nColorBits, UINT* pLeafCount,
-        NODE** pReducibleNodes);
-    void ReduceTree (UINT nColorBits, UINT* pLeafCount,
-        NODE** pReducibleNodes);
-    void DeleteTree (NODE** ppNode);
-    void GetPaletteColors (NODE* pTree, RGBQUAD* prgb, UINT* pIndex);
-};
+void QuantizerInit (QUANTIZER* pQuantizer, UINT32 nMaxColors, UINT32 nColorBits);
+void QuantizerFree (QUANTIZER* pQuantizer);
+BOOLEAN QuantizerProcessImage (QUANTIZER* pQuantizer, UINT8 *pData, INT32 iWidth, INT32 iHeight );
+UINT32 QuantizerGetColorCount (QUANTIZER* pQuantizer);
+void QuantizerGetColorTable (QUANTIZER* pQuantizer, QuantizerColor* prgb);
 
 #endif

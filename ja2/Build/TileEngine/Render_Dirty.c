@@ -599,13 +599,6 @@ BOOLEAN UpdateSaveBuffer(void)
 					(UINT16 *)pSrcBuf, uiSrcPitchBYTES,  
 					0, gsVIEWPORT_WINDOW_START_Y, 0, gsVIEWPORT_WINDOW_START_Y, usWidth, ( gsVIEWPORT_WINDOW_END_Y - gsVIEWPORT_WINDOW_START_Y )  );
 	}
-	else if(gbPixelDepth==8)
-	{
-		// BLIT HERE
-		Blt8BPPTo8BPP(pDestBuf, uiDestPitchBYTES, 
-					pSrcBuf, uiSrcPitchBYTES,  
-					0, gsVIEWPORT_WINDOW_START_Y, 0, gsVIEWPORT_WINDOW_START_Y, usWidth, gsVIEWPORT_WINDOW_END_Y );
-	}
 
 
 	UnLockVideoSurface(guiRENDERBUFFER);
@@ -631,14 +624,6 @@ BOOLEAN RestoreExternBackgroundRect( INT16 sLeft, INT16 sTop, INT16 sWidth, INT1
 	{
 		Blt16BPPTo16BPP((UINT16 *)pDestBuf, uiDestPitchBYTES, 
 					(UINT16 *)pSrcBuf, uiSrcPitchBYTES,  
-					sLeft , sTop, 
-					sLeft , sTop, 
-					sWidth, sHeight);
-	}
-	else if(gbPixelDepth==8)
-	{
-		Blt8BPPTo8BPP(pDestBuf, uiDestPitchBYTES, 
-					pSrcBuf, uiSrcPitchBYTES,  
 					sLeft , sTop, 
 					sLeft , sTop, 
 					sWidth, sHeight);
@@ -683,14 +668,6 @@ BOOLEAN RestoreExternBackgroundRectGivenID( INT32 iBack )
 					sLeft , sTop, 
 					sWidth, sHeight);
 	}
-	else if(gbPixelDepth==8)
-	{
-		Blt8BPPTo8BPP(pDestBuf, uiDestPitchBYTES, 
-					pSrcBuf, uiSrcPitchBYTES,  
-					sLeft , sTop, 
-					sLeft , sTop, 
-					sWidth, sHeight);
-	}
 	UnLockVideoSurface(guiRENDERBUFFER);
 	UnLockVideoSurface(guiSAVEBUFFER);
 
@@ -717,14 +694,6 @@ BOOLEAN CopyExternBackgroundRect( INT16 sLeft, INT16 sTop, INT16 sWidth, INT16 s
 	{
 		Blt16BPPTo16BPP((UINT16 *)pDestBuf, uiDestPitchBYTES, 
 					(UINT16 *)pSrcBuf, uiSrcPitchBYTES,  
-					sLeft , sTop, 
-					sLeft , sTop, 
-					sWidth, sHeight);
-	}
-	else if(gbPixelDepth==8)
-	{
-		Blt8BPPTo8BPP(pDestBuf, uiDestPitchBYTES, 
-					pSrcBuf, uiSrcPitchBYTES,  
 					sLeft , sTop, 
 					sLeft , sTop, 
 					sWidth, sHeight);

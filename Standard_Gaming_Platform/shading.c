@@ -115,83 +115,34 @@ UINT32 rmod, gmod, bmod;
 
 void FindIndecies(SGPPaletteEntry *pSrcPalette, SGPPaletteEntry *pMapPalette, UINT8 *pTable)
 {
-UINT16 usCurIndex, usCurDelta, usCurCount;
-UINT32 *pSavedPtr;
+	UINT16 usCurIndex, usCurDelta, usCurCount, usDelta, usCol;
 
-__asm {
+	pTable[ 0 ] = 0;											// Index 0 is always 0, for trans col
 
-// Assumes:
-//	ESI = Pointer to source palette (shaded values)
-//	EDI = Pointer to original palette (palette we'll end up using!)
-//	EBX = Pointer to array of indecies
+	for( usCurCount = 1; usCurCount < 256; usCurCount++ )			// We'll check cols 1-255
+	{
+		usCurIndex = 0;											// Set found index & delta to some
+		usCurDelta = 0xffff;								// val so we get at least 1 col.
 
-		mov		esi, pSrcPalette
-		mov		edi, pMapPalette
-		mov		ebx, pTable
+		for( usCol = 1; usCol < 256; usCol++ )		// Check cols 1-255 of orig pal
+		{
+			// Calc delta between shaded color and a color in the orig palette.
+			// Formula:
+			//  Delta = abs(red-origred) + abs(green-origgreen) + abs(blue-origblue)
+			usDelta = (UINT16)( abs( pMapPalette[ usCol ].peRed - pSrcPalette[ usCurCount ].peRed ) +
+													abs( pMapPalette[ usCol ].peGreen - pSrcPalette[ usCurCount ].peGreen ) +
+													abs( pMapPalette[ usCol ].peBlue - pSrcPalette[ usCurCount ].peBlue ) );
 
-		mov		BYTE PTR [ebx],0						; Index 0 is always 0, for trans col
-		inc		ebx
+			if ( usDelta < usCurDelta )				// If delta < old delta
+			{																	// Save this delta and it's
+				usCurDelta = usDelta;						// palette index
+				usCurIndex = usCol;
+			}
+		}
 
-		add		esi,4												; Goto next color entry
-		add		edi,4
-		mov		pSavedPtr, edi							; Save pointer to original pal
-
-		mov		usCurCount, 255							; We'll check cols 1-255
-
-DoNextIndex:
-
-		mov		edi, pSavedPtr							; Restore saved ptr
-		mov		usCurIndex, 256							; Set found index & delta to some
-		mov		usCurDelta, 0ffffh					; val so we get at least 1 col.
-
-		mov		ecx,255											; Check cols 1-255 of orig pal
-		push	ebx
-		xor		bx,bx
-
-NextColor:
-		xor		ah,ah                       ; Calc delta between shaded color
-		mov		al,[edi]										; and a color in the orig palette.
-		mov		bl,[esi]										; Formula:
-		sub		ax,bx                       ;  Delta = abs(red-origred) +
-		or		ax,ax												;          abs(green-origgreen) +
-		jns		NC1
-		neg		ax
-NC1:mov		dx,ax                       ;          abs(blue-origblue)
-		xor		ah,ah
-		mov		al,[edi+1]
-		mov		bl,[esi+1]
-		sub		ax,bx
-		or		ax,ax												;          abs(green-origgreen) +
-		jns		NC2
-		neg		ax
-NC2:add		dx,ax
-		xor		ah,ah
-		mov		al,[edi+2]
-		mov		bl,[esi+2]
-		sub		ax,bx
-		or		ax,ax												;          abs(green-origgreen) +
-		jns		NC3
-		neg		ax
-NC3:add		dx,ax
-
-		cmp		dx,usCurDelta								; If delta < old delta
-		jae		NotThisCol									;	Save this delta and it's
-		mov		ax,256                      ;	palette index
-		mov		[usCurDelta],dx
-		sub   ax,cx
-		mov		[usCurIndex],ax
-NotThisCol:
-		add		edi,4												; Try next color in orginal pal
-		dec		cx
-		jnz   NextColor
-
-		pop		ebx
-		mov		ax,usCurIndex								; By now, usCurIndex holds pal index
-		mov		[ebx],al										; of closest color in orig pal
-		inc		ebx													; so save it, then repeat above
-		add		esi,4												; for the other cols in shade pal
-		dec		usCurCount
-		jnz		DoNextIndex
+		// By now, usCurIndex holds pal index of closest color in orig pal, so save it,
+		// then repeat above for the other cols in shade pal
+		pTable[ usCurCount ] = (UINT8)usCurIndex;
 	}
 }
 

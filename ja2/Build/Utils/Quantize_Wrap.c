@@ -1,13 +1,9 @@
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-
-#include <windows.h>
 #include "Types.h"
 #include "himage.h"
 #include "Quantize.h"
 #include "Quantize_Wrap.h"
 #include "phys_math.h"
+#include <string.h>
 
 typedef struct
 {
@@ -20,22 +16,25 @@ typedef struct
 
 BOOLEAN	QuantizeImage( UINT8 *pDest, UINT8 *pSrc, INT16 sWidth, INT16 sHeight, SGPPaletteEntry *pPalette )
 {
-	INT16		sNumColors;
+	INT16			sNumColors;
+	QUANTIZER	q;
 
 	// FIRST CREATE PALETTE
-	CQuantizer		q( 255, 6 );
+	QuantizerInit( &q, 255, 6 );
 
-	q.ProcessImage( pSrc, sWidth, sHeight );
+	QuantizerProcessImage( &q, pSrc, sWidth, sHeight );
 
-	sNumColors = q.GetColorCount();
+	sNumColors = (INT16)QuantizerGetColorCount( &q );
 
 	memset( pPalette, 0,  sizeof( SGPPaletteEntry ) * 256 );
 
-	q.GetColorTable( (RGBQUAD*)pPalette );
+	QuantizerGetColorTable( &q, (QuantizerColor*)pPalette );
 
 	// THEN MAP IMAGE TO PALETTE
 	// OK, MAPIT!
 	MapPalette( pDest, pSrc, sWidth, sHeight, sNumColors, pPalette );
+
+	QuantizerFree( &q );
 
 	return( TRUE );
 }
