@@ -39,6 +39,8 @@
 	#include "GameSettings.h"
 #endif
 
+#include "StoredStructs.h"
+
 // inventory pool position on screen
 #define MAP_INVEN_POOL_X 300
 #define MAP_INVEN_POOL_Y 300
@@ -6171,8 +6173,7 @@ BOOLEAN SaveLeaveItemList( HWFILE hFile )
 			for( uiCnt=0; uiCnt<uiCount; uiCnt++)
 			{
 				// Save the items 
-				FileWrite( hFile, pCurrentItem, sizeof( MERC_LEAVE_ITEM ), &uiNumBytesWritten );
-				if( uiNumBytesWritten != sizeof( MERC_LEAVE_ITEM ) )
+				if( !FileWriteStructs( hFile, pCurrentItem, 1, &gStoredMercLeaveItem ) )
 				{
 					return(FALSE);
 				}
@@ -6264,8 +6265,7 @@ BOOLEAN LoadLeaveItemList( HWFILE hFile )
 				memset( pItem, 0, sizeof( MERC_LEAVE_ITEM ) );
 
 				// Load the items 
-				FileRead( hFile, pItem, sizeof( MERC_LEAVE_ITEM ), &uiNumBytesRead );
-				if( uiNumBytesRead != sizeof( MERC_LEAVE_ITEM ) )
+				if( !FileReadStructs( hFile, pItem, 1, &gStoredMercLeaveItem ) )
 				{
 					return(FALSE);
 				}

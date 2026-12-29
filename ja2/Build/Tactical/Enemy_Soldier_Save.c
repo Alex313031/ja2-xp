@@ -29,6 +29,8 @@
 	#include "Font_Control.h"
 #endif
 
+#include "StoredStructs.h"
+
 extern void AddPlacementToWorld( SOLDIERINITNODE *pNode );
 
 BOOLEAN CountNumberOfElitesRegularsAdminsAndCreaturesFromEnemySoldiersTempFile( UINT8 *pubNumElites, UINT8 *pubNumRegulars, UINT8 *pubNumAdmins, UINT8 *pubNumCreatures );
@@ -253,8 +255,7 @@ BOOLEAN LoadEnemySoldiersFromTempFile()
 
 	for( i = 0; i < slots; i++ )
 	{
-		FileRead( hfile, &tempDetailedPlacement, sizeof( SOLDIERCREATE_STRUCT ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( SOLDIERCREATE_STRUCT ) )
+		if( !FileReadStructs( hfile, &tempDetailedPlacement, 1, &gStoredSoldierCreate ) )
 		{
 			#ifdef JA2TESTVERSION
 				sprintf( zReason, "EnemySoldier -- EOF while reading tempDetailedPlacment %d.  KM", i );
@@ -687,8 +688,7 @@ BOOLEAN SaveEnemySoldiersToTempFile( INT16 sSectorX, INT16 sSectorY, INT8 bSecto
 			}
 			if( curr && curr->pSoldier == pSoldier && pSoldier->ubProfile == NO_PROFILE )
 			{ //found a match.  
-				FileWrite( hfile, curr->pDetailedPlacement, sizeof( SOLDIERCREATE_STRUCT ), &uiNumBytesWritten );
-				if( uiNumBytesWritten != sizeof( SOLDIERCREATE_STRUCT ) )
+				if( !FileWriteStructs( hfile, curr->pDetailedPlacement, 1, &gStoredSoldierCreate ) )
 				{
 					goto FAIL_SAVE;
 				}
@@ -973,8 +973,7 @@ BOOLEAN NewWayOfLoadingEnemySoldiersFromTempFile()
 
 	for( i = 0; i < slots; i++ )
 	{
-		FileRead( hfile, &tempDetailedPlacement, sizeof( SOLDIERCREATE_STRUCT ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( SOLDIERCREATE_STRUCT ) )
+		if( !FileReadStructs( hfile, &tempDetailedPlacement, 1, &gStoredSoldierCreate ) )
 		{
 			#ifdef JA2TESTVERSION
 				sprintf( zReason, "EnemySoldier -- EOF while reading tempDetailedPlacment %d.  KM", i );
@@ -1326,8 +1325,7 @@ BOOLEAN NewWayOfLoadingCiviliansFromTempFile()
 
 	for( i = 0; i < slots; i++ )
 	{
-		FileRead( hfile, &tempDetailedPlacement, sizeof( SOLDIERCREATE_STRUCT ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( SOLDIERCREATE_STRUCT ) )
+		if( !FileReadStructs( hfile, &tempDetailedPlacement, 1, &gStoredSoldierCreate ) )
 		{
 			#ifdef JA2TESTVERSION
 				sprintf( zReason, "Civilian -- EOF while reading tempDetailedPlacment %d.  KM", i );
@@ -1753,8 +1751,7 @@ BOOLEAN NewWayOfSavingEnemyAndCivliansToTempFile( INT16 sSectorX, INT16 sSectorY
 			if( curr && curr->pSoldier == pSoldier && pSoldier->ubProfile == NO_PROFILE )
 			{
 				//found a match.  
-				FileWrite( hfile, curr->pDetailedPlacement, sizeof( SOLDIERCREATE_STRUCT ), &uiNumBytesWritten );
-				if( uiNumBytesWritten != sizeof( SOLDIERCREATE_STRUCT ) )
+				if( !FileWriteStructs( hfile, curr->pDetailedPlacement, 1, &gStoredSoldierCreate ) )
 				{
 					goto FAIL_SAVE;
 				}
@@ -1990,8 +1987,7 @@ BOOLEAN CountNumberOfElitesRegularsAdminsAndCreaturesFromEnemySoldiersTempFile( 
 
 	for( i = 0; i < slots; i++ )
 	{
-		FileRead( hfile, &tempDetailedPlacement, sizeof( SOLDIERCREATE_STRUCT ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( SOLDIERCREATE_STRUCT ) )
+		if( !FileReadStructs( hfile, &tempDetailedPlacement, 1, &gStoredSoldierCreate ) )
 		{
 			#ifdef JA2TESTVERSION
 				sprintf( zReason, "Check EnemySoldier -- EOF while reading tempDetailedPlacment %d.  KM", i );

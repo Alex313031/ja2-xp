@@ -80,6 +80,8 @@
 	#include "BobbyRShipments.h"
 #endif
 
+#include "StoredStructs.h"
+
 
 
 
@@ -6241,8 +6243,7 @@ BOOLEAN SaveLaptopInfoToSavedGame( HWFILE hFile )
 
 
 	// Save The laptop information
-	FileWrite( hFile, &LaptopSaveInfo, sizeof( LaptopSaveInfoStruct ), &uiNumBytesWritten );
-	if( uiNumBytesWritten != sizeof( LaptopSaveInfoStruct ) )
+	if( !FileWriteStructs( hFile, &LaptopSaveInfo, 1, &gStoredLaptopSaveInfo ) )
 	{
 		return(FALSE);
 	}
@@ -6316,8 +6317,7 @@ BOOLEAN LoadLaptopInfoFromSavedGame( HWFILE hFile )
 
 
 	// Load The laptop information
-	FileRead( hFile, &LaptopSaveInfo, sizeof( LaptopSaveInfoStruct ), &uiNumBytesRead );
-	if( uiNumBytesRead != sizeof( LaptopSaveInfoStruct ) )
+	if( !FileReadStructs( hFile, &LaptopSaveInfo, 1, &gStoredLaptopSaveInfo ) )
 	{
 		return(FALSE);
 	}

@@ -12,6 +12,8 @@
 	#include "Text.h"
 #endif
 
+#include "StoredStructs.h"
+
 #ifdef JA2TESTVERSION
 	
 UINT16 gEventName[NUMBER_OF_EVENT_TYPES_PLUS_ONE][40]={
@@ -673,8 +675,7 @@ BOOLEAN SaveStrategicEventsToSavedGame( HWFILE hFile )
 		memcpy( &sGameEvent, pTempEvent, sizeof( STRATEGICEVENT ) );
 
 		//write the current strategic event
-		FileWrite( hFile, &sGameEvent, sizeof( STRATEGICEVENT ), &uiNumBytesWritten );
-		if( uiNumBytesWritten != sizeof( STRATEGICEVENT ) )
+		if( !FileWriteStructs( hFile, &sGameEvent, 1, &gStoredStrategicEvent ) )
 		{
 			return(FALSE);
 		}
@@ -721,8 +722,7 @@ BOOLEAN LoadStrategicEventsFromSavedGame( HWFILE hFile )
 			return( FALSE );
 
 		//Read the current strategic event
-		FileRead( hFile, &sGameEvent, sizeof( STRATEGICEVENT ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( STRATEGICEVENT ) )
+		if( !FileReadStructs( hFile, &sGameEvent, 1, &gStoredStrategicEvent ) )
 		{
 			return(FALSE);
 		}

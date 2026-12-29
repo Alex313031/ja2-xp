@@ -16,6 +16,8 @@
 	#include "Handle_Items.h"
 #endif
 
+#include "StoredStructs.h"
+
 
 
 // To reduce memory fragmentation from frequent MemRealloc(), we allocate memory for more than one special slot each
@@ -232,7 +234,7 @@ BOOLEAN SaveArmsDealerInventoryToSaveGameFile( HWFILE hFile )
 	}
 
 	//save the dealers inventory item headers (all at once)
-	if (!FileWrite( hFile, gArmsDealersInventory, sizeof( gArmsDealersInventory ), &uiNumBytesWritten ))
+	if (!FileWriteStructs( hFile, gArmsDealersInventory, NUM_ARMS_DEALERS * MAXITEMS, &gStoredDealerItemHeader ))
 	{
 		return( FALSE );
 	}
@@ -281,7 +283,7 @@ BOOLEAN LoadArmsDealerInventoryFromSavedGameFile( HWFILE hFile, BOOLEAN fInclude
 		}
 
 		//load the dealers inventory item headers (all at once)
-		if ( !FileRead( hFile, gArmsDealersInventory, sizeof( gArmsDealersInventory ), &uiNumBytesRead ))
+		if ( !FileReadStructs( hFile, gArmsDealersInventory, NUM_ARMS_DEALERS * MAXITEMS, &gStoredDealerItemHeader ))
 		{
 			return( FALSE );
 		}
@@ -2641,7 +2643,7 @@ BOOLEAN LoadIncompleteArmsDealersStatus( HWFILE hFile, BOOLEAN fIncludesElgin, B
 	}
 
 	// read in all other dealer's inventory
-	if (!FileRead( hFile, gArmsDealersInventory, uiDealersSaved * sizeof( DEALER_ITEM_HEADER ) * MAXITEMS, &uiNumBytesRead ))
+	if (!FileReadStructs( hFile, gArmsDealersInventory, uiDealersSaved * MAXITEMS, &gStoredDealerItemHeader ))
 	{
 		return( FALSE );
 	}

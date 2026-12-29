@@ -91,6 +91,8 @@
 	#include "Animated_ProgressBar.h"
 #endif
 
+#include "StoredStructs.h"
+
 #include		"BobbyR.h"
 #include		"IMP_Portraits.h"
 #include		"Loading_Screen.h"
@@ -477,7 +479,7 @@ BOOLEAN SaveGame( UINT8 ubSaveGameID, STR16 pGameDesc )
 #ifdef JA2BETAVERSION
 #ifndef CRIPPLED_VERSION
 	AssertMsg( uiSizeOfGeneralInfo == 1024, String( "Saved General info is NOT 1024, it is %d.  DF 1.", uiSizeOfGeneralInfo ) );
-	AssertMsg( sizeof( LaptopSaveInfoStruct ) == 7440, String( "LaptopSaveStruct is NOT 7440, it is %d.  DF 1.", sizeof( LaptopSaveInfoStruct ) ) );
+	AssertMsg( gStoredLaptopSaveInfo.usFileSize == 7440, String( "LaptopSaveStruct is NOT 7440, it is %d.  DF 1.", gStoredLaptopSaveInfo.usFileSize ) );
 #endif
 #endif
 
@@ -2910,7 +2912,8 @@ BOOLEAN SaveSoldierStructure( HWFILE hFile )
 	UINT8		ubOne = 1;
 	UINT8		ubZero = 0;
 
-	UINT32	uiSaveSize = sizeof( SOLDIERTYPE );
+	UINT32	uiSaveSize = gStoredSoldier.usFileSize;
+	UINT8		SoldierFileData[ MAX_STORED_STRUCT_SIZE ];
 
 
 
@@ -2941,13 +2944,14 @@ BOOLEAN SaveSoldierStructure( HWFILE hFile )
 			// calculate checksum for soldier
 			Menptr[ cnt ].uiMercChecksum = MercChecksum( &(Menptr[ cnt ]) );
 			// Save the soldier structure
+			StructToFileLayout( SoldierFileData, &Menptr[ cnt ], &gStoredSoldier );
 			if ( guiSavedGameVersion < 87 )
 			{
-				JA2EncryptedFileWrite( hFile, &Menptr[ cnt ], uiSaveSize, &uiNumBytesWritten );
+				JA2EncryptedFileWrite( hFile, SoldierFileData, uiSaveSize, &uiNumBytesWritten );
 			}
 			else
 			{
-				NewJA2EncryptedFileWrite( hFile, &Menptr[ cnt ], uiSaveSize, &uiNumBytesWritten );
+				NewJA2EncryptedFileWrite( hFile, SoldierFileData, uiSaveSize, &uiNumBytesWritten );
 			}
 			if( uiNumBytesWritten != uiSaveSize )
 			{
@@ -3009,7 +3013,8 @@ BOOLEAN LoadSoldierStructure( HWFILE hFile )
 	UINT16	cnt;
 	UINT32	uiNumBytesRead=0;
 	SOLDIERTYPE SavedSoldierInfo;
-	UINT32	uiSaveSize = sizeof( SOLDIERTYPE );
+	UINT32	uiSaveSize = gStoredSoldier.usFileSize;
+	UINT8		SoldierFileData[ MAX_STORED_STRUCT_SIZE ];
 	UINT8		ubId;
 	UINT8		ubOne = 1;
 	UINT8		ubActive = 1;
@@ -3054,16 +3059,17 @@ BOOLEAN LoadSoldierStructure( HWFILE hFile )
 			//Read in the saved soldier info into a Temp structure
 			if ( guiSaveGameVersion < 87 )
 			{
-				JA2EncryptedFileRead( hFile, &SavedSoldierInfo, uiSaveSize, &uiNumBytesRead );
+				JA2EncryptedFileRead( hFile, SoldierFileData, uiSaveSize, &uiNumBytesRead );
 			}
 			else
 			{
-				NewJA2EncryptedFileRead( hFile, &SavedSoldierInfo, uiSaveSize, &uiNumBytesRead );
+				NewJA2EncryptedFileRead( hFile, SoldierFileData, uiSaveSize, &uiNumBytesRead );
 			}
 			if( uiNumBytesRead != uiSaveSize )
 			{
 				return(FALSE);
 			}
+			StructFromFileLayout( &SavedSoldierInfo, SoldierFileData, &gStoredSoldier );
 			// check checksum
 			if ( MercChecksum( &SavedSoldierInfo ) != SavedSoldierInfo.uiMercChecksum )
 			{
@@ -4102,8 +4108,7 @@ BOOLEAN SaveMercPathFromSoldierStruct( HWFILE hFile, UINT8	ubID )
 	while( pTempPath )
 	{
 		//Save the number of the nodes
-		FileWrite( hFile, pTempPath, sizeof( PathSt ), &uiNumBytesWritten );
-		if( uiNumBytesWritten != sizeof( PathSt ) )
+		if( !FileWriteStructs( hFile, pTempPath, 1, &gStoredPath ) )
 		{
 			return(FALSE);
 		}
@@ -4165,8 +4170,7 @@ BOOLEAN LoadMercPathToSoldierStruct( HWFILE hFile, UINT8	ubID )
 
 
 		//Load the node
-		FileRead( hFile, pTemp, sizeof( PathSt ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( PathSt ) )
+		if( !FileReadStructs( hFile, pTemp, 1, &gStoredPath ) )
 		{
 			return(FALSE);
 		}

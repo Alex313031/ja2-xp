@@ -39,6 +39,8 @@
 	#include "Town_Militia.h"
 #endif
 
+#include "StoredStructs.h"
+
 // the delay for a group about to arrive
 #define ABOUT_TO_ARRIVE_DELAY 5
 
@@ -3470,8 +3472,7 @@ BOOLEAN SaveStrategicMovementGroupsToSaveGameFile( HWFILE hFile )
 	while( pGroup )
 	{
 		// Save each node in the LL
-		FileWrite( hFile, pGroup, sizeof( GROUP ), &uiNumBytesWritten );
-		if( uiNumBytesWritten != sizeof( GROUP ) )
+		if( !FileWriteStructs( hFile, pGroup, 1, &gStoredGroup ) )
 		{
 			//Error Writing group node to disk
 			return( FALSE );
@@ -3563,8 +3564,7 @@ BOOLEAN LoadStrategicMovementGroupsFromSavedGameFile( HWFILE hFile )
 		memset( pTemp, 0, sizeof( GROUP ) );
 
 		//Read in the node
-		FileRead( hFile, pTemp, sizeof( GROUP ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( GROUP ) )
+		if( !FileReadStructs( hFile, pTemp, 1, &gStoredGroup ) )
 		{
 			//Error Writing size of L.L. to disk
 			return( FALSE );
@@ -3905,8 +3905,7 @@ BOOLEAN SaveWayPointList( HWFILE hFile, GROUP *pGroup )
 		for(cnt=0; cnt<uiNumberOfWayPoints; cnt++)
 		{
 			//Save the waypoint node
-			FileWrite( hFile, pWayPoints, sizeof( WAYPOINT ), &uiNumBytesWritten );
-			if( uiNumBytesWritten != sizeof( WAYPOINT ) )
+			if( !FileWriteStructs( hFile, pWayPoints, 1, &gStoredWaypoint ) )
 			{
 				//Error Writing size of L.L. to disk
 				return( FALSE );
@@ -3952,8 +3951,7 @@ BOOLEAN LoadWayPointList(HWFILE hFile, GROUP *pGroup )
 			memset( pTemp, 0, sizeof( WAYPOINT ) );
 
 			//Load the waypoint node
-			FileRead( hFile, pTemp, sizeof( WAYPOINT ), &uiNumBytesRead );
-			if( uiNumBytesRead != sizeof( WAYPOINT ) )
+			if( !FileReadStructs( hFile, pTemp, 1, &gStoredWaypoint ) )
 			{
 				//Error Writing size of L.L. to disk
 				return( FALSE );

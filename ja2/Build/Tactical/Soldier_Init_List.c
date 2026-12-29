@@ -28,6 +28,8 @@
 	#include "Font_Control.h"
 #endif
 
+#include "StoredStructs.h"
+
 BOOLEAN gfOriginalList = TRUE;
 
 SOLDIERINITNODE *gSoldierInitHead = NULL;
@@ -216,7 +218,7 @@ BOOLEAN SaveSoldiersToMap( HWFILE fp )
 		{
 			if( !curr->pDetailedPlacement )
 				return FALSE;
-			FileWrite( fp, curr->pDetailedPlacement, sizeof( SOLDIERCREATE_STRUCT ), &uiBytesWritten );
+			FileWriteStructs( fp, curr->pDetailedPlacement, 1, &gStoredSoldierCreate );
 
 		}
 		curr = curr->next;
@@ -274,7 +276,7 @@ BOOLEAN LoadSoldiersFromMap( INT8 **hBuffer )
 		if( tempBasicPlacement.fDetailedPlacement )
 		{ //Add the static detailed placement information in the same newly created node as the basic placement.
 			//read static detailed placement from file
-			LOADDATA( &tempDetailedPlacement, *hBuffer, sizeof( SOLDIERCREATE_STRUCT ) );
+			LOADSTRUCT( &tempDetailedPlacement, *hBuffer, &gStoredSoldierCreate );
 			//allocate memory for new static detailed placement
 			pNode->pDetailedPlacement = (SOLDIERCREATE_STRUCT*)MemAlloc( sizeof( SOLDIERCREATE_STRUCT ) );
 			if( !pNode->pDetailedPlacement )

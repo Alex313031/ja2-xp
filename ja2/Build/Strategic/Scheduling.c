@@ -24,6 +24,8 @@
 	#include "strategicmap.h"
 #endif
 
+#include "StoredStructs.h"
+
 #ifdef JA2EDITOR
 extern UINT16 gszScheduleActions[ NUM_SCHEDULE_ACTIONS ][20];
 #endif
@@ -363,7 +365,7 @@ void LoadSchedules( INT8 **hBuffer )
 	gubScheduleID = 1;
 	while( ubNum )
 	{
-		LOADDATA( &temp, *hBuffer, sizeof( SCHEDULENODE ) );
+		LOADSTRUCT( &temp, *hBuffer, &gStoredSchedule );
 
 		if( gpScheduleList )
 		{
@@ -413,9 +415,7 @@ BOOLEAN LoadSchedulesFromSave( HWFILE hFile )
 	gubScheduleID = 1;
 	while( ubRealNum )
 	{
-		uiNumBytesToRead = sizeof( SCHEDULENODE );
-		FileRead( hFile, &temp, uiNumBytesToRead, &uiNumBytesRead );
-		if( uiNumBytesRead != uiNumBytesToRead )
+		if( !FileReadStructs( hFile, &temp, 1, &gStoredSchedule ) )
 		{
 			FileClose( hFile );
 			return( FALSE);
@@ -540,8 +540,7 @@ BOOLEAN SaveSchedules( HWFILE hFile )
 			{
 				return( TRUE );
 			}
-			FileWrite( hFile, curr, sizeof( SCHEDULENODE ), &uiBytesWritten );
-			if ( uiBytesWritten != sizeof( SCHEDULENODE ) )
+			if( !FileWriteStructs( hFile, curr, 1, &gStoredSchedule ) )
 			{
 				return( FALSE );
 			}

@@ -4,6 +4,8 @@
 	#include "builddefines.h"
 #endif
 
+#include "StoredStructs.h"
+
 #include "RealFile.h"
 
 #ifdef JA2EDITOR
@@ -2958,8 +2960,7 @@ void SetupItemDetailsMode( BOOLEAN fAllowRecursion )
 		}
 		if( basic.fDetailedPlacement )
 		{ //skip static priority placement 
-			FileRead( hfile, &priority, sizeof( SOLDIERCREATE_STRUCT ), &uiNumBytesRead );
-			if( uiNumBytesRead != sizeof( SOLDIERCREATE_STRUCT ) )
+			if( !FileReadStructs( hfile, &priority, 1, &gStoredSoldierCreate ) )
 			{ //Invalid situation.
 				FileClose( hfile );
 				return;
@@ -3022,8 +3023,7 @@ void SetupItemDetailsMode( BOOLEAN fAllowRecursion )
 		}
 		if( basic.fDetailedPlacement )
 		{ //skip static priority placement 
-			FileRead( hfile, &priority, sizeof( SOLDIERCREATE_STRUCT ), &uiNumBytesRead );
-			if( uiNumBytesRead != sizeof( SOLDIERCREATE_STRUCT ) )
+			if( !FileReadStructs( hfile, &priority, 1, &gStoredSoldierCreate ) )
 			{ //Invalid situation.
 				FileClose( hfile );
 				return;

@@ -20,5 +20,6 @@ ja2_add_module(main
     SaveLoadGame.c
     SaveLoadScreen.c
     SCREENS.C
+    StoredStructs.c
     Sys_Globals.c
 )

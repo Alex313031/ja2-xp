@@ -60,6 +60,8 @@
 	#include "Buildings.h"
 #endif
 
+#include "StoredStructs.h"
+
 #include "RealFile.h"
 
 #define  SET_MOVEMENTCOST( a, b, c, d )				( ( gubWorldMovementCosts[ a ][ b ][ c ] < d ) ? ( gubWorldMovementCosts[ a ][ b ][ c ] = d ) : 0 );
@@ -2466,7 +2468,7 @@ BOOLEAN EvaluateWorld( UINT8 *pSector, UINT8 ubLevel )
 			}
 			if( basic.fDetailedPlacement )
 			{ //skip static priority placement 
-				LOADDATA( &priority, pBuffer, sizeof( SOLDIERCREATE_STRUCT ) );
+				LOADSTRUCT( &priority, pBuffer, &gStoredSoldierCreate );
 				if( priority.ubProfile != NO_PROFILE )
 					pTeam->ubProfile++;
 				else

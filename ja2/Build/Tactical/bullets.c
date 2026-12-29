@@ -27,6 +27,8 @@
 	#include "FileMan.h"
 #endif
 
+#include "StoredStructs.h"
+
 
 // Defines
 #define		NUM_BULLET_SLOTS					50
@@ -441,8 +443,7 @@ BOOLEAN SaveBulletStructureToSaveGameFile( HWFILE hFile )
 			if( gBullets[ usCnt ].fAllocated )
 			{
 				//Save the the Bullet structure
-				FileWrite( hFile, &gBullets[usCnt], sizeof( BULLET ), &uiNumBytesWritten );
-				if( uiNumBytesWritten != sizeof( BULLET ) )
+				if( !FileWriteStructs( hFile, &gBullets[usCnt], 1, &gStoredBullet ) )
 				{
 					return( FALSE );
 				}
@@ -472,8 +473,7 @@ BOOLEAN LoadBulletStructureFromSavedGameFile( HWFILE hFile )
 	for( usCnt=0; usCnt<guiNumBullets; usCnt++ )
 	{
 		//Load the the Bullet structure
-		FileRead( hFile, &gBullets[usCnt], sizeof( BULLET ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( BULLET ) )
+		if( !FileReadStructs( hFile, &gBullets[usCnt], 1, &gStoredBullet ) )
 		{
 			return( FALSE );
 		}

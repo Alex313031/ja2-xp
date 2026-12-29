@@ -30,6 +30,8 @@
 	#include "environment.h"
 #endif
 
+#include "StoredStructs.h"
+
 #include "Campaign.h"
 #include "SkillCheck.h"
 
@@ -2457,8 +2459,7 @@ BOOLEAN	SavePhysicsTableToSaveGameFile( HWFILE hFile )
 			if( ObjectSlots[ usCnt ].fAllocated )
 			{
 				//Save the the REAL_OBJECT structure
-				FileWrite( hFile, &ObjectSlots[usCnt], sizeof( REAL_OBJECT ), &uiNumBytesWritten );
-				if( uiNumBytesWritten != sizeof( REAL_OBJECT ) )
+				if( !FileWriteStructs( hFile, &ObjectSlots[usCnt], 1, &gStoredRealObject ) )
 				{
 					return( FALSE );
 				}
@@ -2489,8 +2490,7 @@ BOOLEAN	LoadPhysicsTableFromSavedGameFile( HWFILE hFile )
 	for( usCnt=0; usCnt<guiNumObjectSlots; usCnt++ )
 	{
 		//Load the the REAL_OBJECT structure
-		FileRead( hFile, &ObjectSlots[usCnt], sizeof( REAL_OBJECT ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( REAL_OBJECT ) )
+		if( !FileReadStructs( hFile, &ObjectSlots[usCnt], 1, &gStoredRealObject ) )
 		{
 			return( FALSE );
 		}

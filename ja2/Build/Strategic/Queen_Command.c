@@ -26,6 +26,8 @@
 	#include "Strategic_AI.h"
 #endif
 
+#include "StoredStructs.h"
+
 #ifdef JA2BETAVERSION
 	extern BOOLEAN gfClearCreatureQuest;
 #endif
@@ -1384,8 +1386,7 @@ BOOLEAN SaveUnderGroundSectorInfoToSaveGame( HWFILE hFile )
 	//Go through each node and save it.
 	while( TempNode )
 	{
-		FileWrite( hFile, TempNode, sizeof( UNDERGROUND_SECTORINFO ), &uiNumBytesWritten );
-		if( uiNumBytesWritten != sizeof( UNDERGROUND_SECTORINFO ) )
+		if( !FileWriteStructs( hFile, TempNode, 1, &gStoredUndergroundSector ) )
 		{
 			return(FALSE);
 		}
@@ -1424,8 +1425,7 @@ BOOLEAN LoadUnderGroundSectorInfoFromSavedGame( HWFILE hFile )
 
 
 		//read in the new node
-		FileRead( hFile, TempNode, sizeof( UNDERGROUND_SECTORINFO ), &uiNumBytesRead );
-		if( uiNumBytesRead != sizeof( UNDERGROUND_SECTORINFO ) )
+		if( !FileReadStructs( hFile, TempNode, 1, &gStoredUndergroundSector ) )
 		{
 			return(FALSE);
 		}

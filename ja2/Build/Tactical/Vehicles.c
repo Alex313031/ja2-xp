@@ -31,6 +31,8 @@
 	#include "Interface_Control.h"
 #endif
 
+#include "StoredStructs.h"
+
 INT8 gubVehicleMovementGroups[ MAX_VEHICLES ];
 
 // the list of vehicles
@@ -1909,8 +1911,7 @@ BOOLEAN SaveVehicleInformationToSaveGameFile( HWFILE hFile )
 			}
 
 			//save the vehicle info
-			FileWrite( hFile, &TempVehicle, sizeof( VEHICLETYPE ), &uiNumBytesWritten );
-			if( uiNumBytesWritten != sizeof( VEHICLETYPE ) )
+			if( !FileWriteStructs( hFile, &TempVehicle, 1, &gStoredVehicle ) )
 			{
 				return( FALSE );
 			}
@@ -1935,8 +1936,7 @@ BOOLEAN SaveVehicleInformationToSaveGameFile( HWFILE hFile )
 			while( pTempPathPtr )
 			{
 				//Save the node
-				FileWrite( hFile, pTempPathPtr, sizeof( PathSt ), &uiNumBytesWritten );
-				if( uiNumBytesWritten != sizeof( PathSt ) )
+				if( !FileWriteStructs( hFile, pTempPathPtr, 1, &gStoredPath ) )
 				{
 					return( FALSE );
 				}
@@ -1992,8 +1992,7 @@ BOOLEAN LoadVehicleInformationFromSavedGameFile( HWFILE hFile, UINT32 uiSavedGam
 			if( pVehicleList[cnt].fValid )
 			{
 				//load the vehicle info
-				FileRead( hFile, &pVehicleList[cnt], sizeof( VEHICLETYPE ), &uiNumBytesRead );
-				if( uiNumBytesRead != sizeof( VEHICLETYPE ) )
+				if( !FileReadStructs( hFile, &pVehicleList[cnt], 1, &gStoredVehicle ) )
 				{
 					return( FALSE );
 				}
@@ -2053,8 +2052,7 @@ BOOLEAN LoadVehicleInformationFromSavedGameFile( HWFILE hFile, UINT32 uiSavedGam
 						memset( pTempPath, 0, sizeof( PathSt ) );
 
 						//Load all the nodes
-						FileRead( hFile, pTempPath, sizeof( PathSt ), &uiNumBytesRead );
-						if( uiNumBytesRead != sizeof( PathSt ) )
+						if( !FileReadStructs( hFile, pTempPath, 1, &gStoredPath ) )
 						{
 							return( FALSE );
 						}
