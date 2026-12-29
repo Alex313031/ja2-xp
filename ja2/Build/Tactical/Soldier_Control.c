@@ -1262,6 +1262,7 @@ BOOLEAN EVENT_InitNewSoldierAnim( SOLDIERTYPE *pSoldier, UINT16 usNewState, UINT
 	UINT16	usSubState;
 	UINT16	usItem;
 	BOOLEAN	fTryingToRestart = FALSE;
+	BOOLEAN	fOldInNonintAnim, fOldRTInNonintAnim;
 
 	CHECKF( usNewState < NUMANIMATIONSTATES );
 
@@ -1755,6 +1756,8 @@ BOOLEAN EVENT_InitNewSoldierAnim( SOLDIERTYPE *pSoldier, UINT16 usNewState, UINT
 
 	// CHECK IF THIS NEW STATE IS NON-INTERRUPTABLE
 	// IF SO - SET NON-INT FLAG
+	fOldInNonintAnim = pSoldier->fInNonintAnim;
+	fOldRTInNonintAnim = pSoldier->fRTInNonintAnim;
 	if ( uiNewAnimFlags & ANIM_NONINTERRUPT )
 	{
 		pSoldier->fInNonintAnim = TRUE;
@@ -2076,6 +2079,11 @@ BOOLEAN EVENT_InitNewSoldierAnim( SOLDIERTYPE *pSoldier, UINT16 usNewState, UINT
 	// From animation control, set surface
  	if ( SetSoldierAnimationSurface( pSoldier, usNewState ) == FALSE )
 	{
+		// The old animation goes on, so everything it needs has to stay
+		pSoldier->fInNonintAnim = fOldInNonintAnim;
+		pSoldier->fRTInNonintAnim = fOldRTInNonintAnim;
+		SetSoldierAnimationSurface( pSoldier, pSoldier->usAnimState );
+		HandleAnimationProfile( pSoldier, pSoldier->usAnimState, FALSE );
 		return( FALSE );
 	}
 
@@ -8331,6 +8339,7 @@ void EVENT_SoldierBeginPunchAttack( SOLDIERTYPE *pSoldier, INT16 sGridNo, UINT8 
 	UINT16 usSoldierIndex;
 	UINT8 ubTDirection;
 	BOOLEAN fChangeDirection = FALSE;
+	BOOLEAN fAnimStarted = TRUE;
 	UINT16	usItem;
 
 	// Get item in hand...
@@ -8355,6 +8364,9 @@ void EVENT_SoldierBeginPunchAttack( SOLDIERTYPE *pSoldier, INT16 sGridNo, UINT8 
 	}
 	else
 	{
+		// The target has left. This attack is over, or everybody would wait for its end forever
+		SoldierGotoStationaryStance( pSoldier );
+		ReduceAttackBusyGivenTarget( pSoldier->ubID, NOBODY );
 		return;
 	}
 
@@ -8394,9 +8406,12 @@ void EVENT_SoldierBeginPunchAttack( SOLDIERTYPE *pSoldier, INT16 sGridNo, UINT8 
 			case ANIM_STAND:
 			case ANIM_CROUCH:
 
+#ifdef JA2DEMO		// the demo data has no animation for the crowbar
+				usItem = NOTHING;
+#endif
 				if ( usItem != CROWBAR )
 				{
-					EVENT_InitNewSoldierAnim( pSoldier, PUNCH, 0 , FALSE );					
+					fAnimStarted = EVENT_InitNewSoldierAnim( pSoldier, PUNCH, 0 , FALSE );					
 				}
 				else
 				{
@@ -8430,7 +8445,7 @@ void EVENT_SoldierBeginPunchAttack( SOLDIERTYPE *pSoldier, INT16 sGridNo, UINT8 
         // ATE: Added this for CIV body types 'cause of elliot
         if ( !IS_MERC_BODY_TYPE( pSoldier ) )
         {
-					EVENT_InitNewSoldierAnim( pSoldier, PUNCH, 0 , FALSE );					
+					fAnimStarted = EVENT_InitNewSoldierAnim( pSoldier, PUNCH, 0 , FALSE );					
         }
         else
         {
@@ -8456,6 +8471,12 @@ void EVENT_SoldierBeginPunchAttack( SOLDIERTYPE *pSoldier, INT16 sGridNo, UINT8 
 	pSoldier->bTargetLevel = pSoldier->bLevel;
 	pSoldier->sLastTarget		= sGridNo;
 	pSoldier->ubTargetID = WhoIsThere2( sGridNo, pSoldier->bTargetLevel );
+
+	// Only the animation ends the attack
+	if ( !fAnimStarted )
+	{
+		ReduceAttackBusyGivenTarget( pSoldier->ubID, NOBODY );
+	}
 }
 
 
