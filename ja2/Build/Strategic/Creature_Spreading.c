@@ -1264,6 +1264,17 @@ BOOLEAN PrepareCreaturesForBattle()
 			return FALSE;
 	}
 	
+#ifdef JA2DEMO
+	//The demo only has the graphics of the adult creatures.
+	fQueen = FALSE;
+	ubLarvaePercentage = 0;
+	ubInfantPercentage = 0;
+	ubYoungMalePercentage = 0;
+	ubYoungFemalePercentage = 0;
+	ubAdultMalePercentage = 0;
+	ubAdultFemalePercentage = 100;
+#endif
+
 	//First step is to convert the percentages into the numbers we will use.
 	if( fQueen )
 	{
