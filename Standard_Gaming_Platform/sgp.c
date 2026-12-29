@@ -484,6 +484,8 @@ int main(int argc, char **argv)
 
 	// SGPExit() will be called next through the atexit() mechanism...  This way we correctly process both normal exits and
 	// emergency aborts (such as those caused by a failed assertion).
+	// Graphics drivers register their own atexit() functions, which run before ours, so shut down while they still work.
+	SGPExit();
 
 	return 0;
 }
@@ -541,6 +543,7 @@ void ShutdownWithErrorBox(CHAR8 *pcMessage)
 	gzErrorMsg[255]='\0';
 	gfIgnoreMessages=TRUE;
 
+	SGPExit();
 	exit(0);
 }
 

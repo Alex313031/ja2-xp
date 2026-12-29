@@ -524,6 +524,7 @@ void _FailMessage( UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile )
 		SGPsprintf( (CHAR8 *)gubErrorText, sizeof( gubErrorText ), "Assertion Failure -- Line %d in %s", uiLineNum, pSourceFile );
 		SDL_ShowSimpleMessageBox( SDL_MESSAGEBOX_ERROR, (CHAR8 *)gubErrorText, gubAssertString[0] ? (CHAR8 *)gubAssertString : (CHAR8 *)gubErrorText, NULL );
 		OutputDebugString( gubAssertString );
+		SGPExit();
 		exit( 1 );
 	}
 
@@ -541,6 +542,7 @@ void _FailMessage( UINT8 *pString, UINT32 uiLineNum, UINT8 *pSourceFile )
 		gfSGPInputReceived  =  FALSE;			
 	}
 #endif
+	SGPExit();
 	exit(0);
 }
 
