@@ -1,22 +1,22 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "CharProfile.h"
-	#include "IMP Personality Finish.h"
-	#include "IMP MainPage.h"
-	#include "IMP HomePage.h"
+	#include "IMP_Personality_Finish.h"
+	#include "IMP_MainPage.h"
+	#include "IMP_HomePage.h"
 	#include "IMPVideoObjects.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
-	#include "Timer Control.h"
-	#include "Debug.h"
+	#include "Timer_Control.h"
+	#include "DEBUG.H"
 	#include "WordWrap.h"
-	#include "Render Dirty.h"
-	#include "Encrypted File.h"
-	#include "cursors.h"
+	#include "Render_Dirty.h"
+	#include "Encrypted_File.h"
+	#include "Cursors.h"
 	#include "laptop.h"
-	#include "IMP Text System.h"
-	#include "IMP Compile Character.h"
+	#include "IMP_Text_System.h"
+	#include "IMP_Compile_Character.h"
 #endif
 
 // this is the amount of time, the player waits until booted back to main profileing screen

@@ -1,13 +1,13 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
-	#include "debug.h"
-	#include "types.h"
+	#include "DEBUG.H"
+	#include "Types.h"
 	//#include "mssw.h"
-	#include "gap.h"
-	#include "Sound Control.h"
+	#include "GAP.H"
+	#include "Sound_Control.h"
 	#include "soundman.h"
-	#include "Timer Control.h"
+	#include "Timer_Control.h"
 	#include <stdio.h>
 	#include "FileMan.h"
 #endif

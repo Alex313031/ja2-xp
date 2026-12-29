@@ -1,10 +1,10 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
-	#include "Insurance Text.h"
+	#include "Insurance_Text.h"
 	#include "insurance.h"
-	#include "insurance Comments.h"
+	#include "insurance_Comments.h"
 	#include "WCheck.h"
 	#include "Utilities.h"
 	#include "WordWrap.h"

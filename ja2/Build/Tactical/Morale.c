@@ -1,20 +1,20 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
 	#include <stdlib.h>
 	#include "Morale.h"
 	#include "Overhead.h"
-	#include "Soldier Profile.h"
-	#include "dialogue control.h"
-	#include "Map Screen Interface.h"
+	#include "Soldier_Profile.h"
+	#include "Dialogue_Control.h"
+	#include "Map_Screen_Interface.h"
 	#include "message.h"
-	#include "assignments.h"
-	#include "Strategic Movement.h"
-	#include "Strategic Status.h"
+	#include "Assignments.h"
+	#include "Strategic_Movement.h"
+	#include "Strategic_Status.h"
 	#include "SkillCheck.h"
-	#include "drugs and alcohol.h"
-	#include "StrategicMap.h"
-	#include "Debug.h"
+	#include "Drugs_And_Alcohol.h"
+	#include "strategicmap.h"
+	#include "DEBUG.H"
 #endif
 
 #define MORALE_MOD_MAX 50		// morale *mod* range is -50 to 50, if you change this, check the decay formulas!

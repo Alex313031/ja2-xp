@@ -1,29 +1,29 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Utils All.h"
+	#include "Utils_All.h"
 #else
 	#include "sgp.h"
 	#ifdef JA2EDITOR
-		#include "Screens.h"
-		#include "Maputility.h"
+		#include "SCREENS.H"
+		#include "maputility.h"
 		#include "worlddef.h"
-		#include "overhead.h"
-		#include "fileman.h"
-		#include "loadscreen.h"
-		#include "overhead map.h"
-		#include "radar screen.h"
+		#include "Overhead.h"
+		#include "FileMan.h"
+		#include "LoadScreen.h"
+		#include "overhead_map.h"
+		#include "Radar_Screen.h"
 		#include "vobject_blitters.h"
-		#include "sticonvert.h"
-		#include "font control.h"
-		#include "worlddat.h"
+		#include "STIConvert.h"
+		#include "Font_Control.h"
+		#include "WorldDat.h"
 		#include "english.h"
-		#include "map information.h"
+		#include "Map_Information.h"
 		#include "line.h"
 	#endif
 #endif
 
 #ifdef JA2EDITOR
 
-#include "quantize wrap.h" 
+#include "Quantize_Wrap.h" 
 
 #define		MINIMAP_X_SIZE			88
 #define		MINIMAP_Y_SIZE			44
@@ -347,7 +347,7 @@ UINT32 MapUtilScreenShutdown( )
 
 #else //non-editor version
 
-#include "types.h"
+#include "Types.h"
 #include "screenids.h"
 
 UINT32	MapUtilScreenInit( )

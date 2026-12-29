@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -10,8 +10,8 @@
 	#include "worlddef.h"	//LEVELNODE def
 	#include "worldman.h"	//ReplaceStructIndex
 	#include "SmartMethod.h"
-	#include "Smoothing Utils.h"
-	#include "Editor Undo.h"
+	#include "Smoothing_Utils.h"
+	#include "Editor_Undo.h"
 #endif
 
 UINT8 gubDoorUIValue = 0;

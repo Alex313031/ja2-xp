@@ -10,7 +10,7 @@
 #include "vobject.h" 
 #include "mousesystem.h"
 #include "soundman.h"
-#include "Button Sound Control.h"
+#include "Button_Sound_Control.h"
 
 #ifdef __cplusplus
 extern "C" {

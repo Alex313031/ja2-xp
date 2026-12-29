@@ -1,19 +1,19 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include <memory.h>
-	#include "Map Edgepoints.h"
-	#include "Soldier Control.h"
-	#include "pathai.h"
+	#include "Map_Edgepoints.h"
+	#include "Soldier_Control.h"
+	#include "PATHAI.H"
 	#include "ai.h"
-	#include "Map Information.h"
+	#include "Map_Information.h"
 	#include "renderworld.h"
-	#include "Isometric Utils.h"
-	#include "debug.h"
-	#include "Random.h"
+	#include "Isometric_Utils.h"
+	#include "DEBUG.H"
+	#include "random.h"
 	#include "strategic.h"
-	#include "Animation Control.h"
-	#include "Render Fun.h"
+	#include "Animation_Control.h"
+	#include "Render_Fun.h"
 	#include "strategicmap.h"
 #endif
 

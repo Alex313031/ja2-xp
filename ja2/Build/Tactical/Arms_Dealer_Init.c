@@ -1,19 +1,19 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
 	#include "Types.h"
 	#include "stdlib.h"
-	#include "Arms Dealer Init.h"
-	#include "String.h"
-	#include "Debug.h"
-	#include "Random.h"
+	#include "Arms_Dealer_Init.h"
+	#include "string.h"
+	#include "DEBUG.H"
+	#include "random.h"
 	#include "Weapons.h"
 	#include "FileMan.h"
-	#include "Game Clock.h"
+	#include "Game_Clock.h"
 	#include "ArmsDealerInvInit.h"
-	#include "Message.h"
-	#include "soldier profile.h"
-	#include "Handle Items.h"
+	#include "message.h"
+	#include "Soldier_Profile.h"
+	#include "Handle_Items.h"
 #endif
 
 

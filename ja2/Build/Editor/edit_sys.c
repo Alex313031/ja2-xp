@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -19,15 +19,15 @@
 	#include "EditorBuildings.h"
 	#include "EditorMercs.h"
 	#include "EditorDefines.h"
-	#include "Smoothing Utils.h"
-	#include "Cursor Modes.h"
-	#include "Render Fun.h"
-	#include "Isometric Utils.h"
-	#include "Editor Undo.h"
-	#include "Exit Grids.h"
+	#include "Smoothing_Utils.h"
+	#include "Cursor_Modes.h"
+	#include "Render_Fun.h"
+	#include "Isometric_Utils.h"
+	#include "Editor_Undo.h"
+	#include "Exit_Grids.h"
 	#include "environment.h"
-	#include "Simple Render Utils.h"
-	#include "Road Smoothing.h"
+	#include "Simple_Render_Utils.h"
+	#include "Road_Smoothing.h"
 #endif
 
 BOOLEAN PasteHigherTextureFromRadius( INT32 iMapIndex, UINT32 uiNewType, UINT8 ubRadius );

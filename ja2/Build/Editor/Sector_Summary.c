@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -9,33 +9,33 @@
 
 #ifndef PRECOMPILEDHEADERS
 	#include <stdio.h>
-	#include "types.h"
-	#include "Sector Summary.h"
-	#include "Timer Control.h"
+	#include "Types.h"
+	#include "Sector_Summary.h"
+	#include "Timer_Control.h"
 	#include "vsurface.h"
-	#include "Button System.h"
-	#include "Font Control.h"
-	#include "Simple Render Utils.h"
-	#include "Editor Taskbar Utils.h"
+	#include "Button_System.h"
+	#include "Font_Control.h"
+	#include "Simple_Render_Utils.h"
+	#include "Editor_Taskbar_Utils.h"
 	#include "line.h"
 	#include "input.h"
 	#include "vobject_blitters.h"
-	#include "loadscreen.h"
-	#include "Text Input.h"
+	#include "LoadScreen.h"
+	#include "Text_Input.h"
 	#include "mousesystem.h"
 	#include "strategicmap.h"
-	#include "Fileman.h"
-	#include "Exit Grids.h"
-	#include "Map Information.h"
-	#include "Summary Info.h"
-	#include "Animated ProgressBar.h"
+	#include "FileMan.h"
+	#include "Exit_Grids.h"
+	#include "Map_Information.h"
+	#include "Summary_Info.h"
+	#include "Animated_ProgressBar.h"
 	#include "worlddef.h"
-	#include "worlddat.h"
+	#include "WorldDat.h"
 	#include "EditorDefines.h"
 	#include "editscreen.h"
 	#include "english.h"
-	#include "World Items.h"
-	#include "text.h"
+	#include "World_Items.h"
+	#include "Text.h"
 #endif
 
 extern BOOLEAN gfOverheadMapDirty;
@@ -1721,7 +1721,7 @@ void SummaryToggleProgressCallback( GUI_BUTTON *btn, INT32 reason )
 	}
 }
 
-#include "Tile Surface.h"
+#include "Tile_Surface.h"
 
 void PerformTest()
 {

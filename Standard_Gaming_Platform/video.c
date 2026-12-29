@@ -1,21 +1,21 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 	#include "resource.h"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
-	#include "types.h"
-	#include "Video.h"
+	#include "Types.h"
+	#include "video.h"
 	#include "vobject_blitters.h"
 	#include "sgp.h"
 	#include <stdio.h>
 	#include "renderworld.h"
-	#include "Render Dirty.h"
-	#include "Isometric utils.h"
-	#include "fade screen.h"
+	#include "Render_Dirty.h"
+	#include "Isometric_Utils.h"
+	#include "Fade_Screen.h"
 	#include "impTGA.h"
-	#include "timer control.h"
-	#include "Fileman.h"
+	#include "Timer_Control.h"
+	#include "FileMan.h"
 #endif
 
 #ifndef _MT

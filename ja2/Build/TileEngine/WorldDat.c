@@ -1,15 +1,15 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include <stdio.h>
 	#include <string.h>
 	#include <wchar.h>
-	#include "worlddat.h"
+	#include "WorldDat.h"
 	#include "worlddef.h"
 	#include "tiledef.h"
-	#include "sys globals.h"
-	#include "tile surface.h"
-	#include "fileMan.h"
+	#include "Sys_Globals.h"
+	#include "Tile_Surface.h"
+	#include "FileMan.h"
 #endif
 
 // THIS FILE CONTAINS DEFINITIONS FOR TILESET FILES

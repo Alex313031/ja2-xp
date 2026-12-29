@@ -1,13 +1,13 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>
 	#include "pcx.h"
-	#include "memman.h"
-	#include "fileman.h"
+	#include "MemMan.h"
+	#include "FileMan.h"
 #endif
 
 // Local typedefs 

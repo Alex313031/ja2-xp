@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -7,9 +7,9 @@
 #ifdef JA2EDITOR
 
 #ifndef PRECOMPILEDHEADERS
-	#include "types.h"
-	#include "Road Smoothing.h"
-	#include "tiledat.h"
+	#include "Types.h"
+	#include "Road_Smoothing.h"
+	#include "TileDat.h"
 	#include "worlddef.h"
 	#include "worldman.h"
 #endif

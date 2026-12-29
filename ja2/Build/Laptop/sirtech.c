@@ -1,8 +1,8 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
-	#include "SirTech.h"
+	#include "sirtech.h"
 #endif
 
 void GameInitSirTech()

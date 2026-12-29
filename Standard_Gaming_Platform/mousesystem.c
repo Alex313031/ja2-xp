@@ -12,17 +12,17 @@
 //=================================================================================================
 
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
-	#include "types.h"
+	#include "Types.h"
 	#include <windows.h>
 	#include <stdio.h>
 	#include <memory.h>
-	#include "debug.h"
+	#include "DEBUG.H"
 	#include "input.h"
-	#include "memman.h"
+	#include "MemMan.h"
 	#include "line.h"
 	#if (defined( JA2 ) || defined( UTIL ))
 		#include "video.h"
@@ -32,14 +32,14 @@
 		#define BASE_REGION_FLAGS		MSYS_REGION_ENABLED				// Wiz doesn't ever want MSYS_SET_CURSOR to be on...
 	#endif
 	#ifdef _JA2_RENDER_DIRTY
-		#include "render dirty.h"
-		#include "\JA2\Build\utils\Font Control.h"
+		#include "Render_Dirty.h"
+		#include "Font_Control.h"
 	#endif
 	#include "english.h"
 	// Include mouse system defs and macros
 	#include "mousesystem.h"
-	#include "Cursor Control.h"
-	#include "Button System.h"
+	#include "Cursor_Control.h"
+	#include "Button_System.h"
 #endif
 
 #ifdef JA2_PRECOMPILED_HEADERS

@@ -1,13 +1,13 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "Types.h"
-	#include "Store Inventory.h"
-	#include "Random.h"
+	#include "Store_Inventory.h"
+	#include "random.h"
 	#include "Weapons.h"
-	#include "Debug.h"
+	#include "DEBUG.H"
 	#include "LaptopSave.h"
-	#include "ShopKeeper Interface.h"
+	#include "ShopKeeper_Interface.h"
 #endif
 
 

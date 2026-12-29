@@ -1,14 +1,14 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "AI All.h"
+	#include "AI_All.h"
 #else
 	#include "AIInternals.h"
 	#include "ai.h"
-	#include "pathai.h"
-	#include "items.h"
-	#include "World Items.h"
+	#include "PATHAI.H"
+	#include "Items.h"
+	#include "World_Items.h"
 #endif
 
-#include "Queen Command.h"
+#include "Queen_Command.h"
 
 void MakeClosestEnemyChosenOne()
 {

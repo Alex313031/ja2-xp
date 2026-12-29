@@ -1,13 +1,13 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Strategic All.h"
+	#include "Strategic_All.h"
 #else
 	#include <stdio.h>
-	#include "types.h"
-	#include "Game Events.h"
-	#include "Game Clock.h"
+	#include "Types.h"
+	#include "Game_Events.h"
+	#include "Game_Clock.h"
 	#include "MemMan.h"
-	#include "Debug.h"
-	#include "Font Control.h"
+	#include "DEBUG.H"
+	#include "Font_Control.h"
 	#include "message.h"
 	#include "Text.h"
 #endif

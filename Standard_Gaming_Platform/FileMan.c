@@ -25,7 +25,7 @@
 //
 //**************************************************************************
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
@@ -39,7 +39,7 @@
 	#include "FileMan.h"
 	#include "MemMan.h"
 	#include "DbMan.h"
-	#include "Debug.h"
+	#include "DEBUG.H"
 	#include "RegInst.h"
 	#include "Container.h"
 	#include "LibraryDataBase.h"
@@ -556,7 +556,7 @@ void FileClose( HWFILE hFile )
 #ifdef JA2TESTVERSION
 	extern UINT32 uiTotalFileReadTime;
 	extern UINT32 uiTotalFileReadCalls;
-	#include "Timer Control.h"
+	#include "Timer_Control.h"
 #endif
 
 BOOLEAN FileRead( HWFILE hFile, PTR pDest, UINT32 uiBytesToRead, UINT32 *puiBytesRead )

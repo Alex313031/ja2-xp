@@ -3,11 +3,11 @@
 #endif
 
 #include <windows.h>
-#include "types.h"
+#include "Types.h"
 #include "himage.h"
 #include "Quantize.h"
-#include "Quantize Wrap.h"
-#include "phys math.h"
+#include "Quantize_Wrap.h"
+#include "phys_math.h"
 
 typedef struct
 {

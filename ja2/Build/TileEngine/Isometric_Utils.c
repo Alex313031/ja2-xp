@@ -1,22 +1,22 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include <stdio.h>
-	#include "debug.h"
-	#include "wcheck.h"
+	#include "DEBUG.H"
+	#include "WCheck.h"
 	#include "mousesystem.h"
 	#include "jascreens.h"
 	#include "worlddef.h"
 	#include "renderworld.h"
-	#include "Isometric Utils.h"
-	#include "interface.h"
+	#include "Isometric_Utils.h"
+	#include "Interface.h"
 	#include "math.h"
 	#include "worldman.h"
-	#include "Structure Wrap.h"
-	#include "sys globals.h"
-	#include "overhead.h"
-	#include "Random.h"
-	#include "Pathai.h"
+	#include "Structure_Wrap.h"
+	#include "Sys_Globals.h"
+	#include "Overhead.h"
+	#include "random.h"
+	#include "PATHAI.H"
 #endif
 
 

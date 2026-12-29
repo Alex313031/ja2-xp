@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -8,28 +8,28 @@
 
 #ifndef PRECOMPILEDHEADERS
 	#include <stdio.h>
-	#include "Font Control.h" 
+	#include "Font_Control.h" 
 	#include "renderworld.h"
-	#include "render dirty.h"
-	#include "loadscreen.h"
+	#include "Render_Dirty.h"
+	#include "LoadScreen.h"
 	#include "selectwin.h"
 	#include "EditorDefines.h"
 	#include "messagebox.h"
-	#include "Text Input.h"
-	#include "Soldier Create.h"
-	#include "Soldier Init List.h"
+	#include "Text_Input.h"
+	#include "Soldier_Create.h"
+	#include "Soldier_Init_List.h"
 	#include "EditorBuildings.h"
-	#include "Editor Taskbar Utils.h"
-	#include "Editor Undo.h"
+	#include "Editor_Taskbar_Utils.h"
+	#include "Editor_Undo.h"
 	#include "editscreen.h"
 	#include "strategicmap.h"
-	#include "Editor Modes.h"
-	#include "Map Information.h"
-	#include "Sys Globals.h"
-	#include "Sector Summary.h"
+	#include "Editor_Modes.h"
+	#include "Map_Information.h"
+	#include "Sys_Globals.h"
+	#include "Sector_Summary.h"
 	#include "newsmooth.h"
-	#include "Simple Render Utils.h"
-	#include "Animated ProgressBar.h"
+	#include "Simple_Render_Utils.h"
+	#include "Animated_ProgressBar.h"
 	#include "EditorMercs.h"
 	#include "lighting.h"
 	#include "EditorMapInfo.h"
@@ -40,7 +40,7 @@
 	#include "gameloop.h"
 	#include "message.h"
 	#include "pits.h"
-	#include "Item Statistics.h"
+	#include "Item_Statistics.h"
 	#include "Scheduling.h"
 #endif
 
@@ -1145,7 +1145,7 @@ BOOLEAN ExternalSaveMap( UINT16 *szFilename )
 
 #else //non-editor version
 
-#include "types.h"
+#include "Types.h"
 #include "screenids.h"
 
 UINT32 LoadSaveScreenInit()

@@ -1,7 +1,7 @@
 #ifndef _UTILITIES_H_
 #define _UTILITIES_H_
 
-#include "Overhead types.h"
+#include "Overhead_Types.h"
 #include "sgp.h"
 
 #define GETPIXELDEPTH( )	( gbPixelDepth )

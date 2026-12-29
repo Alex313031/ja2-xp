@@ -1,19 +1,19 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "AI All.h"
+	#include "AI_All.h"
 #else
 	#include "ai.h"
 	#include "AIInternals.h"
-	#include "Isometric Utils.h"
-	#include "overhead.h"
+	#include "Isometric_Utils.h"
+	#include "Overhead.h"
 	#include "worldman.h"
-	#include "pathai.h"
-	#include "points.h"
+	#include "PATHAI.H"
+	#include "Points.h"
 	#include "message.h"
 	#include "Smell.h"
 	#include "mapscreen.h"
 	#include "strategic.h"
-	#include "Strategic Pathing.h"
-	#include "Soldier Control.h"
+	#include "Strategic_Pathing.h"
+	#include "Soldier_Control.h"
 #endif
 
 // from strategic

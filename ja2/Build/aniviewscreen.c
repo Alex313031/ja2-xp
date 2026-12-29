@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "JA2 All.h"
+	#include "JA2_All.h"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>
@@ -10,32 +10,32 @@
 	#include "vobject.h"
 	#include "vobject_private.h"
 	#include "vobject_blitters.h"
-	#include "wcheck.h"
+	#include "WCheck.h"
 	#include "worlddef.h" 
 	#include "renderworld.h"
 	#include "input.h"
-	#include "font.h"  
+	#include "Font.h"  
 	#include "screenids.h"
-	#include "container.h" 
-	#include "overhead.h"
-	#include "Isometric Utils.h"
+	#include "Container.h" 
+	#include "Overhead.h"
+	#include "Isometric_Utils.h"
 	#include "sysutil.h"
-	#include "Font Control.h"  
-	#include "Radar Screen.h"
-	#include "Soldier Control.h"
-	#include "Animation Control.h"
-	#include "Animation Data.h"
-	#include "Event Pump.h"
-	#include "Timer Control.h"
-	#include "Render Dirty.h"
-	#include "Sys Globals.h"
-	#include "interface.h"
-	#include "soldier ani.h"
+	#include "Font_Control.h"  
+	#include "Radar_Screen.h"
+	#include "Soldier_Control.h"
+	#include "Animation_Control.h"
+	#include "Animation_Data.h"
+	#include "Event_Pump.h"
+	#include "Timer_Control.h"
+	#include "Render_Dirty.h"
+	#include "Sys_Globals.h"
+	#include "Interface.h"
+	#include "Soldier_Ani.h"
 	#include <wchar.h>
 	#include <tchar.h>
 	#include "english.h"
-	#include "Fileman.h"
-	#include "messageboxscreen.h"
+	#include "FileMan.h"
+	#include "MessageBoxScreen.h"
 #endif
 
 

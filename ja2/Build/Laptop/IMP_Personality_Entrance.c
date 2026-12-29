@@ -1,20 +1,20 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "CharProfile.h"
-	#include "IMP Personality Entrance.h"
-	#include "IMP MainPage.h"
-	#include "IMP HomePage.h"
+	#include "IMP_Personality_Entrance.h"
+	#include "IMP_MainPage.h"
+	#include "IMP_HomePage.h"
 	#include "IMPVideoObjects.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
-	#include "Debug.h"
+	#include "DEBUG.H"
 	#include "WordWrap.h"
-	#include "Render Dirty.h"
-	#include "Encrypted File.h"
-	#include "cursors.h"
+	#include "Render_Dirty.h"
+	#include "Encrypted_File.h"
+	#include "Cursors.h"
 	#include "laptop.h"
-	#include "IMP Text System.h"
+	#include "IMP_Text_System.h"
 #endif
 
 // IMP personality entrance buttons

@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
 	#include "mercs.h"
@@ -8,20 +8,20 @@
 	#include "WordWrap.h"
 	#include "Cursors.h"
 	#include "Overhead.h"
-	#include "Soldier Add.h"
-	#include "Email.h"
-	#include "Game Clock.h"
-	#include "Faces.h"
-	#include "dialogue control.h"
+	#include "Soldier_Add.h"
+	#include "email.h"
+	#include "Game_Clock.h"
+	#include "faces.h"
+	#include "Dialogue_Control.h"
 	#include "MercTextBox.h"
-	#include "Merc Hiring.h"
-	#include "Random.h"
+	#include "Merc_Hiring.h"
+	#include "random.h"
 	#include "LaptopSave.h"
 	#include "GameSettings.h"
 	#include "Text.h"
-	#include "Speck Quotes.h"
-	#include "mercs Account.h"
-	#include "Soldier Profile.h"
+	#include "Speck_Quotes.h"
+	#include "mercs_Account.h"
+	#include "Soldier_Profile.h"
 #endif
 
 #define		MERC_TEXT_FONT									FONT12ARIAL

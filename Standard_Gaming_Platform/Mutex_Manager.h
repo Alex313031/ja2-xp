@@ -3,7 +3,7 @@
 
 #include <process.h>
 #include "Types.h"
-#include "Local.h"
+#include "local.h"
 
 extern BOOLEAN InitializeMutexManager(void);
 extern void    ShutdownMutexManager(void);

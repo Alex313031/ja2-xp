@@ -1,13 +1,13 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
-	#include "DirectX Common.h"
-	#include "DirectDraw Calls.h"
+	#include "DirectX_Common.h"
+	#include "DirectDraw_Calls.h"
 
 	#include <ddraw.h>
-	#include "debug.h"
+	#include "DEBUG.H"
 	#include "video_private.h"
 #endif
 

@@ -1,14 +1,14 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
-	#include "insurance Info.h"
+	#include "insurance_Info.h"
 	#include "insurance.h"
 	#include "WCheck.h"
 	#include "Utilities.h"
 	#include "WordWrap.h"
 	#include "Cursors.h"
-	#include "Insurance Text.h"
+	#include "Insurance_Text.h"
 	#include "Text.h"
 #endif
 

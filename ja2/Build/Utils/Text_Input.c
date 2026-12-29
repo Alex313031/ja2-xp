@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Utils All.h"
+	#include "Utils_All.h"
 #else
 	#include <math.h>
 	#include <stdio.h>
@@ -7,17 +7,17 @@
 	#include <time.h>
 	#include <wchar.h>
 	#include "input.h"
-	#include "font.h"
+	#include "Font.h"
 	#include "english.h"
 	#include "vsurface.h"
 	#include "video.h"
-	#include "debug.h"
-	#include "cursors.h"
-	#include "Text Input.h"
-	#include "Timer Control.h"
+	#include "DEBUG.H"
+	#include "Cursors.h"
+	#include "Text_Input.h"
+	#include "Timer_Control.h"
 	#include "vobject_blitters.h"
-	#include "Font Control.h"
-	#include "Sound Control.h"
+	#include "Font_Control.h"
+	#include "Sound_Control.h"
 #endif
 
 UINT16 *szClipboard;

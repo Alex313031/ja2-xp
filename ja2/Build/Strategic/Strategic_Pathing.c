@@ -1,31 +1,31 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Strategic All.h"
+	#include "Strategic_All.h"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>
 	#include <time.h> 
-	#include "types.h"
+	#include "Types.h"
 	#include "worlddef.h"
 	#include "sgp.h" 
 	#include "strategic.h"
 	#include "mapscreen.h"
-	#include "overhead.h"
-	#include "interface panels.h"
+	#include "Overhead.h"
+	#include "Interface_Panels.h"
 	#include "worldman.h"
 	#include "strategicmap.h"
-	#include "Strategic Pathing.h"
-	#include "Map Screen Interface Border.h"
-	#include "Game Clock.h"
-	#include "Strategic Movement.h"
-	#include "Campaign Types.h"
+	#include "Strategic_Pathing.h"
+	#include "Map_Screen_Interface_Border.h"
+	#include "Game_Clock.h"
+	#include "Strategic_Movement.h"
+	#include "Campaign_Types.h"
 	#include "Assignments.h"
 	#include "Squads.h"
 	#include "Vehicles.h"
-	#include "Map Screen Helicopter.h" 
+	#include "Map_Screen_Helicopter.h" 
 	#include "input.h"
 	#include "english.h"
-	#include "Map Screen Interface.h"
-	#include "Game Event Hook.h"
+	#include "Map_Screen_Interface.h"
+	#include "Game_Event_Hook.h"
 #endif
 
 

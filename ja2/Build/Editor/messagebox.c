@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -9,8 +9,8 @@
 #ifndef PRECOMPILEDHEADERS
 	#include "vobject.h"
 	#include "video.h"
-	#include "font.h"
-	#include "Font Control.h"
+	#include "Font.h"
+	#include "Font_Control.h"
 	#include "messagebox.h"
 	#include "input.h"
 	#include "english.h"

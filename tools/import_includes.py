@@ -22,6 +22,10 @@ for path in files:
         global changed
         name = m[3].decode().strip().replace("\\", "/").replace(" ", "_")
         base = name.rsplit("/", 1)[-1]
+        if name.lower().startswith("sys/") or base.lower() in ("stdio.h", "string.h", "windows.h"):
+            new = m[1] + m[2] + name.lower().encode() + m[4]  # system headers
+            changed += new != m[0]
+            return new
         found = by_name.get(base.lower())
         if not found:
             unknown[m[2].decode() + m[3].decode()].add(path.name)
@@ -30,7 +34,7 @@ for path in files:
         if len({p.name for p in found}) > 1 and not here:
             ambiguous[base].add(path.name)
         real = (here or found)[0].name
-        prefix = name[: -len(base)]
+        prefix = ""  # directories are on the include path
         new = m[1] + m[2] + (prefix + real).encode() + m[4]
         changed += new != m[0]
         return new

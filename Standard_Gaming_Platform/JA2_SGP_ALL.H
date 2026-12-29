@@ -10,35 +10,35 @@
 
 #include "WordWrap.h"
 #include "video.h"
-#include "Button Sound Control.h"
-#include "Sound Control.h"
+#include "Button_Sound_Control.h"
+#include "Sound_Control.h"
 #ifdef _JA2_RENDER_DIRTY
-	#include "\JA2\Build\utils\Font Control.h"
-	#include "Render Dirty.h"
-	#include "utilities.h"
+	#include "Font_Control.h"
+	#include "Render_Dirty.h"
+	#include "Utilities.h"
 #endif
 #include "input.h"
-#include "memman.h"
+#include "MemMan.h"
 #include "english.h"
 #include "vobject.h"
 #include "vobject_blitters.h"
 #include "soundman.h"
-#include "Button System.h"
+#include "Button_System.h"
 #include "line.h"
 #include <stdarg.h>
-#include "debug.h"
+#include "DEBUG.H"
 #ifndef NO_ZLIB_COMPRESSION
-	#include "zlib.h"
+	#include "ZLIB.H"
 	#include "Compression.h"
 #endif
-#include "types.h"
+#include "Types.h"
 #include <stdlib.h>
 #include <malloc.h>
 #include <stdio.h>
 #include "Container.h"
 #include <iostream.h>
-#include "Cursor Control.h"
-#include "wcheck.h"
+#include "Cursor_Control.h"
+#include "WCheck.h"
 #include "FileMan.h"
 #include "DbMan.h"
 #include <windows.h>
@@ -47,11 +47,11 @@
 #include "TopicOps.h"
 #include "WizShare.h"
 #include "screenids.h"
-#include "Sys Globals.h"
+#include "Sys_Globals.h"
 #include "jascreens.h"
 #include "gameloop.h"
-#include "DirectX Common.h"
-#include "DirectDraw Calls.h"
+#include "DirectX_Common.h"
+#include "DirectDraw_Calls.h"
 #include "video_private.h"
 #include <direct.h>
 #include "RegInst.h"
@@ -76,21 +76,21 @@
 	#include <crtdbg.h>
 #endif
 #include "mousesystem.h"
-#include "Mutex Manager.h"
-#include "Random.h"
+#include "Mutex_Manager.h"
+#include "random.h"
 #include <windowsx.h>
 #include "vobject_private.h"
 #include "shading.h"
-#include "mss.h"
+#include "Mss.h"
 #include "imgfmt.h"
 #include "timer.h"
 #include "renderworld.h"
-#include "Isometric utils.h"
-#include "fade screen.h"
-#include "timer control.h"
+#include "Isometric_Utils.h"
+#include "Fade_Screen.h"
+#include "Timer_Control.h"
 #include "vsurface.h"
 #include "vsurface_private.h"
-#include "Timer Control.h"
+#include "Timer_Control.h"
 
 
 #endif

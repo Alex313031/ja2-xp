@@ -1,15 +1,15 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Utils All.h"
+	#include "Utils_All.h"
 #else
 	#include "MercTextBox.h"
 	#include "WCheck.h"
 	#include "renderworld.h"
-	#include "Font Control.h"
+	#include "Font_Control.h"
 	#include "Utilities.h"
 	#include "WordWrap.h"
 	#include "vobject_blitters.h"
-	#include "Render Dirty.h"
-	#include "Message.h"
+	#include "Render_Dirty.h"
+	#include "message.h"
 #endif
 
 

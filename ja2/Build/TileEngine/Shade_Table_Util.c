@@ -1,13 +1,13 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include <stdio.h>
-	#include "types.h"
+	#include "Types.h"
 	#include "lighting.h"
-	#include "Shade Table Util.h"
+	#include "Shade_Table_Util.h"
 	#include "video.h"
 	#include "WorldDat.h"
-	#include "Fileman.h"
+	#include "FileMan.h"
 #endif
 
 

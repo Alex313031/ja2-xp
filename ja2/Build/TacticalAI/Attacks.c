@@ -1,19 +1,19 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "AI All.h"
+	#include "AI_All.h"
 #else
 	#include "ai.h"
 	#include "Weapons.h"
 	#include "opplist.h"
 	#include "AIInternals.h"
 	#include "LOS.h"
-	#include "Physics.h"
+	#include "physics.h"
 	#include "Items.h"
 	#include "Weapons.h"
-	#include "Spread Burst.h"
-	#include "overhead.h"
+	#include "Spread_burst.h"
+	#include "Overhead.h"
 	#include "SkillCheck.h"
-	#include "Soldier Profile.h"
-	#include "Isometric Utils.h"
+	#include "Soldier_Profile.h"
+	#include "Isometric_Utils.h"
 #endif
 
 extern INT16 DirIncrementer[8];

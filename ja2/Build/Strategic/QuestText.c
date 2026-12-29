@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Strategic All.h"
+	#include "Strategic_All.h"
 #else
 	#include "Types.h"
 	#include "Quests.h"

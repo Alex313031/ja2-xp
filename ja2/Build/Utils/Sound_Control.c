@@ -1,13 +1,13 @@
 // MODULE FOR SOUND SYSTEM
 
 #ifdef PRECOMPILEDHEADERS
-	#include "Utils All.h"
+	#include "Utils_All.h"
 #else
 	#include "sgp.h"
-	#include "Sound Control.h"
+	#include "Sound_Control.h"
 	#include "soundman.h"
-	#include "overhead.h"
-	#include "isometric utils.h"
+	#include "Overhead.h"
+	#include "Isometric_Utils.h"
 	#include "renderworld.h"
 #endif
 

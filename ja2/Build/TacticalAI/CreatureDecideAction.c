@@ -1,14 +1,14 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "AI All.h"
+	#include "AI_All.h"
 #else
-	#include "types.h"
-	#include "soldier control.h"
+	#include "Types.h"
+	#include "Soldier_Control.h"
 	#include "ai.h"
 	#include "AIInternals.h"
 	#include "opplist.h"
 	#include "Items.h"
-	#include "Rotting Corpses.h"
-	#include "soldier add.h"
+	#include "Rotting_Corpses.h"
+	#include "Soldier_Add.h"
 #endif
 
 #define CAN_CALL( s ) (s->ubBodyType != BLOODCAT && s->ubBodyType != LARVAE_MONSTER && s->ubBodyType != INFANT_MONSTER)

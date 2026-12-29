@@ -1,5 +1,5 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
@@ -10,7 +10,7 @@
 	#include "MemMan.h"
 	#include "stdio.h"
 	#include "WCheck.h"
-	#include "Debug.h"
+	#include "DEBUG.H"
 
 	#if defined(JA2) || defined( UTIL )
 		#include "video.h"
@@ -21,7 +21,7 @@
 
 //NUMBER_OF_LIBRARIES
 #ifdef JA2
-	#include	"Ja2 Libs.c"
+	#include	"Ja2_Libs.c"
 	#include	"GameSettings.h"
 #elif defined(UTIL)
 	LibraryInitHeader gGameLibaries[ ] = { 0 };

@@ -320,7 +320,7 @@ typedef LPVOID AILLPDIRECTSOUNDBUFFER;
 #ifdef IS_MAC
 
 #include <string.h>
-#include <Files.h>
+#include <files.h>
 #include <Sound.h>
 #include <Resources.h>		// needed for GetResource, ReleaseResource
 

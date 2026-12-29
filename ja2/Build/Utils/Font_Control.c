@@ -1,6 +1,6 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Utils All.h"
-  #include "winfont.h"
+	#include "Utils_All.h"
+  #include "WinFont.h"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>
@@ -9,8 +9,8 @@
 	#include "himage.h"
 	#include "vsurface.h"
 	#include "vsurface_private.h"
-	#include "wcheck.h"
-	#include "Font Control.h"
+	#include "WCheck.h"
+	#include "Font_Control.h"
 #endif
 
 INT32          giCurWinFont = 0;

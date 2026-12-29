@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -8,21 +8,21 @@
 #ifdef JA2EDITOR
 
 #ifndef PRECOMPILEDHEADERS
-	#include "types.h"
-	#include "Editor Modes.h"
-	#include "Editor Taskbar Utils.h"
+	#include "Types.h"
+	#include "Editor_Modes.h"
+	#include "Editor_Taskbar_Utils.h"
 	#include "EditorDefines.h"
 	#include "EditorItems.h"
 	#include "EditorBuildings.h"
 	#include "EditorTerrain.h"
-	#include "Cursor Modes.h"
-	#include "Map Information.h"
+	#include "Cursor_Modes.h"
+	#include "Map_Information.h"
 	#include "editscreen.h"
 	#include "selectwin.h"
 	#include "environment.h"
 	#include "worlddef.h"
-	#include "Exit Grids.h"
-	#include "Worldman.h"
+	#include "Exit_Grids.h"
+	#include "worldman.h"
 #endif
 
 BOOLEAN gfShowExitGrids = FALSE;

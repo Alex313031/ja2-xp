@@ -1,17 +1,17 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
-	#include "mercs No Account.h"
+	#include "mercs_No_Account.h"
 	#include "mercs.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
 	#include "WordWrap.h"
 	#include "Cursors.h"
 	#include "LaptopSave.h"
-	#include "Random.h"
+	#include "random.h"
 	#include "Text.h"
-	#include "Speck Quotes.h"
+	#include "Speck_Quotes.h"
 #endif
 
 

@@ -1,11 +1,11 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
-	#include "JA2 Splash.h"
-	#include "utilities.h"
+	#include "JA2_SGP_ALL.H"
+	#include "JA2_Splash.h"
+	#include "Utilities.h"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
-	#include "types.h"
+	#include "Types.h"
 	#include <windows.h>
 	#include <windowsx.h>
 	#include <stdio.h>
@@ -14,16 +14,16 @@
 	#include "sgp.h"
 	#include "RegInst.h"
 	#include "vobject.h"
-	#include "font.h"
+	#include "Font.h"
 	#include "local.h"
-	#include "Fileman.h"
+	#include "FileMan.h"
 	#include "input.h"
-	#include "Random.h"
+	#include "random.h"
 	#include "gameloop.h"
 	#include "soundman.h"
 	#ifdef JA2
-		#include "JA2 Splash.h"
-		#include "Timer Control.h"
+		#include "JA2_Splash.h"
+		#include "Timer_Control.h"
 	#endif
 	#if !defined( JA2 ) && !defined( UTIL )
 		#include "GameData.h"               // for MoveTimer() [Wizardry specific]
@@ -40,7 +40,7 @@
 #include "dbt.h"
 
 #ifdef JA2
-	#include "BuildDefines.h"
+	#include "builddefines.h"
 	#include "Intro.h"
 #endif
 

@@ -1,8 +1,8 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
-	#include "types.h"
-	#include "Isometric Utils.h"
+	#include "Types.h"
+	#include "Isometric_Utils.h"
 	#include "renderworld.h"
 #endif
 

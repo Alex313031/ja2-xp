@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
 	#include "BobbyRMailOrder.h"
@@ -8,20 +8,20 @@
 	#include "WCheck.h"
 	#include "WordWrap.h"
 	#include "Cursors.h"
-	#include "Encrypted File.h"
+	#include "Encrypted_File.h"
 	#include "BobbyRGuns.h"
 	#include "finances.h"
-	#include "Game Clock.h"
-	#include "Game Event Hook.h"
-	#include "Random.h"
+	#include "Game_Clock.h"
+	#include "Game_Event_Hook.h"
+	#include "random.h"
 	#include "LaptopSave.h"
-	#include "Soldier Profile.h"
+	#include "Soldier_Profile.h"
 	#include "input.h"
 	#include "line.h"
 	#include "Text.h"
-	#include "Strategic.h"
-	#include "Campaign Types.h"
-	#include "Multi Language Graphic Utils.h"
+	#include "strategic.h"
+	#include "Campaign_Types.h"
+	#include "Multi_Language_Graphic_Utils.h"
 #endif
 
 

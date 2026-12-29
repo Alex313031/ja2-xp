@@ -1,12 +1,12 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
-	#include "types.h"
-	#include "Button System.h"
-	#include "Button Sound Control.h"
-	#include "Sound Control.h"
+	#include "Types.h"
+	#include "Button_System.h"
+	#include "Button_Sound_Control.h"
+	#include "Sound_Control.h"
 	#include "jascreens.h"
 #endif
 

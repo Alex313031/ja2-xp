@@ -11,11 +11,11 @@
  */
 
 #ifdef PRECOMPILEDHEADERS
-	#include "AI All.h"
+	#include "AI_All.h"
 #else
 	#include "AIList.h"
 	#include "Overhead.h"
-	#include "debug.h"
+	#include "DEBUG.H"
 	#include "AIInternals.h"
 #endif
 

@@ -1,26 +1,26 @@
 
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include <stdio.h>
 	#include <string.h>
-	#include "wcheck.h"
+	#include "WCheck.h"
 	#include "stdlib.h"
-	#include "debug.h"
-	#include "soldier control.h"
-	#include "weapons.h"
-	#include "handle items.h"
+	#include "DEBUG.H"
+	#include "Soldier_Control.h"
+	#include "Weapons.h"
+	#include "Handle_Items.h"
 	#include "worlddef.h"	
 	#include "worldman.h"
-	#include "animation control.h"
-	#include "tile animation.h"
-	#include "handle items.h"
-	#include "smokeeffects.h"
+	#include "Animation_Control.h"
+	#include "Tile_Animation.h"
+	#include "Handle_Items.h"
+	#include "SmokeEffects.h"
 	#include "message.h"
-	#include "isometric utils.h"
+	#include "Isometric_Utils.h"
 	#include "renderworld.h"
-	#include "explosion control.h"
-	#include "Random.h"
+	#include "Explosion_Control.h"
+	#include "random.h"
 #endif
 
 #include "SaveLoadGame.h"

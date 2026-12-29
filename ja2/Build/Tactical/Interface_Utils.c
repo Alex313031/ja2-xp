@@ -1,21 +1,21 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>
 	#include "sgp.h" 
 	#include "himage.h"
 	#include "vobject.h"
-	#include "interface utils.h"
-	#include "render dirty.h"
-	#include "interface.h"
-	#include "interface control.h"
+	#include "Interface_Utils.h"
+	#include "Render_Dirty.h"
+	#include "Interface.h"
+	#include "Interface_Control.h"
 	#include "sysutil.h"
 	#include "faces.h"
-	#include "render dirty.h"
-	#include "weapons.h"
+	#include "Render_Dirty.h"
+	#include "Weapons.h"
 	#include "Overhead.h"
-	#include "Soldier macros.h"
+	#include "Soldier_macros.h"
 	#include "line.h"
 #endif
  

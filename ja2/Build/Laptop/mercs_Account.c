@@ -1,23 +1,23 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
-	#include "mercs Account.h"
+	#include "mercs_Account.h"
 	#include "mercs.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
 	#include "WordWrap.h"
 	#include "Cursors.h"
-	#include "Soldier Profile.h"
+	#include "Soldier_Profile.h"
 	#include "finances.h"
-	#include "Game Clock.h"
-	#include "Soldier Add.h"
+	#include "Game_Clock.h"
+	#include "Soldier_Add.h"
 	#include "Overhead.h"
-	#include "History.h"
-	#include "Email.h"
+	#include "history.h"
+	#include "email.h"
 	#include "LaptopSave.h"
 	#include "Text.h"
-	#include "Speck Quotes.h"
+	#include "Speck_Quotes.h"
 #endif
 
 

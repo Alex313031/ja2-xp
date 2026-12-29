@@ -6,7 +6,7 @@
 * Derek Beland, May 28, 1997
 *********************************************************************************/
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
@@ -14,9 +14,9 @@
 	#include <string.h>
 	#include "soundman.h"
 	#include "FileMan.h"
-	#include "debug.h"
+	#include "DEBUG.H"
 	#include "MemMan.h"
-	#include "mss.h"
+	#include "Mss.h"
 	#include "random.h"
 #endif
 

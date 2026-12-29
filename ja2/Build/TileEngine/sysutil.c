@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>
@@ -8,7 +8,7 @@
 	#include "himage.h"
 	#include "vsurface.h"
 	#include "vsurface_private.h"
-	#include "wcheck.h"
+	#include "WCheck.h"
 	#include "sysutil.h"
 	#include "renderworld.h"
 #endif

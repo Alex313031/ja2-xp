@@ -9,21 +9,21 @@
 */
 
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
 	#include <stdio.h>
 	#include <string.h>
-	#include "wcheck.h"
+	#include "WCheck.h"
 	#include "stdlib.h"
-	#include "debug.h"
+	#include "DEBUG.H"
 	#include "MemMan.h"
-	#include "Overhead Types.h"
-	#include "Soldier Control.h"
-	#include "Animation Cache.h"
-	#include "Animation Data.h"
-	#include "Animation Control.h"
-	#include "container.h"
-	#include "interface.h"
+	#include "Overhead_Types.h"
+	#include "Soldier_Control.h"
+	#include "Animation_Cache.h"
+	#include "Animation_Data.h"
+	#include "Animation_Control.h"
+	#include "Container.h"
+	#include "Interface.h"
 	#include <math.h>
 
 	#include "input.h"
@@ -31,15 +31,15 @@
 	#include "worlddef.h"
 	#include "worldman.h"
 	#include "renderworld.h"
-	#include "pathai.h"
+	#include "PATHAI.H"
 	#include "PathAIDebug.h"
 	#include "Points.h"
 	#include "ai.h"
-	#include "Random.h"
+	#include "random.h"
 	#include "message.h"
-	#include "structure wrap.h"
-	#include "keys.h"
-	#include "gamesettings.h"
+	#include "Structure_Wrap.h"
+	#include "Keys.h"
+	#include "GameSettings.h"
 	#include "Buildings.h"
 #endif
 

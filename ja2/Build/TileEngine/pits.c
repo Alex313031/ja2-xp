@@ -1,22 +1,22 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
-	#include "types.h"
+	#include "Types.h"
 	#include "pits.h"
 	#include "worlddef.h"
 	#include "worldman.h"
-	#include "Simple Render Utils.h"
-	#include "World Items.h"
+	#include "Simple_Render_Utils.h"
+	#include "World_Items.h"
 	#include "SaveLoadMap.h"
-	#include "Exit Grids.h"
-	#include "Sys Globals.h"
+	#include "Exit_Grids.h"
+	#include "Sys_Globals.h"
 	#include "strategicmap.h"
-	#include "Isometric Utils.h"
-	#include "overhead.h"
-	#include "Sound Control.h"
-	#include "animation control.h"
+	#include "Isometric_Utils.h"
+	#include "Overhead.h"
+	#include "Sound_Control.h"
+	#include "Animation_Control.h"
 	#include "strategic.h"
-	#include "Action Items.h"
+	#include "Action_Items.h"
 #endif
 
 //used by editor

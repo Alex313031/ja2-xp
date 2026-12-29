@@ -1,11 +1,11 @@
-#include "BuildDefines.h"
+#include "builddefines.h"
 
 #ifdef JA2EDITOR
 #ifndef __EDITORDEFINES_H
 #define __EDITORDEFINES_H
 
-#include "types.h"
-#include "Button Defines.h"
+#include "Types.h"
+#include "Button_Defines.h"
 
 enum
 {

@@ -1,10 +1,10 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include <string.h>
-	#include "types.h"
-	#include "wcheck.h"
-	#include "debug.h"
+	#include "Types.h"
+	#include "WCheck.h"
+	#include "DEBUG.H"
 	#include "FileMan.h"
 	#include "MemMan.h"
 	#include "structure.h"
@@ -12,12 +12,12 @@
 	#include "worlddef.h"
 	#include "worldman.h"
 
-	#include "interface.h"
+	#include "Interface.h"
 
-	#include "isometric utils.h"
-	#include "font.h"
-	#include "font control.h"
-	#include "los.h"
+	#include "Isometric_Utils.h"
+	#include "Font.h"
+	#include "Font_Control.h"
+	#include "LOS.h"
 
 	#include "lighting.h"
 	#include "Smell.h"
@@ -25,15 +25,15 @@
 	#include "strategicmap.h"
 
 
-	#include "Sys Globals.h"	//for access to gfEditMode flag
+	#include "Sys_Globals.h"	//for access to gfEditMode flag
 
 	//Kris:
 	#ifdef JA2EDITOR
-	#include "Editor Undo.h"	//for access to AddToUndoList( iMapIndex )
+	#include "Editor_Undo.h"	//for access to AddToUndoList( iMapIndex )
 	#endif
 
-	#include "explosion control.h"
-	#include "sound control.h"
+	#include "Explosion_Control.h"
+	#include "Sound_Control.h"
 
 	#include "Buildings.h"
 #endif

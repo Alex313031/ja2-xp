@@ -9,7 +9,7 @@
 //currently disabled.
 
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -19,22 +19,22 @@
 #ifndef PRECOMPILEDHEADERS
 	#include "tiledef.h"
 	#include "sysutil.h"
-	#include "font.h"
-	#include "Font Control.h"
+	#include "Font.h"
+	#include "Font_Control.h"
 	#include "line.h"
-	#include "worlddat.h"
+	#include "WorldDat.h"
 	#include "selectwin.h"
 	#include "popupmenu.h"
 	#include "EditorDefines.h"
-	#include "render dirty.h"
-	#include "debug.h"
+	#include "Render_Dirty.h"
+	#include "DEBUG.H"
 	#include "mousesystem.h"
-	#include "cursors.h"
-	#include "overhead types.h"
+	#include "Cursors.h"
+	#include "Overhead_Types.h"
 	#include "EditorMercs.h"
 	#include "Scheduling.h"
 	#include "english.h"
-	#include "Item Statistics.h"
+	#include "Item_Statistics.h"
 #endif
 
 CurrentPopupMenuInformation gPopup;

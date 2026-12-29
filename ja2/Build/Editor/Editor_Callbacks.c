@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -7,29 +7,29 @@
 #ifdef JA2EDITOR
 
 #ifndef PRECOMPILEDHEADERS
-	#include "types.h"
-	#include "Button System.h"
+	#include "Types.h"
+	#include "Button_System.h"
 	#include "EditorDefines.h"
 
-	#include "Editor Taskbar Utils.h"
+	#include "Editor_Taskbar_Utils.h"
 	#include "renderworld.h"
 	#include "EditorItems.h"
 
-	#include "Editor Callback Prototypes.h"
-	#include "Editor Modes.h"
+	#include "Editor_Callback_Prototypes.h"
+	#include "Editor_Modes.h"
 
 	#include "EditorBuildings.h"
 	#include "EditorMercs.h"
 	#include "editscreen.h"
-	#include "Item Statistics.h"
-	#include "Cursor Modes.h"
+	#include "Item_Statistics.h"
+	#include "Cursor_Modes.h"
 	#include "popupmenu.h"
-	#include "Simple Render Utils.h"
-	#include "Soldier Init List.h"
+	#include "Simple_Render_Utils.h"
+	#include "Soldier_Init_List.h"
 	#include "Overhead.h"
 	#include "Scheduling.h"
 	#include "input.h"
-	#include "Map Information.h"
+	#include "Map_Information.h"
 	#include "EditorMapInfo.h"
 #endif
 

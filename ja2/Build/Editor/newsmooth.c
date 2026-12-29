@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -12,15 +12,15 @@
 	#include "worlddef.h"
 	#include "worldman.h"
 	#include "newsmooth.h"
-	#include "Isometric Utils.h"
+	#include "Isometric_Utils.h"
 	#include "EditorBuildings.h"
 	#include "edit_sys.h"
-	#include "Smoothing Utils.h"
-	#include "Editor Undo.h"
-	#include "Structure Internals.h"
+	#include "Smoothing_Utils.h"
+	#include "Editor_Undo.h"
+	#include "Structure_Internals.h"
 	#include "environment.h"
-	#include "Random.h"
-	#include "Render Fun.h"
+	#include "random.h"
+	#include "Render_Fun.h"
 #endif
 
 

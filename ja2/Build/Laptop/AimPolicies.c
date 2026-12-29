@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
 	#include "AimPolicies.h"
@@ -7,7 +7,7 @@
 	#include "WCheck.h"
 	#include "Utilities.h"
 	#include "WordWrap.h"
-	#include "Encrypted File.h"
+	#include "Encrypted_File.h"
 	#include "Text.h"
 #endif
 

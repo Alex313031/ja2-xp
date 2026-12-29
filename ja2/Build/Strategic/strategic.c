@@ -1,19 +1,19 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Strategic All.h"
+	#include "Strategic_All.h"
 #else
-	#include "Strategic.h"
+	#include "strategic.h"
 	#include "Types.h"
 	#include "Squads.h"
 	#include "jascreens.h"
 	#include "Assignments.h"
-	#include "Interface Control.h"
+	#include "Interface_Control.h"
 	#include "Overhead.h"
-	#include "Music Control.h"
-	#include "Soldier Profile.h"
-	#include "Dialogue Control.h"
+	#include "Music_Control.h"
+	#include "Soldier_Profile.h"
+	#include "Dialogue_Control.h"
 	#include "personnel.h"
-	#include "Tactical Save.h"
-	#include "Isometric Utils.h"
+	#include "Tactical_Save.h"
+	#include "Isometric_Utils.h"
 #endif
 
 StrategicMapElement StrategicMap[MAP_WORLD_X*MAP_WORLD_Y];

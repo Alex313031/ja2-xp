@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
-	#include "phys math.h"
+	#include "phys_math.h"
 	#include <memory.h>
 #endif
 

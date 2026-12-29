@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -10,10 +10,10 @@
 	#include <stdlib.h>
 	#include "worlddef.h"	//for LEVELNODE def
 	#include "worldman.h" //for RemoveXXXX()
-	#include "Isometric Utils.h" //for GridNoOnVisibleWorldTile()
+	#include "Isometric_Utils.h" //for GridNoOnVisibleWorldTile()
 	#include "SmartMethod.h"
-	#include "Smoothing Utils.h"
-	#include "Editor Undo.h"
+	#include "Smoothing_Utils.h"
+	#include "Editor_Undo.h"
 	#include "EditorDefines.h"
 	#include "edit_sys.h"
 	#include "environment.h"

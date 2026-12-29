@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Editor All.h"
+	#include "Editor_All.h"
 #else
 	#include "builddefines.h"
 #endif
@@ -11,14 +11,14 @@
 	#include "worldman.h"
 	#include "smooth.h"
 	#include "input.h"
-	#include "debug.h"
-	#include "Isometric Utils.h"
+	#include "DEBUG.H"
+	#include "Isometric_Utils.h"
 
 	#include "editscreen.h"
-	#include "Editor Undo.h"
-	#include "Render Fun.h"  //for access to gubWorldRoomInfo;
-	#include "Cursor Modes.h"
-	#include "Exit Grids.h"
+	#include "Editor_Undo.h"
+	#include "Render_Fun.h"  //for access to gubWorldRoomInfo;
+	#include "Cursor_Modes.h"
+	#include "Exit_Grids.h"
 #endif
 
 /*

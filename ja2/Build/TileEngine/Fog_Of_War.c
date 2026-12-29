@@ -1,12 +1,12 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
-	#include "types.h"
-	#include "Fog Of War.h"
-	#include "Isometric Utils.h"
+	#include "Types.h"
+	#include "Fog_Of_War.h"
+	#include "Isometric_Utils.h"
 	#include "worldman.h"
-	#include "Simple Render Utils.h"
-	#include "Renderworld.h"
+	#include "Simple_Render_Utils.h"
+	#include "renderworld.h"
 	#include "lighting.h"
 #endif
 

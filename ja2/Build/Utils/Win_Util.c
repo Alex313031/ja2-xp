@@ -4,11 +4,11 @@
 #include <mmsystem.h>
 #include <dsound.h>
 #include "dsutil.h"    
-#include "debug.h"    
+#include "DEBUG.H"    
 
 #include "sgp.h"
 
-#include "Sound Control.h"
+#include "Sound_Control.h"
 
 // THIS MODULE IS TEMPORARY - USED FOR OUR SOUND SYSTEM INTIL IT IS IMPLEMENTED FOR THE SGP
 extern HWND                          ghWindow;

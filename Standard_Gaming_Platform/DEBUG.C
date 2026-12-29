@@ -20,15 +20,15 @@
 
 
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
-	#include "types.h"
+	#include "Types.h"
 	#include <windows.h>
 	#include <ddeml.h>
 	#include <stdio.h>
-	#include "debug.h"
+	#include "DEBUG.H"
 	#include "WCheck.h"
 	#include "TopicIDs.h"
 	#include "TopicOps.h"
@@ -37,7 +37,7 @@
 	//Kris addition
 	#ifdef JA2
 		#include "screenids.h"
-		#include "Sys Globals.h"
+		#include "Sys_Globals.h"
 		#include "jascreens.h"
 		#include "gameloop.h"
 		#include "input.h"
@@ -45,7 +45,7 @@
 
 	// CJC added
 	#ifndef _NO_DEBUG_TXT
-		#include "fileman.h"
+		#include "FileMan.h"
 	#endif
 #endif
 

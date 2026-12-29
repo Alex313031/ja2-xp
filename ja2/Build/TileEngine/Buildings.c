@@ -1,16 +1,16 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include "Types.h"
 	#include "Buildings.h"
-	#include "Isometric Utils.h"
-	#include "Pathai.h"
-	#include "Structure Wrap.h"
-	#include "Random.h"
+	#include "Isometric_Utils.h"
+	#include "PATHAI.H"
+	#include "Structure_Wrap.h"
+	#include "random.h"
 	#include "Overhead.h"
-	#include "Render Fun.h"
-	#include "Strategicmap.h"
-	#include "Sys Globals.h"
+	#include "Render_Fun.h"
+	#include "strategicmap.h"
+	#include "Sys_Globals.h"
 #endif
 
 #define ROOF_LOCATION_CHANCE 8

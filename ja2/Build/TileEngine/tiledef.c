@@ -1,20 +1,20 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include "tiledef.h"
 	#include "worlddef.h"
 	#include <stdio.h>
 	#include <string.h>
-	#include "wcheck.h"
+	#include "WCheck.h"
 	#include "stdlib.h"
 	#include "time.h"
 	#include "video.h"
-	#include "debug.h"
+	#include "DEBUG.H"
 	#include "worldman.h"
 	#include "gameloop.h"
 	#include "edit_sys.h"
-	#include "pathai.h"
-	#include "tile surface.h"
+	#include "PATHAI.H"
+	#include "Tile_Surface.h"
 #endif
 
 //#include "editscreen.h"

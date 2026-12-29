@@ -2,9 +2,9 @@
 #define __SGP_
 
 #include "local.h"
-#include "types.h"
+#include "Types.h"
 #include "timer.h"
-#include "debug.h"
+#include "DEBUG.H"
 
 #if defined( JA2 ) || defined( UTIL )
 #include "video.h"
@@ -14,18 +14,18 @@
 
 #ifndef JA2
 #include "input.h"
-#include "memman.h"
-#include "fileman.h"
-#include "dbman.h"
+#include "MemMan.h"
+#include "FileMan.h"
+#include "DbMan.h"
 #include "soundman.h"
 #include "pcx.h"
 #include "line.h"
 #include "gameloop.h"
-#include "font.h"
+#include "Font.h"
 #include "english.h"
-#include "Mutex Manager.h"
+#include "Mutex_Manager.h"
 #include "vobject.h"
-#include "Random.h"
+#include "random.h"
 #include "shading.h"
 #endif
 

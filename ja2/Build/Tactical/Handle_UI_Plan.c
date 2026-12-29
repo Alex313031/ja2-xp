@@ -1,18 +1,18 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
-	#include "Handle UI Plan.h"
-	#include "overhead.h"
-	#include "Isometric Utils.h"
-	#include "pathai.h"
-	#include "Handle UI.h"
-	#include "points.h"
-	#include "weapons.h"
+	#include "Handle_UI_Plan.h"
+	#include "Overhead.h"
+	#include "Isometric_Utils.h"
+	#include "PATHAI.H"
+	#include "Handle_UI.h"
+	#include "Points.h"
+	#include "Weapons.h"
 	#include "renderworld.h"
-	#include "Animation Control.h"
+	#include "Animation_Control.h"
 	#include "message.h"
-	#include "soldier create.h"
-	#include "interface.h"
+	#include "Soldier_Create.h"
+	#include "Interface.h"
 #endif
 
 UINT8						gubNumUIPlannedMoves			= 0;

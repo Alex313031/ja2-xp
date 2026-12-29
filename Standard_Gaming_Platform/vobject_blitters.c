@@ -1,11 +1,11 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
-	#include "DirectDraw Calls.h"
+	#include "DirectDraw_Calls.h"
 	#include <stdio.h>
-	#include "debug.h"
+	#include "DEBUG.H"
 	#if defined( JA2 ) || defined( UTIL )
 		#include "video.h"													// JA2
 	#else
@@ -15,7 +15,7 @@
 	#include "vobject.h"
 	#include "vobject_private.h"
 	#include "video_private.h"
-	#include "wcheck.h"
+	#include "WCheck.h"
 	#include "vobject.h"
 	#include "vobject_blitters.h"
 	#include "shading.h"

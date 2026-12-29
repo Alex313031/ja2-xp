@@ -1,12 +1,12 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Utils All.h"
-  #include "winfont.h"
+	#include "Utils_All.h"
+  #include "WinFont.h"
 #else
 	#include "WordWrap.h"
 	#include "sgp.h"
-	#include "Render Dirty.h"
-	#include "Font Control.h"
-	#include "Stdio.h"
+	#include "Render_Dirty.h"
+	#include "Font_Control.h"
+	#include "stdio.h"
 #endif
 
 

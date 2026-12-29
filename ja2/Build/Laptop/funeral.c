@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
 	#include "funeral.h"
@@ -8,7 +8,7 @@
 	#include "WordWrap.h"
 	#include "Cursors.h"
 	#include "Text.h"
-	#include "Multi Language Graphic Utils.h"
+	#include "Multi_Language_Graphic_Utils.h"
 #endif
 
 

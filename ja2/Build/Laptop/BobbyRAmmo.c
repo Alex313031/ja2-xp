@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
 	#include "BobbyRAmmo.h"
@@ -9,9 +9,9 @@
 	#include "WCheck.h"
 	#include "WordWrap.h"
 	#include "Cursors.h"
-	#include "interface items.h"
-	#include "Encrypted File.h"
-	#include "text.h"
+	#include "Interface_Items.h"
+	#include "Encrypted_File.h"
+	#include "Text.h"
 #endif
 
 UINT32		guiAmmoBackground;

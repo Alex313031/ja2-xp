@@ -1,19 +1,19 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
 	#include "Types.h"
 	#include "Squads.h"
-	#include "Strategic Pathing.h"
-	#include "Strategicmap.h"
-	#include "Faces.h"
-	#include "Strategic Movement.h"
+	#include "Strategic_Pathing.h"
+	#include "strategicmap.h"
+	#include "faces.h"
+	#include "Strategic_Movement.h"
 	#include "Assignments.h"
-	#include "OverHead.h"
-	#include "RenderWorld.h"
+	#include "Overhead.h"
+	#include "renderworld.h"
 	#include "Interface.h"
 	#include "Vehicles.h"
-	#include "Map Screen Helicopter.h"
-	#include "Soldier Profile.h"
+	#include "Map_Screen_Helicopter.h"
+	#include "Soldier_Profile.h"
 #endif
 
 

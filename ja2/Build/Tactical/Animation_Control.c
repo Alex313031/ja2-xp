@@ -1,20 +1,20 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else	#include <stdio.h>
 	#include <string.h>
-	#include "wcheck.h"
+	#include "WCheck.h"
 	#include "stdlib.h"
-	#include "debug.h"
-	#include "Animation Control.h"
-	#include "Animation Data.h"
+	#include "DEBUG.H"
+	#include "Animation_Control.h"
+	#include "Animation_Data.h"
 	#include "FileMan.h"
-	#include "weapons.h"
+	#include "Weapons.h"
 	#include "message.h"
 	#include "structure.h"
 	#include "worlddef.h"
 	#include "worldman.h"
-	#include "rotting corpses.h"
-	#include "points.h"
+	#include "Rotting_Corpses.h"
+	#include "Points.h"
 #endif
 
 // Defines for Anim inst reading, taken from orig Jagged

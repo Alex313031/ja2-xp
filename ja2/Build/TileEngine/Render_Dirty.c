@@ -1,6 +1,6 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
-  #include "winfont.h"
+	#include "TileEngine_All.h"
+  #include "WinFont.h"
 
 #else
 	#include "math.h"
@@ -10,16 +10,16 @@
 	#include "worlddef.h"
 	#include "renderworld.h"
 	#include "vsurface.h"
-	#include "Render Dirty.h"
+	#include "Render_Dirty.h"
 	#include "sysutil.h"
-	#include "container.h"
-	#include "wcheck.h"
+	#include "Container.h"
+	#include "WCheck.h"
 	#include "video.h"
 	#include "vobject_blitters.h"
 #endif
 
 #ifdef JA2BETAVERSION
-#include "Message.h"
+#include "message.h"
 #endif
 
 #define		DIRTY_QUEUES				200

@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>
@@ -7,20 +7,20 @@
 	#include "sgp.h" 
 	#include "mousesystem.h"
 	#include "vsurface.h"
-	#include "wcheck.h"
+	#include "WCheck.h"
 	#include "input.h"
-	#include "Handle UI.h"
-	#include "cursors.h"
+	#include "Handle_UI.h"
+	#include "Cursors.h"
 	#include "worlddef.h"
 	#include "worldman.h"
-	#include "render dirty.h"
-	#include "Interface Cursors.h"
-	#include "interface.h"
-	#include "Isometric utils.h"
-	#include "cursors.h"
-	#include "sys globals.h"
-	#include "overhead.h"
-	#include "interface items.h"
+	#include "Render_Dirty.h"
+	#include "Interface_Cursors.h"
+	#include "Interface.h"
+	#include "Isometric_Utils.h"
+	#include "Cursors.h"
+	#include "Sys_Globals.h"
+	#include "Overhead.h"
+	#include "Interface_Items.h"
 #endif
 
 #define DISPLAY_AP_INDEX					MOCKFLOOR1

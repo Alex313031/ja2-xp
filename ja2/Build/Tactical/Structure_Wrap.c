@@ -1,18 +1,18 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
 	#include <stdio.h>
-	#include "debug.h"
-	#include "wcheck.h"
+	#include "DEBUG.H"
+	#include "WCheck.h"
 	#include "worlddef.h"
 	#include "worldman.h"
-	#include "structure wrap.h"
-	#include "isometric utils.h"
+	#include "Structure_Wrap.h"
+	#include "Isometric_Utils.h"
 	#include "worldman.h"
-	#include "overhead.h"
+	#include "Overhead.h"
 	#include "renderworld.h"
 	#include "strategicmap.h"
-	#include "rotting corpses.h"
+	#include "Rotting_Corpses.h"
 #endif
 
 extern BOOLEAN DoesSAMExistHere( INT16 sSectorX, INT16 sSectorY, INT16 sSectorZ, INT16 sGridNo );

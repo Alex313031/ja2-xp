@@ -1,15 +1,15 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Strategic All.h"
+	#include "Strategic_All.h"
 #else
-	#include "types.h"
-	#include "strategic town reputation.h"
-	#include "soldier profile type.h"
-	#include "game event hook.h"
-	#include "Soldier Profile.h"
+	#include "Types.h"
+	#include "strategic_town_reputation.h"
+	#include "soldier_profile_type.h"
+	#include "Game_Event_Hook.h"
+	#include "Soldier_Profile.h"
 	#include "Overhead.h"
-	#include "Game Clock.h"
-	#include "strategic town loyalty.h"
-	#include "Debug.h"
+	#include "Game_Clock.h"
+	#include "Strategic_Town_Loyalty.h"
+	#include "DEBUG.H"
 	#include "message.h"
 #endif
 

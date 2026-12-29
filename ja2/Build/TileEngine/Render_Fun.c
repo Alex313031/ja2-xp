@@ -1,26 +1,26 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include "math.h"
 	#include <stdio.h>
 	#include <errno.h>
 
-	#include "Render Fun.h"
+	#include "Render_Fun.h"
 	#include "worlddef.h"
 	#include "input.h"  
 	#include "sysutil.h"
-	#include "debug.h"
-	#include "wcheck.h"
+	#include "DEBUG.H"
+	#include "WCheck.h"
 	#include "worldman.h"
 	#include "jascreens.h"
-	#include "Isometric Utils.h"
-	#include "Timer Control.h"
+	#include "Isometric_Utils.h"
+	#include "Timer_Control.h"
 	#include "renderworld.h"
 	#include "fov.h"
-	#include "Fog Of War.h"
+	#include "Fog_Of_War.h"
 	#include "environment.h"
-	#include "dialogue control.h"
-	#include "Random.h"
+	#include "Dialogue_Control.h"
+	#include "random.h"
 #endif
 
 // Room Information

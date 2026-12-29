@@ -1,12 +1,12 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "JA2 All.h"
+	#include "JA2_All.h"
 #else
 	#include <stdarg.h>
 	#include <stdio.h>
 	#include <wchar.h>
-	#include "types.h"
+	#include "Types.h"
 	#include "screenids.h"
-	#include "Sys Globals.h"
+	#include "Sys_Globals.h"
 	#include "gameloop.h"
 #endif
 

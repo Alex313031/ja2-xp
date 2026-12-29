@@ -1,6 +1,6 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
-	#include "language defines.h"
+	#include "Tactical_All.h"
+	#include "Language_Defines.h"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>
@@ -10,18 +10,18 @@
 	#include "worldman.h"
 	#include "renderworld.h"
 	#include "structure.h"
-	#include "Animation Control.h"
-	#include "points.h"
-	#include "overhead.h"
-	#include "structure wrap.h"
-	#include "tile animation.h"
-	#include "Interactive Tiles.h"
-	#include "handle doors.h"
-	#include "sound control.h"
-	#include "interface.h" 
-	#include "keys.h"
+	#include "Animation_Control.h"
+	#include "Points.h"
+	#include "Overhead.h"
+	#include "Structure_Wrap.h"
+	#include "Tile_Animation.h"
+	#include "Interactive_Tiles.h"
+	#include "Handle_Doors.h"
+	#include "Sound_Control.h"
+	#include "Interface.h" 
+	#include "Keys.h"
 	#include "message.h"
-	#include "text.h"
+	#include "Text.h"
 	#include "random.h"
 #endif
 

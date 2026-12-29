@@ -21,11 +21,11 @@
 
 #include "DEBUG.H"
 #include "FileMan.h"
-#include "smack.h"
+#include "SMACK.H"
 #include "ddraw.h"
-#include "mss.h"
-#include "DirectX Common.h"
-#include "DirectDraw Calls.h"
+#include "Mss.h"
+#include "DirectX_Common.h"
+#include "DirectDraw_Calls.h"
 #include "Cinematics.h"
 #include "soundman.h"
 
@@ -40,7 +40,7 @@
 #include "Intro.h"
 
 
-#include "radmalw.i"
+#include "RADMALW.I"
 
 
 #include <crtdbg.h>

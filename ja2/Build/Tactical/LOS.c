@@ -1,37 +1,37 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
 	#include <stdio.h>
 
 	#include <memory.h>
 	#include <math.h>
-	#include "wcheck.h"
-	#include "Isometric Utils.h"
-	#include "debug.h"
-	#include "los.h"
-	#include "animation control.h"
-	#include "Random.h"
-	#include "soldier control.h"
-	#include "Event Pump.h"
-	#include "overhead.h"
-	#include "weapons.h"
+	#include "WCheck.h"
+	#include "Isometric_Utils.h"
+	#include "DEBUG.H"
+	#include "LOS.h"
+	#include "Animation_Control.h"
+	#include "random.h"
+	#include "Soldier_Control.h"
+	#include "Event_Pump.h"
+	#include "Overhead.h"
+	#include "Weapons.h"
 
 	#include "opplist.h"
-	#include "soldier control.h"
-	#include "bullets.h"
+	#include "Soldier_Control.h"
+	#include "Bullets.h"
 
-	#include "phys math.h"
-	#include "items.h"
-	#include "Soldier Profile.h"
+	#include "phys_math.h"
+	#include "Items.h"
+	#include "Soldier_Profile.h"
 	#include "worldman.h"
-	#include "rotting corpses.h"
+	#include "Rotting_Corpses.h"
 	#include "GameSettings.h"
-	#include "keys.h"
+	#include "Keys.h"
 	#include "message.h"
-	#include "Structure Wrap.h"
-	#include "campaign.h"
+	#include "Structure_Wrap.h"
+	#include "Campaign.h"
 	#include "environment.h"
-	#include "Pathai.h"
+	#include "PATHAI.H"
 #endif
 
 #define		STEPS_FOR_BULLET_MOVE_TRAILS					10

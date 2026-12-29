@@ -1,14 +1,14 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Tactical All.h"
+	#include "Tactical_All.h"
 #else
 	#include "sgp.h"
-	#include "soldier control.h"
-	#include "soldier profile.h"
-	#include "drugs and alcohol.h"
-	#include "items.h"
-	#include "drugs and alcohol.h"
-	#include "morale.h"
-	#include "points.h"
+	#include "Soldier_Control.h"
+	#include "Soldier_Profile.h"
+	#include "Drugs_And_Alcohol.h"
+	#include "Items.h"
+	#include "Drugs_And_Alcohol.h"
+	#include "Morale.h"
+	#include "Points.h"
 	#include "message.h"
 #endif
 

@@ -1,24 +1,24 @@
 
 #ifdef PRECOMPILEDHEADERS
-	#include "Strategic All.h"
+	#include "Strategic_All.h"
 #else
 	#include <stdio.h>
-	#include "types.h"
-	#include "Strategic Movement.h"
-	#include "Queen Command.h"
-	#include "Strategic AI.h"
-	#include "Game Event Hook.h"
+	#include "Types.h"
+	#include "Strategic_Movement.h"
+	#include "Queen_Command.h"
+	#include "Strategic_AI.h"
+	#include "Game_Event_Hook.h"
 	#include "GameSettings.h"
-	#include "Campaign Types.h"
-	#include "Random.h"
-	#include "Strategic Pathing.h"
+	#include "Campaign_Types.h"
+	#include "random.h"
+	#include "Strategic_Pathing.h"
 	#include "message.h"
-	#include "Sound Control.h"
+	#include "Sound_Control.h"
 	#include "strategicmap.h"
-	#include "Game Clock.h"
+	#include "Game_Clock.h"
 	#include "strategic.h"
-	#include "Explosion Control.h"
-	#include "Town Militia.h"
+	#include "Explosion_Control.h"
+	#include "Town_Militia.h"
 #endif
 
 #define SAI_VERSION		29

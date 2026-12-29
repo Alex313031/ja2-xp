@@ -5,32 +5,32 @@
 ***********************************************************************************************/
 
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2 SGP ALL.H"
+	#include "JA2_SGP_ALL.H"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
-	#include "types.h"
+	#include "Types.h"
 	#include <windows.h>
 	#include <stdio.h>
 	#include <memory.h>
-	#include "debug.h"
+	#include "DEBUG.H"
 	#include "input.h"
-	#include "memman.h"
+	#include "MemMan.h"
 	#include "english.h"
 	#include "vobject.h"
 	#include "vobject_blitters.h"
 	#include "soundman.h"
-	#include "Button System.h"
+	#include "Button_System.h"
 	#include "line.h"
 	#include <stdarg.h>
 	#if defined( JA2 ) || defined( UTIL )
 		#include "WordWrap.h"
 		#include "video.h"
-		#include "Button Sound Control.h"
+		#include "Button_Sound_Control.h"
 		#ifdef _JA2_RENDER_DIRTY
-			#include "\JA2\Build\utils\Font Control.h"
-			#include "Render Dirty.h"
-			#include "utilities.h"
+			#include "Font_Control.h"
+			#include "Render_Dirty.h"
+			#include "Utilities.h"
 		#endif
 	#else
 		#include "video2.h"

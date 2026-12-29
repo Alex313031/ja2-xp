@@ -3,7 +3,7 @@
 
 #include "Types.h"
 #include "mapscreen.h"
-#include "Soldier Control.h"
+#include "Soldier_Control.h"
 
 
 // gain pts per real loyalty pt

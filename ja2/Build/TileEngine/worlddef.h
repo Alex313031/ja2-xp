@@ -3,9 +3,9 @@
 
 #include "vobject.h"
 #include "tiledef.h"
-#include "Soldier Control.h"
+#include "Soldier_Control.h"
 #include "structure.h"
-#include "Handle Items.h"
+#include "Handle_Items.h"
 
 #define WORLD_TILE_X		40
 #define WORLD_TILE_Y		20

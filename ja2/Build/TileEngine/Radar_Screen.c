@@ -1,31 +1,31 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "TileEngine All.h"
+	#include "TileEngine_All.h"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>
 	#include <time.h>
 	#include "sgp.h"
-	#include "Radar Screen.h"
+	#include "Radar_Screen.h"
 	#include "line.h"
 	#include "renderworld.h"
-	#include "Isometric Utils.h"
+	#include "Isometric_Utils.h"
 	#include "Interface.h"
-	#include "overhead.h"
-	#include "Soldier Control.h"
+	#include "Overhead.h"
+	#include "Soldier_Control.h"
 	#include "lighting.h"
-	#include "wcheck.h"
+	#include "WCheck.h"
 	#include "sysutil.h"
-	#include "render dirty.h"
-	#include "overhead map.h"
+	#include "Render_Dirty.h"
+	#include "overhead_map.h"
 	#include "Squads.h"
 	#include "mousesystem.h"
 	#include "Text.h"
-	#include "Font Control.h"
+	#include "Font_Control.h"
 	#include "vobject.h"
 	#include "Utilities.h"
-	#include "Interface Control.h"
-	#include "Game Clock.h"
-	#include "Map Screen Interface Map Inventory.h"
+	#include "Interface_Control.h"
+	#include "Game_Clock.h"
+	#include "Map_Screen_Interface_Map_Inventory.h"
 	#include "environment.h"
 #endif
 

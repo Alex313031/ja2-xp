@@ -1,5 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
-	#include "Laptop All.h"
+	#include "Laptop_All.h"
 #else
 	#include "laptop.h"
 	#include "AimFacialIndex.h"
@@ -7,8 +7,8 @@
 	#include "Utilities.h"
 	#include "WCheck.h"
 	#include "stdio.h"
-	#include "Aim.h"
-	#include "Soldier Profile.h"
+	#include "aim.h"
+	#include "Soldier_Profile.h"
 	#include "email.h"
 	#include "Text.h"
 #endif
