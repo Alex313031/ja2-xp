@@ -1,7 +1,7 @@
 # Source list taken from Editor.dsp
 ja2_add_module(editor
     Cursor_Modes.c
-    edit_sys.c
+    Edit_Sys.c
     Editor_Callbacks.c
     Editor_Modes.c
     Editor_Taskbar_Creation.c
@@ -12,16 +12,16 @@ ja2_add_module(editor
     EditorMapInfo.c
     EditorMercs.c
     EditorTerrain.c
-    editscreen.c
+    EditScreen.c
     Item_Statistics.c
     LoadScreen.c
-    messagebox.c
-    newsmooth.c
-    popupmenu.c
+    MessageBox.c
+    NewSmooth.c
+    PopupMenu.c
     Road_Smoothing.c
     Sector_Summary.c
-    selectwin.c
+    SelectWin.c
     SmartMethod.c
-    smooth.c
+    Smooth.c
     Smoothing_Utils.c
 )

@@ -1,9 +1,9 @@
 #ifndef __POPUP_BOX
 #define __POPUP_BOX
 
-#include "sgp.h"
-//#include "local.h"
-#include "vobject_blitters.h"
+#include "SGP.h"
+//#include "Local.h"
+#include "VObject_Blitters.h"
 #include "WCheck.h"
 #include "Render_Dirty.h"
 

@@ -5,9 +5,9 @@
 	#include <stdio.h>
 	#include <wchar.h>
 	#include "Types.h"
-	#include "screenids.h"
+	#include "ScreenIDs.h"
 	#include "Sys_Globals.h"
-	#include "gameloop.h"
+	#include "GameLoop.h"
 #endif
 
 // These were defined in Sys_Globals.h

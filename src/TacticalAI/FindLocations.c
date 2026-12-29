@@ -3,25 +3,25 @@
 #else
 	#include <stdlib.h>
 	#include "Isometric_Utils.h"
-	#include "ai.h"
+	#include "AI.h"
 	#include "AIInternals.h"
 	#include "LOS.h"
 	#include "Weapons.h"
-	#include "opplist.h"
-	#include "PATHAI.H"
+	#include "OppList.h"
+	#include "PathAI.h"
 	#include "Items.h"
 	#include "World_Items.h"
 	#include "Points.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Map_Edgepoints.h"
-	#include "renderworld.h"
+	#include "RenderWorld.h"
 	#include "Render_Fun.h"
 	#include "Boxing.h"
 	#include "Text.h"
 	#include "Structure_Wrap.h"
 	#ifdef _DEBUG
-		#include "renderworld.h"
-		#include "video.h"
+		#include "RenderWorld.h"
+		#include "Video.h"
 	#endif
 #endif
 

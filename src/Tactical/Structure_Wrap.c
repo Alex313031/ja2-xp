@@ -2,16 +2,16 @@
 	#include "Tactical_All.h"
 #else
 	#include <stdio.h>
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "WCheck.h"
-	#include "worlddef.h"
-	#include "worldman.h"
+	#include "WorldDef.h"
+	#include "WorldMan.h"
 	#include "Structure_Wrap.h"
 	#include "Isometric_Utils.h"
-	#include "worldman.h"
+	#include "WorldMan.h"
 	#include "Overhead.h"
-	#include "renderworld.h"
-	#include "strategicmap.h"
+	#include "RenderWorld.h"
+	#include "StrategicMap.h"
 	#include "Rotting_Corpses.h"
 #endif
 

@@ -1,16 +1,16 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Tactical_All.h"
 #else
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Game_Clock.h"
 	#include "Font_Control.h"
 	#include "Render_Dirty.h"
 	#include "Timer_Control.h"
 	#include "Overhead.h"
-	#include "environment.h"
+	#include "Environment.h"
 	#include "Game_Clock.h"
-	#include "message.h"
-	#include "worlddef.h"
+	#include "Message.h"
+	#include "WorldDef.h"
 	#include "Rotting_Corpses.h"
 	#include "Soldier_Create.h"
 	#include "Soldier_Add.h"
@@ -21,13 +21,13 @@
 	#include "Tactical_Turns.h"
 	#include "Points.h"
 	#include "Smell.h"
-	#include "opplist.h"
+	#include "OppList.h"
 	#include "Queen_Command.h"
 	#include "Dialogue_Control.h"
 	#include "SmokeEffects.h"
 	#include "LightEffects.h"
 	#include "Campaign.h"
-	#include "Soldier_macros.h"
+	#include "Soldier_Macros.h"
 #endif
 
 extern void DecayPublicOpplist( INT8 bTeam );

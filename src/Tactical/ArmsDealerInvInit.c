@@ -5,7 +5,7 @@
 	#include "ArmsDealerInvInit.h"
 	#include "Item_Types.h"
 	#include "Arms_Dealer_Init.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 #endif
 
 

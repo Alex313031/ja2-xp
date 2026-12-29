@@ -8,7 +8,7 @@
 	#include "Soldier_Profile.h"
 	#include "Campaign.h"
 	#include "Strategic_Mines.h"
-	#include "email.h"
+	#include "EMail.h"
 	#include "Game_Clock.h"
 #endif
 

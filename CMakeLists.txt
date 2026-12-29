@@ -67,8 +67,6 @@ target_include_directories(ja2_common INTERFACE
 set(JA2_MODULES "" CACHE INTERNAL "")
 function(ja2_add_module name)
     add_library(ja2_${name} OBJECT ${ARGN})
-    # A few original files end in an upper case .C, which would mean C++
-    set_source_files_properties(${ARGN} PROPERTIES LANGUAGE C)
     target_link_libraries(ja2_${name} PUBLIC ja2_common)
     set(JA2_MODULES ${JA2_MODULES} ja2_${name} CACHE INTERNAL "")
 endfunction()

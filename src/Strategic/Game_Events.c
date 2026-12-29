@@ -6,9 +6,9 @@
 	#include "Game_Events.h"
 	#include "Game_Clock.h"
 	#include "MemMan.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "Font_Control.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Text.h"
 #endif
 

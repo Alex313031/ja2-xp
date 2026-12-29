@@ -3,13 +3,13 @@
 #else
 	#include "MercTextBox.h"
 	#include "WCheck.h"
-	#include "renderworld.h"
+	#include "RenderWorld.h"
 	#include "Font_Control.h"
 	#include "Utilities.h"
 	#include "WordWrap.h"
-	#include "vobject_blitters.h"
+	#include "VObject_Blitters.h"
 	#include "Render_Dirty.h"
-	#include "message.h"
+	#include "Message.h"
 #endif
 
 

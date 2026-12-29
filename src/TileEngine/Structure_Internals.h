@@ -3,11 +3,11 @@
 
 // 
 // If you wish to use the structure database functions, include 
-// structure_extern.h, not structure.h! 
+// structure_extern.h, not Structure.h! 
 //
 
 #include "Types.h"
-#include "himage.h"
+#include "HImage.h"
 
 // A few words about the overall structure scheme:
 //

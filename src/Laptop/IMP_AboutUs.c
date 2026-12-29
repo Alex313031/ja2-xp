@@ -6,12 +6,12 @@
 	#include "IMPVideoObjects.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "WordWrap.h"
 	#include "Render_Dirty.h"
 	#include "Encrypted_File.h"
 	#include "Cursors.h"
-	#include "laptop.h"
+	#include "Laptop.h"
 	#include "IMP_Text_System.h"
 #endif
 

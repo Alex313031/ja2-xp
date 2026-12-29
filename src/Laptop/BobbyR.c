@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Laptop_All.h"
 #else
-	#include "laptop.h"
+	#include "Laptop.h"
 	#include "BobbyR.h"
 	#include "BobbyRGuns.h"
 	#include "Utilities.h"
@@ -14,7 +14,7 @@
 	#include "Game_Event_Hook.h"
 	#include "Game_Clock.h"
 	#include "LaptopSave.h"
-	#include "random.h"
+	#include "Random.h"
 	#include "Text.h"
 	#include "Multi_Language_Graphic_Utils.h"
 #endif

@@ -4,12 +4,12 @@
 #include <string.h>
 
 #include "MemMan.h"
-#include "worlddef.h"
+#include "WorldDef.h"
 #include "Soldier_Control.h"
 #include "Soldier_Create.h"
 #include "Vehicles.h"
 #include "Bullets.h"
-#include "physics.h"
+#include "Physics.h"
 #include "Arms_Dealer_Init.h"
 #include "LaptopSave.h"
 #include "Strategic_Movement.h"

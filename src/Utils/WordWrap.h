@@ -2,8 +2,8 @@
 #define	__WORDWRAP_H_
 
 #include "Types.h"
-#include "files.h"
-#include "email.h"
+#include "Files.h"
+#include "EMail.h"
 
 //Flags for DrawTextToScreen()
 

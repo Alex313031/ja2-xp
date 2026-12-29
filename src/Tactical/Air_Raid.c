@@ -2,25 +2,25 @@
 	#include "Tactical_All.h"
 	#include "PreBattle_Interface.h"
 #else
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Air_Raid.h"
 	#include "Game_Event_Hook.h"
 	#include "Game_Clock.h"
 	#include "Auto_Bandage.h"
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 	#include "PreBattle_Interface.h"
-	#include "screenids.h"
-	#include "jascreens.h"
-	#include "random.h"
+	#include "ScreenIDs.h"
+	#include "JAScreens.h"
+	#include "Random.h"
 	#include "Overhead_Types.h"
 	#include "Sound_Control.h"
 	#include "Timer_Control.h"
 	#include "Dialogue_Control.h"
 	#include "Overhead.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Isometric_Utils.h"
-	#include "Soldier_macros.h"
-	#include "worldman.h"
+	#include "Soldier_Macros.h"
+	#include "WorldMan.h"
 	#include "LOS.h"
 	#include "math.h"
 	#include "Explosion_Control.h"
@@ -73,7 +73,7 @@ BOOLEAN				gfAirRaidHasHadTurn = FALSE;
 UINT8					gubBeginTeamTurn = 0;
 BOOLEAN				gfHaveTBBatton = FALSE;
 INT16					gsNotLocatedYet = FALSE;
-extern INT32					giNumFrames;		// defined in video.c
+extern INT32					giNumFrames;		// defined in Video.c
 
 AIR_RAID_DEFINITION	gAirRaidDef;
 

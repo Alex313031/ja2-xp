@@ -3,7 +3,7 @@
 #else
 	#include "Types.h"
 	#include "Campaign_Init.h"
-	#include "random.h"
+	#include "Random.h"
 	#include "Campaign_Types.h"
 	#include "Queen_Command.h"
 	#include "Overhead.h"

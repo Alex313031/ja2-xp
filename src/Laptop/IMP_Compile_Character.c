@@ -1,11 +1,11 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Laptop_All.h"
 #else
-	#include "laptop.h"
+	#include "Laptop.h"
 	#include "CharProfile.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "WordWrap.h"
 	#include "Render_Dirty.h"
 	#include "Encrypted_File.h"
@@ -25,10 +25,10 @@
 	#include "IMP_Compile_Character.h"
 	#include "IMP_Voices.h"
 	#include "IMP_Finish.h"
-	#include "soldier_profile_type.h"
+	#include "Soldier_Profile_Type.h"
 	#include "Soldier_Profile.h"
 	#include "Animation_Data.h"
-	#include "random.h"
+	#include "Random.h"
 #endif
 
 // how many times should a 'die' be rolled for skills of the same type?

@@ -30,7 +30,7 @@
 	#include "MemMan.h"
 	#include "RealFile.h"
 	#include <SDL.h>
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include <stdio.h>
 	#ifdef _DEBUG
 	#endif
@@ -47,7 +47,7 @@
 //**************************************************************************
 
 #ifdef JA2
-#include "mousesystem.h"
+#include "MouseSystem.h"
 #include "MessageBoxScreen.h"
 STR16 gzJA2ScreenNames[] = 
 {

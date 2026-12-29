@@ -6,16 +6,16 @@
 	#include <stdarg.h>
 	#include <time.h>
 	#include <wchar.h>
-	#include "input.h"
+	#include "Input.h"
 	#include "Font.h"
-	#include "english.h"
-	#include "vsurface.h"
-	#include "video.h"
-	#include "DEBUG.H"
+	#include "English.h"
+	#include "VSurface.h"
+	#include "Video.h"
+	#include "Debug.h"
 	#include "Cursors.h"
 	#include "Text_Input.h"
 	#include "Timer_Control.h"
-	#include "vobject_blitters.h"
+	#include "VObject_Blitters.h"
 	#include "Font_Control.h"
 	#include "Sound_Control.h"
 #endif

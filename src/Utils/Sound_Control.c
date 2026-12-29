@@ -3,12 +3,12 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Utils_All.h"
 #else
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Sound_Control.h"
-	#include "soundman.h"
+	#include "SoundMan.h"
 	#include "Overhead.h"
 	#include "Isometric_Utils.h"
-	#include "renderworld.h"
+	#include "RenderWorld.h"
 #endif
 
 #define		SOUND_FAR_VOLUME_MOD		25

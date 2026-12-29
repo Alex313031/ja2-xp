@@ -1,20 +1,20 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Editor_All.h"
 #else
-	#include "builddefines.h"
+	#include "BuildDefines.h"
 #endif
 
 #ifdef JA2EDITOR
 
 #ifndef PRECOMPILEDHEADERS
-	#include "worlddef.h"
-	#include "worldman.h"
-	#include "smooth.h"
-	#include "input.h"
-	#include "DEBUG.H"
+	#include "WorldDef.h"
+	#include "WorldMan.h"
+	#include "Smooth.h"
+	#include "Input.h"
+	#include "Debug.h"
 	#include "Isometric_Utils.h"
 
-	#include "editscreen.h"
+	#include "EditScreen.h"
 	#include "Editor_Undo.h"
 	#include "Render_Fun.h"  //for access to gubWorldRoomInfo;
 	#include "Cursor_Modes.h"

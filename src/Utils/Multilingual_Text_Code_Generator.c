@@ -32,7 +32,7 @@ CREATED:	Feb 16, 1999
 #include <stdio.h>
 #include "Types.h"
 #include "Language_Defines.h"
-#include "DEBUG.H"
+#include "Debug.h"
 #include "FileMan.h"
 #include "RealFile.h"
 

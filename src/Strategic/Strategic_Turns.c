@@ -1,16 +1,16 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Strategic_All.h"
 #else
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Game_Clock.h"
 	#include "Font_Control.h"
 	#include "Render_Dirty.h"
 	#include "Timer_Control.h"
 	#include "Overhead.h"
-	#include "environment.h"
+	#include "Environment.h"
 	#include "Game_Clock.h"
-	#include "message.h"
-	#include "worlddef.h"
+	#include "Message.h"
+	#include "WorldDef.h"
 	#include "Rotting_Corpses.h"
 	#include "Soldier_Create.h"
 	#include "Soldier_Add.h"
@@ -20,7 +20,7 @@
 	#include "Animation_Control.h"
 	#include "Tactical_Turns.h"
 	#include "Strategic_Turns.h"
-	#include "rt_time_defines.h"
+	#include "RT_Time_Defines.h"
 	#include "Assignments.h"
 #endif
 

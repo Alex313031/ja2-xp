@@ -4,7 +4,7 @@
 	#include "Player_Command.h"
 	#include "Queen_Command.h"
 	#include "Campaign_Types.h"
-	#include "strategic.h"
+	#include "Strategic.h"
 	#include "Strategic_Town_Loyalty.h"
 	#include "Strategic_Mines.h"
 	#include "Text.h"
@@ -12,7 +12,7 @@
 	#include "Quests.h"
 	#include "Morale.h"
 	#include "Overhead.h"
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 	#include "Map_Screen_Helicopter.h"
 	#include "Game_Clock.h"
 #endif

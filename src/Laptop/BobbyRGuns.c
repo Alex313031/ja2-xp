@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Laptop_All.h"
 #else
-	#include "laptop.h"
+	#include "Laptop.h"
 	#include "BobbyRGuns.h"
 	#include "BobbyR.h"
 	#include "Utilities.h"
@@ -13,8 +13,8 @@
 	#include "Text.h"
 	#include "Store_Inventory.h"
 	#include "LaptopSave.h"
-	#include "finances.h"
-	#include "AimMembers.h"
+	#include "Finances.h"
+	#include "AIMMembers.h"
 	#include "Overhead.h"
 	#include "Text.h"
 	#include "Weapons.h"

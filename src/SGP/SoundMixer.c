@@ -9,7 +9,7 @@
 #include <SDL.h>
 
 #include "SoundMixer.h"
-#include "DEBUG.H"
+#include "Debug.h"
 #include "MemMan.h"
 
 #define		MIXER_RATE						44100

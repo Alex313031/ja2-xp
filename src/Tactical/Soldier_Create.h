@@ -3,7 +3,7 @@
 
 #include "Animation_Cache.h"
 #include "Timer_Control.h"
-#include "vobject.h"
+#include "VObject.h"
 #include "Overhead_Types.h"
 #include "Item_Types.h"
 #include "Soldier_Control.h"

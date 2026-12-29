@@ -3,10 +3,10 @@
 
 
 #include "World_Items.h"
-#include "worlddef.h"
+#include "WorldDef.h"
 #include "Rotting_Corpses.h"
 
-#include "soldier_profile_type.h"
+#include "Soldier_Profile_Type.h"
 
 
 #define		MAPS_DIR		"Temp\\"	

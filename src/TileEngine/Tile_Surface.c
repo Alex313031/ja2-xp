@@ -1,18 +1,18 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "TileEngine_All.h"
 #else
-	#include "worlddef.h"
+	#include "WorldDef.h"
 	#include "WorldDat.h"
 	#include <stdio.h>
 	#include <string.h>
 	#include "WCheck.h"
 	#include "stdlib.h"
 	#include "time.h"
-	#include "video.h"
-	#include "DEBUG.H"
-	#include "smooth.h"
-	#include "worldman.h"
-	#include "mousesystem.h"
+	#include "Video.h"
+	#include "Debug.h"
+	#include "Smooth.h"
+	#include "WorldMan.h"
+	#include "MouseSystem.h"
 	#include "Sys_Globals.h"
 	#include "TileDat.h"
 	#include "FileMan.h"

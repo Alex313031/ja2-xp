@@ -5,26 +5,26 @@
 ***********************************************************************************************/
 
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2_SGP_ALL.H"
+	#include "JA2_SGP_All.h"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
 	#include "Types.h"
 	#include <stdio.h>
 	#include <string.h>
-	#include "DEBUG.H"
-	#include "input.h"
+	#include "Debug.h"
+	#include "Input.h"
 	#include "MemMan.h"
-	#include "english.h"
-	#include "vobject.h"
-	#include "vobject_blitters.h"
-	#include "soundman.h"
+	#include "English.h"
+	#include "VObject.h"
+	#include "VObject_Blitters.h"
+	#include "SoundMan.h"
 	#include "Button_System.h"
-	#include "line.h"
+	#include "Line.h"
 	#include <stdarg.h>
 	#if defined( JA2 ) || defined( UTIL )
 		#include "WordWrap.h"
-		#include "video.h"
+		#include "Video.h"
 		#include "Button_Sound_Control.h"
 		#ifdef _JA2_RENDER_DIRTY
 			#include "Font_Control.h"
@@ -44,7 +44,7 @@
 	#define		MSYS_STARTING_CURSORVAL		MSYS_NO_CURSOR
 	// The following should be moved from here
 	#define GETPIXELDEPTH( )	( gbPixelDepth )		// From "utilities.h" in JA2
-	#define		COLOR_RED						162							// From "lighting.h" in JA2
+	#define		COLOR_RED						162							// From "Lighting.h" in JA2
 	#define		COLOR_BLUE					203
 	#define		COLOR_YELLOW				144
 	#define		COLOR_GREEN					184

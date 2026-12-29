@@ -3,10 +3,10 @@
 #else
 	#include "Map_Screen_Interface_Map_Inventory.h"
 	#include "Render_Dirty.h"
-	#include "vobject.h"
+	#include "VObject.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
-	#include "sysutil.h"
+	#include "SysUtil.h"
 	#include "Map_Screen_Interface_Border.h"
 	#include "Map_Screen_Interface.h"
 	#include "Map_Screen_Interface_Map.h"
@@ -16,12 +16,12 @@
 	#include "Interface_Utils.h"
 	#include "Text.h"
 	#include "Font_Control.h"
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 	#include "World_Items.h"
 	#include "Tactical_Save.h"
 	#include "Soldier_Control.h"
 	#include "Overhead.h"
-	#include "english.h"
+	#include "English.h"
 	#include "Multi_Language_Graphic_Utils.h"
 #endif
 

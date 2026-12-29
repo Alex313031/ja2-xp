@@ -17,7 +17,7 @@ ja2_add_module(strategic
     Map_Screen_Interface_Map.c
     Map_Screen_Interface_Map_Inventory.c
     Map_Screen_Interface_TownMine_Info.c
-    mapscreen.c
+    MapScreen.c
     Meanwhile.c
     Merc_Contract.c
     Player_Command.c
@@ -27,7 +27,7 @@ ja2_add_module(strategic
     Quests.c
     QuestText.c
     Scheduling.c
-    strategic.c
+    Strategic.c
     Strategic_AI.c
     Strategic_Event_Handler.c
     Strategic_Merc_Handler.c
@@ -37,8 +37,8 @@ ja2_add_module(strategic
     Strategic_Pathing.c
     Strategic_Status.c
     Strategic_Town_Loyalty.c
-    strategic_town_reputation.c
+    Strategic_Town_Reputation.c
     Strategic_Turns.c
-    strategicmap.c
+    StrategicMap.c
     Town_Militia.c
 )

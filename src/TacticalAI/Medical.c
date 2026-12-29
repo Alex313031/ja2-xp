@@ -5,13 +5,13 @@
 	#include "WCheck.h"
 	#include "Soldier_Control.h"
 	#include "Soldier_Functions.h"
-	#include "ai.h"
+	#include "AI.h"
 	#include "AIInternals.h"
 	#include "Animation_Control.h"
-	#include "PATHAI.H"
+	#include "PathAI.h"
 	#include "Overhead.h"
 	#include "Items.h"
-	#include "message.h"
+	#include "Message.h"
 #endif
 
 extern BOOLEAN gfAutoBandageFailed;

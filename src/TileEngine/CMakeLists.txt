@@ -2,37 +2,37 @@
 ja2_add_module(tileengine
     Ambient_Control.c
     Buildings.c
-    environment.c
+    Environment.c
     Exit_Grids.c
     Explosion_Control.c
     Fog_Of_War.c
     Interactive_Tiles.c
     Isometric_Utils.c
     LightEffects.c
-    lighting.c
+    Lighting.c
     Map_Edgepoints.c
-    overhead_map.c
-    phys_math.c
-    physics.c
-    pits.c
+    Overhead_Map.c
+    Phys_Math.c
+    Physics.c
+    Pits.c
     Radar_Screen.c
     Render_Dirty.c
     Render_Fun.c
-    renderworld.c
+    RenderWorld.c
     SaveLoadMap.c
     Shade_Table_Util.c
     Simple_Render_Utils.c
     Smell.c
     SmokeEffects.c
-    structure.c
-    sysutil.c
+    Structure.c
+    SysUtil.c
     Tactical_Placement_GUI.c
     Tile_Animation.c
     Tile_Cache.c
     Tile_Surface.c
     TileDat.c
-    tiledef.c
+    TileDef.c
     WorldDat.c
-    worlddef.c
-    worldman.c
+    WorldDef.c
+    WorldMan.c
 )

@@ -8,8 +8,8 @@
 	#include	"Cursors.h"
 	#include	"WCheck.h"
 	#include	"Slider.h"
-	#include	"sysutil.h"
-	#include	"line.h"
+	#include	"SysUtil.h"
+	#include	"Line.h"
 #endif
 
 

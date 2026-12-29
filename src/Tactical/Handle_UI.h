@@ -1,7 +1,7 @@
 #ifndef _HANDLE_UI_
 #define _HANDLE_UI_
 
-#include "input.h"
+#include "Input.h"
 #include "Soldier_Control.h"
 
 // DEFINES

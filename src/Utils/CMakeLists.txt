@@ -5,8 +5,8 @@ ja2_add_module(utils
     _FrenchText.c
     _GermanText.c
     _ItalianText.c
-    _Ja25EnglishText.c
-    _Ja25GermanText.c
+    _JA25EnglishText.c
+    _JA25GermanText.c
     _PolishText.c
     _RussianText.c
     Animated_ProgressBar.c
@@ -19,7 +19,7 @@ ja2_add_module(utils
     Font_Control.c
     MapUtility.c
     MercTextBox.c
-    message.c
+    Message.c
     Multi_Language_Graphic_Utils.c
     Multilingual_Text_Code_Generator.c
     Music_Control.c

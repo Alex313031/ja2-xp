@@ -8,17 +8,17 @@
 	#include "IMPVideoObjects.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "WordWrap.h"
 	#include "Render_Dirty.h"
 	#include "Encrypted_File.h"
 	#include "Cursors.h"
-	#include "laptop.h"
+	#include "Laptop.h"
 	#include "IMP_Compile_Character.h"
-	#include "soldier_profile_type.h"
+	#include "Soldier_Profile_Type.h"
 	#include "IMP_Text_System.h"
-	#include "input.h"
-	#include "english.h"
+	#include "Input.h"
+	#include "English.h"
 #endif
 
 extern struct POINT;

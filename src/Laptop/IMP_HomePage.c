@@ -6,18 +6,18 @@
 	#include "IMPVideoObjects.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "WordWrap.h"
 	#include "Render_Dirty.h"
 	#include "Encrypted_File.h"
 	#include "Cursors.h"
-	#include "laptop.h"
+	#include "Laptop.h"
 	#include "IMP_Text_System.h"
 	#include "Timer_Control.h"
 	#include "Text_Input.h"
 	#include "LaptopSave.h"
-	#include "line.h"
-	#include "english.h"
+	#include "Line.h"
+	#include "English.h"
 #endif
 
 void GetPlayerKeyBoardInputForIMPHomePage( void );

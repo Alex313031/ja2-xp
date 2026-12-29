@@ -4,7 +4,7 @@
 	#include <stdio.h>
 	#include <stdarg.h>
 	#include <time.h>
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Container.h"
 	#include "WCheck.h"
 	#include "Event_Manager.h"

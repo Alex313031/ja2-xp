@@ -2,7 +2,7 @@
 #define __AMBIENT_CONTROL
 
 
-#include "sgp.h"
+#include "SGP.h"
 #include "Ambient_Types.h"
 
 BOOLEAN LoadAmbientControlFile( UINT8 ubAmbientID );

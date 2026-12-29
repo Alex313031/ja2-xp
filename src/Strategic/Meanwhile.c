@@ -1,14 +1,14 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Strategic_All.h"
 #else
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Meanwhile.h"
 	#include "PreBattle_Interface.h"
 	#include "MessageBoxScreen.h"
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 	#include "Fade_Screen.h"
-	#include "screenids.h"
-	#include "jascreens.h"
+	#include "ScreenIDs.h"
+	#include "JAScreens.h"
 	#include "NPC.h"
 	#include "Game_Event_Hook.h"
 	#include "Game_Clock.h"
@@ -16,10 +16,10 @@
 	#include "Soldier_Profile.h"
 	#include "Overhead.h"
 	#include "Dialogue_Control.h"
-	#include "gameloop.h"
+	#include "GameLoop.h"
 	#include "NPC.h"
 	#include "Assignments.h"
-	#include "strategic.h"
+	#include "Strategic.h"
 	#include "Text.h"
 #endif
 

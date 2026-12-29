@@ -1,17 +1,17 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "AI_All.h"
 #else
-	#include "ai.h"
+	#include "AI.h"
 	#include "AIInternals.h"
 	#include "Isometric_Utils.h"
 	#include "Overhead.h"
-	#include "worldman.h"
-	#include "PATHAI.H"
+	#include "WorldMan.h"
+	#include "PathAI.h"
 	#include "Points.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Smell.h"
-	#include "mapscreen.h"
-	#include "strategic.h"
+	#include "MapScreen.h"
+	#include "Strategic.h"
 	#include "Strategic_Pathing.h"
 	#include "Soldier_Control.h"
 #endif

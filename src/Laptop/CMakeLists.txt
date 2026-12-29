@@ -1,13 +1,13 @@
 # Source list taken from Laptop.dsp
 ja2_add_module(laptop
-    aim.c
-    AimArchives.c
-    AimFacialIndex.c
-    AimHistory.c
-    AimLinks.c
-    AimMembers.c
-    AimPolicies.c
-    AimSort.c
+    AIM.c
+    AIMArchives.c
+    AIMFacialIndex.c
+    AIMHistory.c
+    AIMLinks.c
+    AIMMembers.c
+    AIMPolicies.c
+    AIMSort.c
     BobbyR.c
     BobbyRAmmo.c
     BobbyRArmour.c
@@ -18,15 +18,15 @@ ja2_add_module(laptop
     BobbyRUsed.c
     BrokenLink.c
     CharProfile.c
-    email.c
-    files.c
-    finances.c
-    florist.c
-    florist_Cards.c
-    florist_Gallery.c
-    florist_Order_Form.c
-    funeral.c
-    history.c
+    EMail.c
+    Files.c
+    Finances.c
+    Florist.c
+    Florist_Cards.c
+    Florist_Gallery.c
+    Florist_Order_Form.c
+    Funeral.c
+    History.c
     IMP_AboutUs.c
     IMP_Attribute_Entrance.c
     IMP_Attribute_Finish.c
@@ -44,16 +44,16 @@ ja2_add_module(laptop
     IMP_Text_System.c
     IMP_Voices.c
     IMPVideoObjects.c
-    insurance.c
-    insurance_Comments.c
-    insurance_Contract.c
-    insurance_Info.c
-    laptop.c
-    mercs.c
-    mercs_Account.c
-    mercs_Files.c
-    mercs_No_Account.c
-    personnel.c
-    sirtech.c
+    Insurance.c
+    Insurance_Comments.c
+    Insurance_Contract.c
+    Insurance_Info.c
+    Laptop.c
+    Mercs.c
+    Mercs_Account.c
+    Mercs_Files.c
+    Mercs_No_Account.c
+    Personnel.c
+    SirTech.c
     Store_Inventory.c
 )

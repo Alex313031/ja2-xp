@@ -2,18 +2,18 @@
 	#include "JA2_All.h"
 	#include "HelpScreen.h"
 	#include "HelpScreenText.h"
-	#include	"line.h"
+	#include	"Line.h"
 #else
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Sys_Globals.h"
-	#include "sysutil.h"
-	#include "vobject_blitters.h"
+	#include "SysUtil.h"
+	#include "VObject_Blitters.h"
 	#include "WCheck.h"
 	#include "Cursors.h"
 	#include "Font_Control.h"
 	#include "Cursor_Control.h"
 	#include "Render_Dirty.h"
-	#include "gamescreen.h"
+	#include "GameScreen.h"
 	#include	"Text.h"
 	#include	"Utilities.h"
 	#include	"WordWrap.h"
@@ -22,7 +22,7 @@
 	#include "Multi_Language_Graphic_Utils.h"
 	#include "HelpScreen.h"
 	#include "HelpScreenText.h"
-	#include "line.h"
+	#include "Line.h"
 #endif
 
 

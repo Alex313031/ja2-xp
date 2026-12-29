@@ -1,14 +1,14 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "TileEngine_All.h"
 #else
-	#include "worlddef.h"
-	#include "random.h"
+	#include "WorldDef.h"
+	#include "Random.h"
 	#include "Smell.h"
-	#include "worldman.h"
-	#include "renderworld.h"
+	#include "WorldMan.h"
+	#include "RenderWorld.h"
 	#include "SaveLoadMap.h"
 	#include "GameSettings.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Isometric_Utils.h"
 #endif
 

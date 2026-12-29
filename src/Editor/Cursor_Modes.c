@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Editor_All.h"
 #else
-	#include "builddefines.h"
+	#include "BuildDefines.h"
 #endif
 
 #ifdef JA2EDITOR
@@ -9,15 +9,15 @@
 #ifndef PRECOMPILEDHEADERS
 	#include "Types.h"
 	#include "Cursor_Modes.h"
-	#include "renderworld.h"
-	#include "random.h"
-	#include "worldman.h"
+	#include "RenderWorld.h"
+	#include "Random.h"
+	#include "WorldMan.h"
 	#include "Interface.h"
 	#include "Isometric_Utils.h"
-	#include "editscreen.h"
+	#include "EditScreen.h"
 	#include "EditorDefines.h"
-	#include "input.h"
-	#include "english.h"
+	#include "Input.h"
+	#include "English.h"
 	#include "Editor_Taskbar_Utils.h"
 	#include "Overhead.h"
 	#include "EditorMercs.h"

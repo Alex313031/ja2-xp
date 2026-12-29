@@ -17,19 +17,19 @@
 #include <stdlib.h>
 #include <stdlib.h>
 
-#include "DEBUG.H"
+#include "Debug.h"
 #include "FileMan.h"
 #include "DirectDraw_Calls.h"
 #include "Cinematics.h"
-#include "soundman.h"
+#include "SoundMan.h"
 
 #ifdef JA2
-	#include "video.h"
+	#include "Video.h"
 #else
 	#include "video2.h"
 #endif
 
-#include "vsurface_private.h"
+#include "VSurface_Private.h"
 #include "MemMan.h"
 
 #include "Intro.h"

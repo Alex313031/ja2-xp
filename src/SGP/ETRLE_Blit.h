@@ -2,7 +2,7 @@
 #define __ETRLE_BLIT_H
 
 // Shared inner part of all blitters for ETRLE compressed images. It replaces the inline assembler of the
-// original blitters. For internal use by the blitters only (vobject_blitters.c, renderworld.c).
+// original blitters. For internal use by the blitters only (VObject_Blitters.c, RenderWorld.c).
 //
 // ETRLE data is a list of runs for every line of an image. The first byte of a run is its length in pixels.
 // If bit 7 is set, the run is transparent and has no more data, otherwise the palette index of every pixel
@@ -13,7 +13,7 @@
 // compiler can build one loop without any function calls for each blitter.
 
 #include "Types.h"
-#include "vobject.h"
+#include "VObject.h"
 
 #if defined( __GNUC__ )
 	#define BLIT_INLINE static inline __attribute__(( always_inline ))

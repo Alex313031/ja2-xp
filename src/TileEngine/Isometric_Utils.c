@@ -2,21 +2,21 @@
 	#include "TileEngine_All.h"
 #else
 	#include <stdio.h>
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "WCheck.h"
-	#include "mousesystem.h"
-	#include "jascreens.h"
-	#include "worlddef.h"
-	#include "renderworld.h"
+	#include "MouseSystem.h"
+	#include "JAScreens.h"
+	#include "WorldDef.h"
+	#include "RenderWorld.h"
 	#include "Isometric_Utils.h"
 	#include "Interface.h"
 	#include "math.h"
-	#include "worldman.h"
+	#include "WorldMan.h"
 	#include "Structure_Wrap.h"
 	#include "Sys_Globals.h"
 	#include "Overhead.h"
-	#include "random.h"
-	#include "PATHAI.H"
+	#include "Random.h"
+	#include "PathAI.h"
 #endif
 
 

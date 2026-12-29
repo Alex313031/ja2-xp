@@ -3,9 +3,9 @@
 #else
 	#include "Types.h"
 	#include <stdio.h>
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "time.h"
-	#include "vobject.h"
+	#include "VObject.h"
 	#include "FileMan.h"
 	#include "Utilities.h"
 	#include "Font_Control.h"

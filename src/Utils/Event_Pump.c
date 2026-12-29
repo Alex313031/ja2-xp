@@ -4,17 +4,17 @@
 	#include <stdio.h>
 	#include <stdarg.h>
 	#include <time.h>
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Container.h"
 	#include "WCheck.h"
 	#include "Event_Pump.h"
-	#include "timer.h"
+	#include "Timer.h"
 	#include "Soldier_Control.h"
 	#include "Sound_Control.h"
 	#include "Overhead.h"
 	#include "Weapons.h"
 	#include "Animation_Control.h"
-	#include "opplist.h"
+	#include "OppList.h"
 #endif
 
 #ifdef NETWORKED

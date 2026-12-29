@@ -15,7 +15,7 @@
 	#include	"Overhead.h"
 	#include	"GameVersion.h"
 	#include	"LibraryDataBase.h"
-	#include	"DEBUG.H"
+	#include	"Debug.h"
 	#include	"Language_Defines.h"
 	#include "HelpScreen.h"
 #endif

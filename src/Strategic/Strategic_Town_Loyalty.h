@@ -2,7 +2,7 @@
 #define __STRATEGIC_TOWN_LOYALTY_H
 
 #include "Types.h"
-#include "mapscreen.h"
+#include "MapScreen.h"
 #include "Soldier_Control.h"
 
 

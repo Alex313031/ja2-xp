@@ -6,19 +6,19 @@
 	#include <stdio.h>
 	#include <errno.h>
 
-	#include "worlddef.h"
-	#include "renderworld.h"
-	#include "vsurface.h"
+	#include "WorldDef.h"
+	#include "RenderWorld.h"
+	#include "VSurface.h"
 	#include "Render_Dirty.h"
-	#include "sysutil.h"
+	#include "SysUtil.h"
 	#include "Container.h"
 	#include "WCheck.h"
-	#include "video.h"
-	#include "vobject_blitters.h"
+	#include "Video.h"
+	#include "VObject_Blitters.h"
 #endif
 
 #ifdef JA2BETAVERSION
-#include "message.h"
+#include "Message.h"
 #endif
 
 #define		DIRTY_QUEUES				200

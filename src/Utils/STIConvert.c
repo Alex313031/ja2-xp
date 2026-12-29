@@ -5,12 +5,12 @@
 	#include <stdlib.h>
 	#include <string.h>
 	#include "Types.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "FileMan.h"
-	#include "imgfmt.h"
-	#include "himage.h"
-	#include "pcx.h"
-	#include "impTGA.h"
+	#include "ImgFmt.h"
+	#include "HImage.h"
+	#include "PCX.h"
+	#include "ImpTGA.h"
 	#include "WCheck.h"
 #endif
 

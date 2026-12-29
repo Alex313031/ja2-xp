@@ -1,5 +1,5 @@
 #include "DirectDraw_Calls.h"
-#include "DEBUG.H"
+#include "Debug.h"
 #include "MemMan.h"
 
 #include <string.h>

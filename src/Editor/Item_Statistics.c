@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Editor_All.h"
 #else
-	#include "builddefines.h"
+	#include "BuildDefines.h"
 #endif
 
 #ifdef JA2EDITOR
@@ -10,7 +10,7 @@
 	#include <string.h>
 	#include <stdio.h>
 	#include "Types.h"
-	#include "mousesystem.h"
+	#include "MouseSystem.h"
 	#include "Button_System.h"
 	#include "Font_Control.h"
 	#include "EditorDefines.h"
@@ -21,16 +21,16 @@
 	#include "Text_Input.h"
 	#include "Action_Items.h"
 	#include "Item_Types.h"
-	#include "video.h"
+	#include "Video.h"
 	#include "Simple_Render_Utils.h"
 	#include "Weapons.h"
 	#include "Items.h"
-	#include "editscreen.h"
-	#include "random.h"
+	#include "EditScreen.h"
+	#include "Random.h"
 	#include "Handle_Items.h"
 	#include "World_Items.h"
-	#include "popupmenu.h"
-	#include "pits.h"
+	#include "PopupMenu.h"
+	#include "Pits.h"
 #endif
 
 INT32 giBothCheckboxButton = -1;

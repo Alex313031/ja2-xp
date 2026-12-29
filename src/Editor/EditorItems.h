@@ -1,4 +1,4 @@
-#include "builddefines.h"
+#include "BuildDefines.h"
 
 #ifdef JA2EDITOR
 #ifndef __EDITORITEMS_H

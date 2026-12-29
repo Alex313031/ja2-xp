@@ -5,11 +5,11 @@
 	#include <stdio.h>
 	#include <stdarg.h>
 	#include <time.h>
-	#include "sgp.h"
-	#include "worlddef.h"
-	#include "worldman.h"
-	#include "renderworld.h"
-	#include "structure.h"
+	#include "SGP.h"
+	#include "WorldDef.h"
+	#include "WorldMan.h"
+	#include "RenderWorld.h"
+	#include "Structure.h"
 	#include "Animation_Control.h"
 	#include "Points.h"
 	#include "Overhead.h"
@@ -20,9 +20,9 @@
 	#include "Sound_Control.h"
 	#include "Interface.h" 
 	#include "Keys.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Text.h"
-	#include "random.h"
+	#include "Random.h"
 #endif
 
 BOOLEAN gfSetPerceivedDoorState = FALSE;

@@ -3,24 +3,24 @@
 #else
 	#include "Font.h"
 	#include "Font_Control.h"
-	#include "mapscreen.h"
+	#include "MapScreen.h"
 	#include "Map_Screen_Interface.h"
 	#include "Map_Screen_Interface_Map.h"
 	#include "Map_Screen_Interface_Border.h"
 	#include "Overhead.h"
 	#include "Render_Dirty.h"
-	#include "sysutil.h"
-	#include "strategic.h"
-	#include "strategicmap.h"
+	#include "SysUtil.h"
+	#include "Strategic.h"
+	#include "StrategicMap.h"
 	#include "Strategic_Pathing.h"
 	#include "Text.h"
-	#include "vsurface.h"
-	#include "video.h"
-	#include "vobject_blitters.h"
+	#include "VSurface.h"
+	#include "Video.h"
+	#include "VObject_Blitters.h"
 	#include "WCheck.h"
 	#include "Assignments.h"
 	#include "Squads.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Soldier_Profile.h"
 	#include "Player_Command.h"
 	#include "Strategic_Movement.h"
@@ -31,9 +31,9 @@
 	#include "Vehicles.h"
 	#include "Map_Screen_Helicopter.h"
 	#include "Game_Clock.h"
-	#include "finances.h"
-	#include "line.h"
-	#include "english.h"
+	#include "Finances.h"
+	#include "Line.h"
+	#include "English.h"
 	#include "PreBattle_Interface.h"
 	#include "Utilities.h"
 	#include "Town_Militia.h"
@@ -415,7 +415,7 @@ INT16 gpSamSectorY[] = { SAM_1_Y, SAM_2_Y, SAM_3_Y, SAM_4_Y };
 // map region
 SGPRect MapScreenRect={	(MAP_VIEW_START_X+MAP_GRID_X - 2),	( MAP_VIEW_START_Y+MAP_GRID_Y - 1), MAP_VIEW_START_X + MAP_VIEW_WIDTH - 1 + MAP_GRID_X , MAP_VIEW_START_Y+MAP_VIEW_HEIGHT-10+MAP_GRID_Y};
 
-extern SGPRect gOldClipRect;		// defined in renderworld.c
+extern SGPRect gOldClipRect;		// defined in RenderWorld.c
 
 // screen region
 SGPRect FullScreenRect={ 0, 0, 640, 480 };

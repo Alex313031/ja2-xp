@@ -3,7 +3,7 @@
 #else
 	#include "Encrypted_File.h"
 	#include "FileMan.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 #endif
 
 #include "Language_Defines.h"

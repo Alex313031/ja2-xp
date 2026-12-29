@@ -5,7 +5,7 @@
 
 //*********************************************************************************
 // Small software mixer on top of SDL audio. It takes the place of the Miles Sound
-// System below the Sound Manager (soundman.c) and the video player (Cinematics.c).
+// System below the Sound Manager (SoundMan.c) and the video player (Cinematics.c).
 //
 // Value ranges are the ones Miles used:
 //	volume	0 - 127

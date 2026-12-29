@@ -4,13 +4,13 @@
 	#include "IMPVideoObjects.h"
 	#include "Utilities.h"
 	#include "WCheck.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "WordWrap.h"
 	#include "Render_Dirty.h"
 	#include "Encrypted_File.h"
 	#include "Cursors.h"
 	#include "IMP_HomePage.h"
-	#include "laptop.h"
+	#include "Laptop.h"
 #endif
 
 // globals 

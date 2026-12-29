@@ -5,29 +5,29 @@ ja2_add_module(sgp
     Compat.c
     Container.c
     Cursor_Control.c
-    DEBUG.C
+    Debug.c
     DirectDraw_Calls.c
     English.c
     FileMan.c
     RealFile.c
     Font.c
-    himage.c
-    impTGA.c
-    input.c
+    HImage.c
+    ImpTGA.c
+    Input.c
     LibraryDataBase.c
-    line.c
+    Line.c
     MemMan.c
-    mousesystem.c
-    PCX.C
+    MouseSystem.c
+    PCX.c
     Random.c
-    sgp.c
-    shading.c
-    soundman.c
+    SGP.c
+    Shading.c
+    SoundMan.c
     SoundMixer.c
     STCI.c
-    timer.c
-    video.c
-    vobject.c
-    vobject_blitters.c
-    vsurface.c
+    Timer.c
+    Video.c
+    VObject.c
+    VObject_Blitters.c
+    VSurface.c
 )

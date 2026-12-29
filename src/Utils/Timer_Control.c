@@ -5,13 +5,13 @@
 	#include <string.h>
 	#include "WCheck.h"
 	#include "stdlib.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "Soldier_Control.h"
 	#include "Timer_Control.h"
 	#include "Overhead.h"
 	#include "Handle_Items.h"
-	#include "worlddef.h"
-	#include "renderworld.h"
+	#include "WorldDef.h"
+	#include "RenderWorld.h"
 #endif
 
 INT32	giClockTimer = -1;

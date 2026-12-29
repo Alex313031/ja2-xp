@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Editor_All.h"
 #else
-	#include "builddefines.h"
+	#include "BuildDefines.h"
 #endif
 
 #ifdef JA2EDITOR
@@ -9,22 +9,22 @@
 #ifndef PRECOMPILEDHEADERS
 	#include <stdio.h>
 	#include "Types.h"
-	#include "mousesystem.h"
+	#include "MouseSystem.h"
 	#include "Button_System.h"
 	#include "Font_Control.h"
 	#include "Isometric_Utils.h"
 	#include "WorldDat.h"
 	#include "Render_Dirty.h"
-	#include "sysutil.h"
+	#include "SysUtil.h"
 	#include "WordWrap.h"
-	#include "environment.h"
+	#include "Environment.h"
 	#include "Interface_Items.h"
 	#include "Soldier_Find.h"
 	#include "World_Items.h"
 	#include "Text.h"
-	#include "overhead_map.h"
+	#include "Overhead_Map.h"
 	#include "Cursor_Modes.h"
-	#include "editscreen.h"
+	#include "EditScreen.h"
 	#include "EditorTerrain.h"
 	#include "Cursor_Modes.h"
 	#include "EditorItems.h"
@@ -41,9 +41,9 @@
 	#include "Map_Information.h"
 	#include "Sector_Summary.h"
 	#include "Item_Statistics.h"
-	#include "pits.h"
+	#include "Pits.h"
 	#include "Soldier_Find.h"
-	#include "lighting.h"
+	#include "Lighting.h"
 	#include "Keys.h"
 #endif
 

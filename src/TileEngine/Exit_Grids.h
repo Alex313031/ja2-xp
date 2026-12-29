@@ -2,7 +2,7 @@
 #define __EXIT_GRIDS_H
 
 #include "FileMan.h"
-#include "worlddef.h"
+#include "WorldDef.h"
 
 typedef struct //for exit grids (object level)
 { //if an item pool is also in same gridno, then this would be a separate levelnode

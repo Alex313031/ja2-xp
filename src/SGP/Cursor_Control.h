@@ -3,8 +3,8 @@
 
 #include "Types.h"
 #include "FileMan.h"
-#include "vobject.h"
-#include "vsurface.h"
+#include "VObject.h"
+#include "VSurface.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -12,7 +12,7 @@ extern "C" {
 
 
 #if defined( JA2 ) || defined( UTIL )
-#include "video.h"
+#include "Video.h"
 #else
 #include "video2.h"
 #endif  

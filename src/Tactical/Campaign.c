@@ -6,15 +6,15 @@
 	#include <string.h>
 	#include "WCheck.h"
 	#include "stdlib.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "MemMan.h"
 	#include "Overhead_Types.h"
 	#include "Soldier_Control.h"
-	#include "random.h"
+	#include "Random.h"
 	#include "Campaign.h"
 	#include "Dialogue_Control.h"
 	#include "Map_Screen_Interface.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Game_Clock.h"
 	#include "Strategic_Mines.h"
 	#include "Strategic_Status.h"
@@ -25,7 +25,7 @@
 
 #include "RealFile.h"
 
-#include "email.h"
+#include "EMail.h"
 
 
 extern	UINT8	gbPlayerNum;

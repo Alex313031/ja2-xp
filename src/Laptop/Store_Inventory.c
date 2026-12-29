@@ -3,9 +3,9 @@
 #else
 	#include "Types.h"
 	#include "Store_Inventory.h"
-	#include "random.h"
+	#include "Random.h"
 	#include "Weapons.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "LaptopSave.h"
 	#include "ShopKeeper_Interface.h"
 #endif

@@ -2,8 +2,8 @@
 	#include "AI_All.h"
 #else
 	#include "AIInternals.h"
-	#include "ai.h"
-	#include "PATHAI.H"
+	#include "AI.h"
+	#include "PathAI.h"
 	#include "Items.h"
 	#include "World_Items.h"
 #endif

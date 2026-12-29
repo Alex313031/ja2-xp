@@ -5,7 +5,7 @@
 	#include "Inventory_Choosing.h"
 	#include "Animation_Data.h"
 	#include "Items.h"
-	#include "random.h"
+	#include "Random.h"
 	#include "Weapons.h"
 	#include "Strategic_Status.h"
 	#include "Campaign.h"

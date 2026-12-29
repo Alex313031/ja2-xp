@@ -5,14 +5,14 @@
 	#include <string.h>
 	#include "WCheck.h"
 	#include "stdlib.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "Soldier_Control.h"
 	#include "Weapons.h"
 	#include "Cursor_Control.h"
 	#include "Cursors.h"
 	#include "Soldier_Find.h"
 	#include "Isometric_Utils.h"
-	#include "renderworld.h"
+	#include "RenderWorld.h"
 	#include "Render_Dirty.h"
 	#include "Interface.h"
 #endif

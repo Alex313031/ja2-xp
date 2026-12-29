@@ -5,8 +5,8 @@
 	#include "QuestDebug.h"
 	#include "stdarg.h"
 	#include "stdio.h"
-	#include "DEBUG.H"
-	#include "message.h"
+	#include "Debug.h"
+	#include "Message.h"
 #endif
 
 #define	QUEST_DEBUG_FILE			"QuestDebug.txt"

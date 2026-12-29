@@ -4,10 +4,10 @@
 	#include "Types.h"
 	#include "Animated_ProgressBar.h"
 	#include "MemMan.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "Font_Control.h"
-	#include "vsurface.h"
-	#include "video.h"
+	#include "VSurface.h"
+	#include "Video.h"
 	#include "Render_Dirty.h"
 	#include "Music_Control.h"
 #endif

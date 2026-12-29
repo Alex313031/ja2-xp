@@ -10,9 +10,9 @@ Paths are relative to `src/`.
 |---|---|---|
 | `SaveLoadScreen.c`, loading and saving the slot list | `memset( &pSaveGameHeader, … )` cleared 432 bytes of the stack instead of the header | Clear the header |
 | `TileEngine/Explosion_Control.c`, `SaveExplosionTableToSaveGameFile`, `LoadExplosionTableFromSavedGameFile` | The explosion queue counter has 1 byte, but 4 were read and written. Loading overwrote the 3 bytes behind it | Go through a 4 byte variable, the file stays the same |
-| `TileEngine/worlddef.c`, `RecompileLocalMovementCosts` and variants | Signed grid number, so negative numbers at the map edge passed the check and wrote before `gubWorldMovementCosts` | Unsigned like its name says, the existing check now works |
-| `Tactical/opplist.c`, `DecayIndividualOpplist` | Loop ran past the end of `bOppList` | Loop ends with the array |
-| `Tactical/opplist.c`, `UpdatePublic`, `UpdatePersonal` | When a sighting had just become too old, its value was used as index -1 or 10 of `gubKnowledgeValue` | "Not heard or seen" is tested first |
+| `TileEngine/WorldDef.c`, `RecompileLocalMovementCosts` and variants | Signed grid number, so negative numbers at the map edge passed the check and wrote before `gubWorldMovementCosts` | Unsigned like its name says, the existing check now works |
+| `Tactical/OppList.c`, `DecayIndividualOpplist` | Loop ran past the end of `bOppList` | Loop ends with the array |
+| `Tactical/OppList.c`, `UpdatePublic`, `UpdatePersonal` | When a sighting had just become too old, its value was used as index -1 or 10 of `gubKnowledgeValue` | "Not heard or seen" is tested first |
 | `TacticalAI/DecideAction.c`, red alert, panic trigger | Without a trigger that is due, `sPanicTriggerGridNo[ -1 ]` was read | -1 is tested first |
 | `Tactical/Soldier_Ani.c`, animation code 762 | If the trigger was gone when the enemy pressed it, `SetOffPanicBombs` wrote to `sPanicTriggerGridNo[ -1 ]` | Not called without a trigger |
 | `TacticalAI/AIUtils.c`, `GuySawEnemyThisTurnOrBefore` | The loop included the planning team, whose soldiers are outside of `bOppList` | Loop ends with the last real team |
@@ -24,16 +24,16 @@ Paths are relative to `src/`.
 | `Tactical/Handle_Items.c`, `HandleItem`, search for a detonator | The number of the item was used as index of the 19 inventory slots | The hand slot is used |
 | `TileEngine/Explosion_Control.c`, `ExplosiveDamageGridNo` | A list of pointers was copied with the size of the structures they point to, which read far past its end | Size of a pointer |
 | `TileEngine/Explosion_Control.c`, `InternalIgniteExplosion` | A grenade that explodes high above a roof got level 2, but there are only 0 (ground) and 1 (roof). Gas then wrote outside of `ubExtFlags` | Limited to 1, so such an explosion now also reaches people on the roof |
-| `TileEngine/tiledef.c`, `GetTileType`, `GetWallOrientation`, `TileEngine/lighting.c`, `LightHideWall` | Smoke and explosions lie in the same list as the walls, but have tile numbers from 36000. `gTileDatabase` was read far past its end, for example when an explosion damaged a wall next to another one | They count as "no wall" |
-| `TileEngine/worlddef.c`, `InitializeWorld` | A merc who dies gets the grid number `NOWHERE` (25601), but the map only has 25600 tiles. The mouse handling and other code still looked up the tile, so the game could crash after a death | The map has an empty tile for `NOWHERE` |
-| `Laptop/personnel.c`, three loops over the player's mercs | The end of the loop came from the team of the current soldier. After the last merc it went on with the enemies and then past the end of `Menptr` | The end is the last player merc |
-| `Laptop/laptop.c`, `gfWWWaitSubSitesVisitedFlags` | No entries for the page "site not found" and for the shipments of Bobby Ray, and index -1 for the empty browser. The variables next to the table were overwritten | Table covers all pages, no access for the empty browser |
-| `SGP/sgp.c`, `SGP/DEBUG.C`, end of the program | `SGPExit` ran through `atexit`. By then the graphics driver may have shut down already, which crashed when quitting and hid the text of failed assertions | Called before `main` returns or `exit` is called |
+| `TileEngine/TileDef.c`, `GetTileType`, `GetWallOrientation`, `TileEngine/Lighting.c`, `LightHideWall` | Smoke and explosions lie in the same list as the walls, but have tile numbers from 36000. `gTileDatabase` was read far past its end, for example when an explosion damaged a wall next to another one | They count as "no wall" |
+| `TileEngine/WorldDef.c`, `InitializeWorld` | A merc who dies gets the grid number `NOWHERE` (25601), but the map only has 25600 tiles. The mouse handling and other code still looked up the tile, so the game could crash after a death | The map has an empty tile for `NOWHERE` |
+| `Laptop/Personnel.c`, three loops over the player's mercs | The end of the loop came from the team of the current soldier. After the last merc it went on with the enemies and then past the end of `Menptr` | The end is the last player merc |
+| `Laptop/Laptop.c`, `gfWWWaitSubSitesVisitedFlags` | No entries for the page "site not found" and for the shipments of Bobby Ray, and index -1 for the empty browser. The variables next to the table were overwritten | Table covers all pages, no access for the empty browser |
+| `SGP/SGP.c`, `SGP/Debug.c`, end of the program | `SGPExit` ran through `atexit`. By then the graphics driver may have shut down already, which crashed when quitting and hid the text of failed assertions | Called before `main` returns or `exit` is called |
 | `TacticalAI/DecideAction.c`, red alert | `inv[ -1 ]` was read for enemies without a long range weapon | Use item 0 (nothing), the same result as in 1999 |
 | `Tactical/Interface_Dialogue.c`, giving an item to an NPC | The dialogue queue kept a pointer to a local variable | The item is copied to `gPendingApproachObject` |
-| `SGP/vobject_blitters.c`, `Blt8BPPDataTo16BPPBufferOutlineShadowClip` | With clipping at the top a pixel value was used as run length | All blitters share one decoder now, it skips correctly |
-| `SGP/vobject_blitters.c`, `Blt8BPPDataTo16BPPBufferTransShadowZNBObscuredClip` | Line flag used without a start value | Set from the first line |
-| `TileEngine/renderworld.c`, blitters for wide objects | The table with the Z values per strip was read past its end | Stop at the last strip |
+| `SGP/VObject_Blitters.c`, `Blt8BPPDataTo16BPPBufferOutlineShadowClip` | With clipping at the top a pixel value was used as run length | All blitters share one decoder now, it skips correctly |
+| `SGP/VObject_Blitters.c`, `Blt8BPPDataTo16BPPBufferTransShadowZNBObscuredClip` | Line flag used without a start value | Set from the first line |
+| `TileEngine/RenderWorld.c`, blitters for wide objects | The table with the Z values per strip was read past its end | Stop at the last strip |
 | `SGP/Container.c`, `RemfromList` | Copied one element too many, which was read behind the list when it was full | Right size |
 | `SGP/LibraryDataBase.c`, `OpenFileFromLibrary` | The list of open files grew by a number of bytes instead of elements, the new part was not cleared | Correct size, new part cleared |
 | `SGP/LibraryDataBase.c`, `InitializeLibrary`, `GetLibraryFileTime` | Memory and file handles were lost after errors | Release them |
@@ -59,7 +59,7 @@ Paths are relative to `src/`.
 | `Tactical/Soldier_Control.c`, `TurnSoldier` | When a soldier was told to shoot while still in the animation for being hit, the weapon was not raised. The shot waited forever and blocked the game | The weapon is raised after the animation |
 | `Tactical/Handle_Items.c`, `HandleItem` | The same with rocket launchers, blades, fists and thrown items: the attack was counted, but its animation never started | Such an attack is refused until the soldier can move again |
 | `Tactical/Soldier_Control.c`, `EVENT_SoldierBeginPunchAttack` | If the target had left, or the animation did not start, the attack never ended and the game waited forever | The attack is ended |
-| `SGP/video.c`, screen updates | DirectDraw calls were repeated until they succeeded, also for errors that never end | No DirectDraw, rectangles are clipped |
+| `SGP/Video.c`, screen updates | DirectDraw calls were repeated until they succeeded, also for errors that never end | No DirectDraw, rectangles are clipped |
 
 ## Wrong decisions
 
@@ -80,5 +80,5 @@ The replacements for data that the demo does not have are described in [PORTING.
 
 | Where | Symptom and cause | Fix |
 |---|---|---|
-| `Utils/_Ja25EnglishText.c` | The texts added in the Gold version only exist in English and German, the other languages could not be linked | They use the English texts |
+| `Utils/_JA25EnglishText.c` | The texts added in the Gold version only exist in English and German, the other languages could not be linked | They use the English texts |
 | `Editor/Editor_Taskbar_Utils.c` | The editor wrote the width of the selection into a text constant, which crashes on current systems | Own buffer |

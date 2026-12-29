@@ -1,31 +1,31 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Editor_All.h"
 #else
-	#include "builddefines.h"
+	#include "BuildDefines.h"
 #endif
 
 #ifdef JA2EDITOR
 
 #ifndef PRECOMPILEDHEADERS
-	#include "tiledef.h"
-	#include "edit_sys.h"
-	#include "sysutil.h"
+	#include "TileDef.h"
+	#include "Edit_Sys.h"
+	#include "SysUtil.h"
 	#include "Font_Control.h"
-	#include "renderworld.h"	//ClearRenderFlags();
-	#include "worldman.h"			//HideStructOfGivenType()
+	#include "RenderWorld.h"	//ClearRenderFlags();
+	#include "WorldMan.h"			//HideStructOfGivenType()
 	#include "EditorDefines.h"
 	#include "EditorBuildings.h"
 	#include "EditorTerrain.h" //for access to TerrainTileDrawMode
 	#include "Render_Fun.h"
-	#include "newsmooth.h"
+	#include "NewSmooth.h"
 	#include "Editor_Undo.h"
 	#include "Editor_Taskbar_Utils.h"
 	#include "Editor_Modes.h"
 	#include "Smoothing_Utils.h"
 	#include "Text_Input.h"
 	#include "Keys.h"
-	#include "environment.h"
-	#include "selectwin.h"
+	#include "Environment.h"
+	#include "SelectWin.h"
 	#include "Simple_Render_Utils.h"
 #endif
 

@@ -3,7 +3,7 @@
 #else
 	#include "Types.h"
 	#include "Isometric_Utils.h"
-	#include "renderworld.h"
+	#include "RenderWorld.h"
 #endif
 
 void MarkMapIndexDirty( INT32 iMapIndex )

@@ -1,28 +1,28 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Editor_All.h"
 #else
-	#include "builddefines.h"
+	#include "BuildDefines.h"
 #endif
 
 #ifdef JA2EDITOR
 
 #ifndef PRECOMPILEDHEADERS
-	#include "tiledef.h"
-	#include "edit_sys.h"
-	#include "vsurface.h"
-	#include "vobject.h"
-	#include "mousesystem.h"
+	#include "TileDef.h"
+	#include "Edit_Sys.h"
+	#include "VSurface.h"
+	#include "VObject.h"
+	#include "MouseSystem.h"
 	#include "Button_System.h"
 	#include "WCheck.h"
-	#include "vsurface.h"
-	#include "input.h"
-	#include "sysutil.h"
+	#include "VSurface.h"
+	#include "Input.h"
+	#include "SysUtil.h"
 	#include "Font.h"
 	#include "Font_Control.h"
-	#include "editscreen.h"
-	#include "selectwin.h"
-	#include "video.h"
-	#include "vobject_blitters.h"
+	#include "EditScreen.h"
+	#include "SelectWin.h"
+	#include "Video.h"
+	#include "VObject_Blitters.h"
 	#include "Interface_Panels.h"
 	#include "Utilities.h"
 	#include "World_Items.h"
@@ -30,7 +30,7 @@
 	#include "EditorTerrain.h"
 	#include "Editor_Taskbar_Utils.h"
 	#include "Cursor_Modes.h"
-	#include "english.h"
+	#include "English.h"
 #endif
 
 BOOLEAN gfShowTerrainTileButtons;

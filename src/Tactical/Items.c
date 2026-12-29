@@ -14,8 +14,8 @@
 	#include "Sys_Globals.h"
 	#include "Isometric_Utils.h"
 	#include "Animation_Data.h"
-	#include "worldman.h"
-	#include "random.h"
+	#include "WorldMan.h"
+	#include "Random.h"
 	#include "Campaign.h"
 	#include "Interface.h"
 	#include "Interface_Panels.h"
@@ -26,10 +26,10 @@
 	#include "Soldier_Profile.h"
 	#include "SkillCheck.h"
 	#include "LOS.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Text.h"
 
-	#include "fov.h"
+	#include "FOV.h"
 	#include "MessageBoxScreen.h"
 
 	#include "PathAIDebug.h"

@@ -1,23 +1,23 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Tactical_All.h"
 #else
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Soldier_Control.h"
 	#include "Overhead.h"
 	#include "Overhead_Types.h"
 	#include "Isometric_Utils.h"
 	#include "Interface_Panels.h"
-	#include "Soldier_macros.h"
-	#include "strategicmap.h"
-	#include "strategic.h"
+	#include "Soldier_Macros.h"
+	#include "StrategicMap.h"
+	#include "Strategic.h"
 	#include "Animation_Control.h"
 	#include "Soldier_Create.h"
 	#include "Soldier_Init_List.h"
 	#include "Soldier_Add.h"
 	#include "Map_Information.h"
-	#include "fov.h"
-	#include "PATHAI.H"
-	#include "random.h"
+	#include "FOV.h"
+	#include "PathAI.h"
+	#include "Random.h"
 #endif
 
 // Adds a soldier to a world gridno and set's direction

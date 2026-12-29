@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Editor_All.h"
 #else
-	#include "builddefines.h"
+	#include "BuildDefines.h"
 #endif
 
 #ifdef JA2EDITOR
@@ -9,37 +9,37 @@
 #ifndef PRECOMPILEDHEADERS
 	#include <stdio.h>
 	#include "Font_Control.h" 
-	#include "renderworld.h"
+	#include "RenderWorld.h"
 	#include "Render_Dirty.h"
 	#include "LoadScreen.h"
-	#include "selectwin.h"
+	#include "SelectWin.h"
 	#include "EditorDefines.h"
-	#include "messagebox.h"
+	#include "MessageBox.h"
 	#include "Text_Input.h"
 	#include "Soldier_Create.h"
 	#include "Soldier_Init_List.h"
 	#include "EditorBuildings.h"
 	#include "Editor_Taskbar_Utils.h"
 	#include "Editor_Undo.h"
-	#include "editscreen.h"
-	#include "strategicmap.h"
+	#include "EditScreen.h"
+	#include "StrategicMap.h"
 	#include "Editor_Modes.h"
 	#include "Map_Information.h"
 	#include "Sys_Globals.h"
 	#include "Sector_Summary.h"
-	#include "newsmooth.h"
+	#include "NewSmooth.h"
 	#include "Simple_Render_Utils.h"
 	#include "Animated_ProgressBar.h"
 	#include "EditorMercs.h"
-	#include "lighting.h"
+	#include "Lighting.h"
 	#include "EditorMapInfo.h"
-	#include "environment.h"
-	#include "edit_sys.h"
+	#include "Environment.h"
+	#include "Edit_Sys.h"
 	#include "EditorItems.h"
-	#include "english.h"
-	#include "gameloop.h"
-	#include "message.h"
-	#include "pits.h"
+	#include "English.h"
+	#include "GameLoop.h"
+	#include "Message.h"
+	#include "Pits.h"
 	#include "Item_Statistics.h"
 	#include "Scheduling.h"
 #endif
@@ -1146,8 +1146,8 @@ BOOLEAN ExternalSaveMap( UINT16 *szFilename )
 #else //non-editor version
 
 #include "Types.h"
-#include "screenids.h"
+#include "ScreenIDs.h"
 
-// see jascreens.c
+// see JAScreens.c
 
 #endif

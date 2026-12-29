@@ -3,18 +3,18 @@
 #else
 	#include <string.h>
 	#include "Strategic_Mines.h"
-	#include "finances.h"
+	#include "Finances.h"
 	#include "Strategic_Town_Loyalty.h"
-	#include "strategic.h"
+	#include "Strategic.h"
 	#include "Game_Clock.h"
-	#include "strategicmap.h"
-	#include "random.h"
+	#include "StrategicMap.h"
+	#include "Random.h"
 	#include "Soldier_Profile.h"
 	#include "Dialogue_Control.h"
 	#include "Map_Screen_Interface.h"
 	#include "Quests.h"
 	#include "Creature_Spreading.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Text.h"
 	#include "Game_Event_Hook.h"
 #endif

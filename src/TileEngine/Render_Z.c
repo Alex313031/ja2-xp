@@ -1,5 +1,5 @@
-#include "worlddef.h"
-#include "renderworld.h"
+#include "WorldDef.h"
+#include "RenderWorld.h"
 #include "Isometric_Utils.h"
 
 INT16 gsRScreenCenterX, gsRScreenCenterY;

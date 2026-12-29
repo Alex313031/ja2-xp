@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Editor_All.h"
 #else
-	#include "builddefines.h"
+	#include "BuildDefines.h"
 #endif
 
 #ifdef JA2EDITOR
@@ -10,7 +10,7 @@
 	//sgp 
 	#include "Button_System.h"
 	#include "Font_Control.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	//editor 
 	#include "EditorDefines.h"
 	#include "Editor_Callback_Prototypes.h"

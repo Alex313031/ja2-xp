@@ -4,15 +4,15 @@
 	#include <stdio.h>
 	#include <stdarg.h>
 	#include <time.h> 
-	#include "sgp.h" 
-	#include "mousesystem.h"
-	#include "vsurface.h"
+	#include "SGP.h" 
+	#include "MouseSystem.h"
+	#include "VSurface.h"
 	#include "WCheck.h"
-	#include "input.h"
+	#include "Input.h"
 	#include "Handle_UI.h"
 	#include "Cursors.h"
-	#include "worlddef.h"
-	#include "worldman.h"
+	#include "WorldDef.h"
+	#include "WorldMan.h"
 	#include "Render_Dirty.h"
 	#include "Interface_Cursors.h"
 	#include "Interface.h"

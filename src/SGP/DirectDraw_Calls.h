@@ -4,7 +4,7 @@
 //
 // The original wraps all DirectDraw functions here. In this port the same
 // operations work on plain memory, SDL only shows the finished picture
-// (see RefreshScreen() in video.c).
+// (see RefreshScreen() in Video.c).
 //
 
 #include "Types.h"

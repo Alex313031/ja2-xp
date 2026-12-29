@@ -1,15 +1,15 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "AI_All.h"
 #else
-	#include "ai.h"
+	#include "AI.h"
 	#include "AIInternals.h"
 	#include "Isometric_Utils.h"
 	#include "Points.h"
 	#include "Overhead.h"
-	#include "opplist.h"
+	#include "OppList.h"
 	#include "Rotting_Corpses.h"
 	#include "Soldier_Add.h"
-	#include "soldier_profile_type.h"
+	#include "Soldier_Profile_Type.h"
 	#include "Items.h"
 	#include "Weapons.h"
 #endif

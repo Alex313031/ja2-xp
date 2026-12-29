@@ -5,8 +5,8 @@
 	#include <string.h>
 	#include <wchar.h>
 	#include "WorldDat.h"
-	#include "worlddef.h"
-	#include "tiledef.h"
+	#include "WorldDef.h"
+	#include "TileDef.h"
 	#include "Sys_Globals.h"
 	#include "Tile_Surface.h"
 	#include "FileMan.h"

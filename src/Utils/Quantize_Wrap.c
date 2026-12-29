@@ -1,8 +1,8 @@
 #include "Types.h"
-#include "himage.h"
+#include "HImage.h"
 #include "Quantize.h"
 #include "Quantize_Wrap.h"
-#include "phys_math.h"
+#include "Phys_Math.h"
 #include <string.h>
 
 typedef struct

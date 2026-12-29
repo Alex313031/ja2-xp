@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Tactical_All.h"
 #else
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Soldier_Control.h"
 	#include "Soldier_Profile.h"
 	#include "Drugs_And_Alcohol.h"
@@ -9,7 +9,7 @@
 	#include "Drugs_And_Alcohol.h"
 	#include "Morale.h"
 	#include "Points.h"
-	#include "message.h"
+	#include "Message.h"
 #endif
 
 UINT8 ubDrugTravelRate[]			= { 4,	2 };

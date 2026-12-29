@@ -5,8 +5,8 @@
 	#include <string.h>
 	#include "WCheck.h"
 	#include "stdlib.h"
-	#include "DEBUG.H"
-	#include "tiledef.h"
+	#include "Debug.h"
+	#include "TileDef.h"
 	#include "Animation_Cache.h"
 	#include "Animation_Data.h"
 	#include "Animation_Control.h"

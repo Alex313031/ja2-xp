@@ -3,7 +3,7 @@
 	#include "HelpScreen.h"
 #else
 	#include "Map_Screen_Interface_TownMine_Info.h"
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 	#include "PopUpBox.h"
 	#include "Map_Screen_Interface.h"
 	#include "Queen_Command.h"
@@ -17,11 +17,11 @@
 	#include "NPC.h"
 	#include "Strategic_Town_Loyalty.h"
 	#include "Strategic_Mines.h"
-	#include "finances.h"
+	#include "Finances.h"
 	#include "Map_Screen_Interface_Map_Inventory.h" 
-	#include "strategic.h"
+	#include "Strategic.h"
 	#include "Utilities.h"
-	#include "video.h"
+	#include "Video.h"
 	#include "Town_Militia.h"
 	#include "HelpScreen.h"
 #endif

@@ -1,15 +1,15 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2_SGP_ALL.H"
+	#include "JA2_SGP_All.h"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
 	#include <string.h>
 	#include "MemMan.h"
 	#include "FileMan.h"
-	#include "imgfmt.h"
-	#include "himage.h"
+	#include "ImgFmt.h"
+	#include "HImage.h"
 	#include "Types.h"
-	#include "DEBUG.H"
+	#include "Debug.h"
 	#include "WCheck.h"
 #endif
 

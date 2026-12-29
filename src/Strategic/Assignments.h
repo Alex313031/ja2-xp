@@ -5,7 +5,7 @@
 
 #include "Types.h"
 #include "Soldier_Control.h"
-#include "mousesystem.h"
+#include "MouseSystem.h"
 #include "Strategic_Movement.h"
 
 

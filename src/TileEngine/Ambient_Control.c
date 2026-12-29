@@ -2,10 +2,10 @@
 	#include "TileEngine_All.h"
 #else
 	#include "stdio.h"
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Ambient_Types.h"
 	#include "FileMan.h"
-	#include "environment.h"
+	#include "Environment.h"
 	#include "Sound_Control.h"
 	#include "Game_Events.h"
 #endif

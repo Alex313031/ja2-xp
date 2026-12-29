@@ -3,15 +3,15 @@
 #else
 	#include "Map_Screen_Interface_Border.h"
 	#include "Types.h"
-	#include "vsurface.h"
-	#include "mousesystem.h"
+	#include "VSurface.h"
+	#include "MouseSystem.h"
 	#include "Button_System.h"
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "WCheck.h"
 	#include "Utilities.h"
-	#include "message.h"
-	#include "sysutil.h"
-	#include "mapscreen.h"
+	#include "Message.h"
+	#include "SysUtil.h"
+	#include "MapScreen.h"
 	#include "Render_Dirty.h"
 	#include "Map_Screen_Interface_Map.h"
 	#include "Map_Screen_Interface_Border.h"
@@ -21,7 +21,7 @@
 	#include "Text.h"
 	#include "Campaign_Types.h"
 	#include "Strategic_Town_Loyalty.h"
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 #endif
 
 #define MAP_BORDER_X 261

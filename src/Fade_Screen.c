@@ -1,22 +1,22 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "JA2_All.h"
 #else
-	#include "sgp.h"
-	#include "screenids.h"
+	#include "SGP.h"
+	#include "ScreenIDs.h"
 	#include "Timer_Control.h"
 	#include "Sys_Globals.h"
 	#include "Fade_Screen.h"
-	#include "sysutil.h"
-	#include "vobject_blitters.h"
+	#include "SysUtil.h"
+	#include "VObject_Blitters.h"
 	#include "Cursor_Control.h"
 	#include "Music_Control.h"
 	#include "Render_Dirty.h"
-	#include "gameloop.h"
+	#include "GameLoop.h"
 #endif
 
 #define  SQUARE_STEP			8
 
-extern UINT32	guiExitScreen;		// defined in laptop.c
+extern UINT32	guiExitScreen;		// defined in Laptop.c
 BOOLEAN	gfFadeInitialized = FALSE;
 INT8		gbFadeValue;
 INT16		gsFadeLimit;

@@ -1,5 +1,5 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2_SGP_ALL.H"
+	#include "JA2_SGP_All.h"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
@@ -7,7 +7,7 @@
 	#include "Button_System.h"
 	#include "Button_Sound_Control.h"
 	#include "Sound_Control.h"
-	#include "jascreens.h"
+	#include "JAScreens.h"
 #endif
 
 void SpecifyButtonSoundScheme( INT32 iButtonID, INT8 bSoundScheme )

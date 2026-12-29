@@ -3,7 +3,7 @@
 
 #include "Soldier_Control.h"
 #include "World_Items.h"
-#include "structure.h"
+#include "Structure.h"
 
 #define ITEM_HANDLE_OK													1
 #define ITEM_HANDLE_RELOADING										-1

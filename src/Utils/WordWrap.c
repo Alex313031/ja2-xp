@@ -2,7 +2,7 @@
 	#include "Utils_All.h"
 #else
 	#include "WordWrap.h"
-	#include "sgp.h"
+	#include "SGP.h"
 	#include "Render_Dirty.h"
 	#include "Font_Control.h"
 	#include "stdio.h"

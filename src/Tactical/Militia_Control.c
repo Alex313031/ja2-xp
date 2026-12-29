@@ -8,7 +8,7 @@
 	#include "Soldier_Init_List.h"
 	#include "Campaign_Types.h"
 	#include "Overhead.h"
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 	#include "PreBattle_Interface.h"
 #endif
 

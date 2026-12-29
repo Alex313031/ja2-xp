@@ -50,7 +50,7 @@ Tested by `tests/test_format.c`.
 
 ## Sound (`SGP/SoundMixer.c`)
 
-- Replaces the Miles Sound System behind the unchanged functions of `soundman.c`: 16 bit stereo,
+- Replaces the Miles Sound System behind the unchanged functions of `SoundMan.c`: 16 bit stereo,
   PCM and IMA ADPCM, volume, pan and loops.
 - Music and speech are loaded completely instead of streamed.
 - Removed: 3D sound, which the game never used.

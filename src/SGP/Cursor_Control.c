@@ -1,12 +1,12 @@
 #ifdef JA2_PRECOMPILED_HEADERS
-	#include "JA2_SGP_ALL.H"
+	#include "JA2_SGP_All.h"
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
 	#include "Cursor_Control.h"
 
 	#if defined( JA2 ) || defined( UTIL )
-	#include "video.h"
+	#include "Video.h"
 	#else
 	#include "video2.h"
 	#endif

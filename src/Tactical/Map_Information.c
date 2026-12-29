@@ -1,24 +1,24 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Tactical_All.h"
-	#include "edit_sys.h"
+	#include "Edit_Sys.h"
 #else
 	#include <stdio.h>
 	#include "FileMan.h"
 	#include "Types.h"
 	#include "Map_Information.h"
 	#include "Soldier_Init_List.h"
-	#include "random.h"
-	#include "worlddef.h"
-	#include "worldman.h"
-	#include "renderworld.h"
+	#include "Random.h"
+	#include "WorldDef.h"
+	#include "WorldMan.h"
+	#include "RenderWorld.h"
 	#include "EditorMercs.h"
 	#include "Exit_Grids.h"
 	#include "Isometric_Utils.h"
-	#include "ja2.h"
+	#include "JA2.h"
 	#include "Animation_Data.h"
 	#include "Road_Smoothing.h"
 	#include "Sys_Globals.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Weapons.h"
 #endif
 

@@ -1,6 +1,6 @@
 #include "Types.h"
 #include "Quantize.h"
-#include "himage.h"
+#include "HImage.h"
 #include "MemMan.h"
 #include <string.h>
 

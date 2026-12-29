@@ -1,10 +1,10 @@
-#include "builddefines.h"
+#include "BuildDefines.h"
 
 #ifdef JA2EDITOR
 #ifndef __SMOOTHING_UTILS_H
 #define __SMOOTHING_UTILS_H
 
-#include "worlddef.h"
+#include "WorldDef.h"
 
 //Use these values when specifically replacing a wall with new type.
 enum {	//Wall tile types
@@ -36,7 +36,7 @@ enum {
 	EXTERIOR_RIGHT,
 };
 
-//in newsmooth.c
+//in NewSmooth.c
 extern INT8 gbWallTileLUT[NUM_WALL_TYPES][7];
 extern void EraseWalls( UINT32 iMapIndex );
 extern void BuildWallPiece( UINT32 iMapIndex, UINT8 ubWallPiece, UINT16 usWallType );

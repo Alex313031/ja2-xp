@@ -26,4 +26,4 @@ These were not part of the original project files either:
 `src/Laptop/GunEmporium.c`, `src/Utils/_TaiwaneseText.c`.
 
 `Ja2_Libs.c` and `Render_Z.c` are also not compiled on their own, but included by
-`LibraryDataBase.c` and `renderworld.c`.
+`LibraryDataBase.c` and `RenderWorld.c`.

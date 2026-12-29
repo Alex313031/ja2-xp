@@ -3,15 +3,15 @@
 #else
 	#include "Types.h"
 	#include "Music_Control.h"
-	#include "soundman.h"
-	#include "random.h"
-	#include "gamescreen.h"
-	#include "jascreens.h"
+	#include "SoundMan.h"
+	#include "Random.h"
+	#include "GameScreen.h"
+	#include "JAScreens.h"
 	#include "Creature_Spreading.h"
 	#include "Soldier_Control.h"
 	#include "Overhead.h"
 	#include "Timer_Control.h"
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 	#include "Fade_Screen.h"
 #endif
 

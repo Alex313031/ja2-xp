@@ -2,7 +2,7 @@
 #define __TACTICAL_PLACEMENT_GUI_H
 
 #include "Soldier_Control.h"
-#include "mousesystem.h"
+#include "MouseSystem.h"
 
 void InitTacticalPlacementGUI();
 void KillTacticalPlacementGUI();

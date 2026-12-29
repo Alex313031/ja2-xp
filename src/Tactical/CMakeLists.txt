@@ -8,7 +8,7 @@ ja2_add_module(tactical
     ArmsDealerInvInit.c
     Auto_Bandage.c
     Boxing.c
-    bullets.c
+    Bullets.c
     Campaign.c
     Civ_Quotes.c
     Dialogue_Control.c
@@ -17,8 +17,8 @@ ja2_add_module(tactical
     End_Game.c
     Enemy_Soldier_Save.c
     Faces.c
-    fov.c
-    GAP.C
+    FOV.c
+    Gap.c
     Handle_Doors.c
     Handle_Items.c
     Handle_UI.c
@@ -39,11 +39,11 @@ ja2_add_module(tactical
     Merc_Hiring.c
     Militia_Control.c
     Morale.c
-    opplist.c
+    OppList.c
     Overhead.c
-    PATHAI.C
+    PathAI.c
     Points.c
-    QARRAY.C
+    QArray.c
     Real_Time_Input.c
     Rotting_Corpses.c
     ShopKeeper_Interface.c

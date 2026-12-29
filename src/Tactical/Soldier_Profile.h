@@ -2,7 +2,7 @@
 #define __SOLDER_PROFILE_H
 
 #include "Soldier_Control.h"
-#include "soldier_profile_type.h"
+#include "Soldier_Profile_Type.h"
 #include "Merc_Hiring.h"
 
 extern INT8 gbSkillTraitBonus[NUM_SKILLTRAITS];

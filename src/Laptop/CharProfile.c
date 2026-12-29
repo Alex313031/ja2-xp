@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Laptop_All.h"
 #else
-	#include "laptop.h"
+	#include "Laptop.h"
 	#include "Cursors.h"
 	#include "CharProfile.h"
 	#include "IMP_AboutUs.h"

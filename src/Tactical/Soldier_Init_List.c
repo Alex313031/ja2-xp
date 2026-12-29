@@ -6,15 +6,15 @@
 
 	#include "Types.h"
 
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 	#include "Overhead.h"
 	#include "Isometric_Utils.h"
 
 	#include "Soldier_Add.h"
 	#include "Soldier_Create.h"
 	#include "Soldier_Init_List.h"
-	#include "DEBUG.H"
-	#include "random.h"
+	#include "Debug.h"
+	#include "Random.h"
 	#include "Items.h"
 
 	#include "Cursors.h"
@@ -24,7 +24,7 @@
 	#include "Sys_Globals.h"
 	#include "EditorMercs.h"
 	#include "Animation_Data.h"
-	#include "message.h"
+	#include "Message.h"
 	#include "Font_Control.h"
 #endif
 

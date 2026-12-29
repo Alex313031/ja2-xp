@@ -3,9 +3,9 @@
 #else
 	#include "Types.h"
 	#include "Soldier_Control.h"
-	#include "ai.h"
+	#include "AI.h"
 	#include "AIInternals.h"
-	#include "opplist.h"
+	#include "OppList.h"
 	#include "Items.h"
 	#include "Rotting_Corpses.h"
 	#include "Soldier_Add.h"

@@ -3,9 +3,9 @@
 #else
 	#include <stdio.h>
 	#include "Types.h"
-	#include "lighting.h"
+	#include "Lighting.h"
 	#include "Shade_Table_Util.h"
-	#include "video.h"
+	#include "Video.h"
 	#include "WorldDat.h"
 	#include "FileMan.h"
 #endif
@@ -16,7 +16,7 @@
 
 
 
-extern CHAR8 TileSurfaceFilenames[NUMBEROFTILETYPES][32];		// defined in worlddef.c
+extern CHAR8 TileSurfaceFilenames[NUMBEROFTILETYPES][32];		// defined in WorldDef.c
 BOOLEAN gfForceBuildShadeTables = FALSE;
 
 #ifdef JA2TESTVERSION

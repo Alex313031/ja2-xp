@@ -4,10 +4,10 @@
 	#include "Types.h"
 	#include "Fog_Of_War.h"
 	#include "Isometric_Utils.h"
-	#include "worldman.h"
+	#include "WorldMan.h"
 	#include "Simple_Render_Utils.h"
-	#include "renderworld.h"
-	#include "lighting.h"
+	#include "RenderWorld.h"
+	#include "Lighting.h"
 #endif
 
 //When line of sight reaches a gridno, and there is a light there, it turns it on.

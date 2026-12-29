@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Editor_All.h"
 #else
-	#include "builddefines.h"
+	#include "BuildDefines.h"
 #endif
 
 
@@ -17,12 +17,12 @@
 	#include "EditorTerrain.h"
 	#include "Cursor_Modes.h"
 	#include "Map_Information.h"
-	#include "editscreen.h"
-	#include "selectwin.h"
-	#include "environment.h"
-	#include "worlddef.h"
+	#include "EditScreen.h"
+	#include "SelectWin.h"
+	#include "Environment.h"
+	#include "WorldDef.h"
 	#include "Exit_Grids.h"
-	#include "worldman.h"
+	#include "WorldMan.h"
 #endif
 
 BOOLEAN gfShowExitGrids = FALSE;

@@ -4,12 +4,12 @@
 	#include "Types.h"
 	#include "Buildings.h"
 	#include "Isometric_Utils.h"
-	#include "PATHAI.H"
+	#include "PathAI.h"
 	#include "Structure_Wrap.h"
-	#include "random.h"
+	#include "Random.h"
 	#include "Overhead.h"
 	#include "Render_Fun.h"
-	#include "strategicmap.h"
+	#include "StrategicMap.h"
 	#include "Sys_Globals.h"
 #endif
 
