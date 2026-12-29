@@ -253,11 +253,93 @@ def bars_north():
 
 @full_only
 def bars_west():
-    """Frank, Alberto, Carlo, Manny"""
-    _shop(('C5', [92]), ('C6', [153]), ('D5', [154]), ('H2', [155]))
+    """Frank, Alberto, Carlo, Manny, Elgin"""
+    _shop(('C5', [92]), ('C6', [153]), ('D5', [154]), ('H2', [155, 112]))
 
 
 @full_only
 def repairs():
     """Arnie, Fredo, Perko"""
     _shop(('H1', [128, 130]), ('G9', [74]))
+
+
+def _owned():
+    """{item: number} of everything the mercs carry and what lies on the ground"""
+    found = {}
+    for i in mercs():
+        for slot in range(19):
+            item, count = m(i, 'inv[%d].usItem' % slot), m(i, 'inv[%d].ubNumberOfObjects' % slot)
+            if item:
+                found[item] = found.get(item, 0) + count
+    for i in range(v('guiNumWorldItems')):
+        if v('gWorldItems[%d].fExists' % i):
+            item = v('gWorldItems[%d].o.usItem' % i)
+            found[item] = found.get(item, 0) + v('gWorldItems[%d].o.ubNumberOfObjects' % i)
+    return found
+
+
+def _stacks(who, profile, whole):
+    """Broken things in full stacks: single pieces of them with clicks, or whole stacks that are handed over"""
+    dealer = _dealer(profile)
+    items = sorted((-v('Item[%d].ubPerPocket' % i), i) for i in range(1, const('MAXITEMS'))
+                   if v('Item[%d].ubPerPocket' % i) > 1 and v('Item[%d].usItemClass' % i) != const('IC_AMMO')
+                   and flag('CanDealerRepairItem(%d,%d)' % (dealer, i)))
+    say('  ', name_of(profile), 'whole stacks' if whole else 'single pieces', [(i, -count) for count, i in items[:4]])
+    _fill(who, [0] * 14)
+    sent = 0
+    for slot, (count, item) in zip(range(BIG_POCKET, 19), (items * 12)[:12]):
+        give(who, slot, item, -count)
+        for i in range(-count):
+            put('%s.inv[%d].bStatus[%d]' % (merc(who), slot, i), 20 + 9 * i)
+        sent -= count
+    before = _owned()
+    # When whole stacks are handed over the second one finds a repairman who has enough to do
+    for number in range(2 if whole else 1):
+        _open(who, profile, BIG_POCKET + number if whole else None)
+        if not whole:
+            for slot in range(BIG_POCKET, 19):
+                region('gSMInvRegion[%d]' % slot)
+                _quiet()
+                if v('gpItemPointer'):              # no room on the table
+                    region('gSMInvRegion[%d]' % slot)
+        screenshot('stacks_%d_%d' % (profile, number + whole))
+        offered = len(_offered('ArmsDealerOfferArea'))
+        say('     offered', offered, 'refused', len(_offered()))
+        check(offered == (0 if number else 4), 'offered', offered)
+        _trade()
+        _trade()
+        _close(name_of(profile))
+    waiting = call('CountTotalItemsRepairDealerHasInForRepairs(%d)' % dealer)
+    after = _owned()
+    missing = {i: before[i] - after.get(i, 0) for i in before if before[i] != after.get(i, 0)}
+    say('     in repair', waiting, 'of', sent, 'missing', missing)
+    check(waiting == 4 and sum(missing.values()) == waiting, 'things are lost or double')
+    save(4, 'stacks')
+    call('WarpGameTime(%d,%d)' % (200 * 3600, const('WARPTIME_PROCESS_EVENTS_NORMALLY')))
+    seconds(2)
+    silence()
+    if not check(person(profile) is not None, 'the repairman is not here any more'):
+        return
+    after = _owned()
+    _open(who, profile)                             # the pockets are still full
+    back = [v('PlayersOfferArea[%d].ItemObject.bStatus[0]' % i) for i in _offered()]
+    say('     repaired', back, 'still there', call('CountTotalItemsRepairDealerHasInForRepairs(%d)' % dealer))
+    check(len(back) == waiting and all(x >= 90 for x in back), 'not everything is repaired')
+    _close(name_of(profile))
+    end = _owned()
+    check(all(end.get(i, 0) == after.get(i, 0) + count for i, count in missing.items()), 'things do not come back')
+
+
+@full_only
+def repair_stacks():
+    """Full stacks of broken things for Arnie, Fredo and Perko"""
+    leave_sector()
+    until(15)
+    for place, profiles in (('H1', [128, 130]), ('G9', [74])):
+        visit(place)
+        for profile in profiles:
+            for whole in (False, True):
+                remember()
+                _stacks(mercs()[0], profile, whole)
+                go_back()
+        map_screen()
