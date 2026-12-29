@@ -99,6 +99,7 @@ extern "C" {
 extern UINT32 ButtonDestBuffer;
 
 // GUI_BUTTON callback function type
+struct _GUI_BUTTON;
 typedef void (*GUI_CALLBACK)(struct _GUI_BUTTON *,INT32);
 
 // GUI_BUTTON structure definitions.

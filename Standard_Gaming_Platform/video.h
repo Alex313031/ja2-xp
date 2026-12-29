@@ -7,7 +7,6 @@
 #include "Types.h"
 #include "DirectDraw_Calls.h"
 #include "vsurface.h"
-#include "Mutex_Manager.h"
 
 #define BUFFER_READY          0x00
 #define BUFFER_BUSY           0x01
@@ -19,7 +18,7 @@
 #define VIDEO_NO_CURSOR				0xFFFF
 
 
-extern HWND										ghWindow;
+extern BOOLEAN								gfFullScreen;						// Set before InitializeVideoManager()
 extern UINT32                 guiMouseBufferState;    // BUFFER_READY, BUFFER_DIRTY, BUFFER_DISABLED
 
 
@@ -27,7 +26,7 @@ extern UINT32                 guiMouseBufferState;    // BUFFER_READY, BUFFER_DI
 extern "C" {
 #endif
 
-extern BOOLEAN              InitializeVideoManager(HINSTANCE hInstance, UINT16 usCommandShow, void *WindowProc);
+extern BOOLEAN              InitializeVideoManager(void);
 extern void                 ShutdownVideoManager(void);
 extern void                 SuspendVideoManager(void);
 extern BOOLEAN              RestoreVideoManager(void);
@@ -39,11 +38,10 @@ extern void                 InvalidateRegions(SGPRect *pArrayOfRegions, UINT32 u
 extern void                 InvalidateScreen(void);
 extern void                 InvalidateFrameBuffer(void);
 extern void                 SetFrameBufferRefreshOverride(PTR pFrameBufferRefreshOverride);
-extern LPDIRECTDRAW2        GetDirectDraw2Object(void);
-extern LPDIRECTDRAWSURFACE2 GetPrimarySurfaceObject(void);
-extern LPDIRECTDRAWSURFACE2 GetBackBufferObject(void);
-extern LPDIRECTDRAWSURFACE2 GetFrameBufferObject(void);
-extern LPDIRECTDRAWSURFACE2 GetMouseBufferObject(void);
+extern DDSURFACE            *GetPrimarySurfaceObject(void);
+extern DDSURFACE            *GetBackBufferObject(void);
+extern DDSURFACE            *GetFrameBufferObject(void);
+extern DDSURFACE            *GetMouseBufferObject(void);
 extern PTR                  LockPrimarySurface(UINT32 *uiPitch);
 extern void                 UnlockPrimarySurface(void);
 extern PTR                  LockBackBuffer(UINT32 *uiPitch);
@@ -82,7 +80,6 @@ void FatalError( UINT8 *pError, ...);
 
 
 extern SGPPaletteEntry			gSgpPalette[256];
-extern LPDIRECTDRAWPALETTE	gpDirectDrawPalette;
 
 #ifdef __cplusplus
 }

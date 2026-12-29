@@ -1,7 +1,6 @@
 #ifndef __JA2_SGP_ALL_H
 #define __JA2_SGP_ALL_H
 
-#pragma message("GENERATED PCH FOR JA2 SGP PROJECT.")
 
 //#ifndef INITGUID
 //	#define INITGUID
@@ -45,7 +44,6 @@
 #include "jascreens.h"
 #include "gameloop.h"
 #include "DirectDraw_Calls.h"
-#include "video_private.h"
 #include "LibraryDataBase.h"
 #include <wchar.h>
 #include "sgp.h"
@@ -63,7 +61,6 @@
 #ifdef _DEBUG
 #endif
 #include "mousesystem.h"
-#include "Mutex_Manager.h"
 #include "random.h"
 #include "vobject_private.h"
 #include "shading.h"

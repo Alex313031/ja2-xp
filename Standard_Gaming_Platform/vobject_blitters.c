@@ -14,7 +14,6 @@
 	#include "himage.h"
 	#include "vobject.h"
 	#include "vobject_private.h"
-	#include "video_private.h"
 	#include "WCheck.h"
 	#include "vobject.h"
 	#include "vobject_blitters.h"

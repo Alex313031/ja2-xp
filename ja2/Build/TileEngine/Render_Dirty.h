@@ -21,6 +21,7 @@
 // STRUCTURES
 
 // Callback for topmost blitters
+struct _VIDEO_OVERLAY;
 typedef void (*OVERLAY_CALLBACK)(struct _VIDEO_OVERLAY * );
 
 // Struct for backgrounds

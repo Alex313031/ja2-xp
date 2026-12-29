@@ -5,6 +5,7 @@
 #include "Container.h"
 #include "himage.h"
 #include "vobject.h"
+#include "DirectDraw_Calls.h"
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 //
@@ -89,17 +90,11 @@ typedef struct
 	UINT16					usHeight;							// Height of Video Surface
 	UINT16					usWidth;							// Width of Video Surface
 	UINT8						ubBitDepth;						// BPP ALWAYS 16!
-	PTR							pSurfaceData;					// A void pointer, but for this implementation, is really a lpDirectDrawSurface;
-	PTR							pSurfaceData1;				// Direct Draw One Interface
-	PTR							pSavedSurfaceData1;		// A void pointer, but for this implementation, is really a lpDirectDrawSurface;
-																				// pSavedSurfaceData is used to hold all video memory Surfaces so that they my be restored
-	PTR							pSavedSurfaceData;		// A void pointer, but for this implementation, is really a lpDirectDrawSurface;
-																				// pSavedSurfaceData is used to hold all video memory Surfaces so that they my be restored
+	DDSURFACE				*pSurfaceData;				// The surface with the picture
 	UINT32					fFlags;								// Used to describe memory usage, etc
-	PTR							pPalette;						  // A void pointer, but for this implementation a DDPalette
+	SGPPaletteEntry	*pPalette;						// 256 colors or NULL
 	UINT16					*p16BPPPalette;				// A 16BPP palette used for 8->16 blits
 	COLORVAL				TransparentColor;			// Defaults to 0,0,0
-	PTR							pClipper;							// A void pointer encapsolated as a clipper Surface
 	HLIST						RegionList;						// A List of regions within the video Surface
 		
 } SGPVSurface, *HVSURFACE;
@@ -239,7 +234,6 @@ BOOLEAN DeleteVideoSurfaceFromIndex( UINT32 uiIndex );
 //
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-BOOLEAN SetClipList( HVSURFACE hVSurface, SGPRect *RegionData, UINT16 usNumRegions );
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////
 //

@@ -22,7 +22,6 @@
 #include "gameloop.h"
 #include "Font.h"
 #include "english.h"
-#include "Mutex_Manager.h"
 #include "vobject.h"
 #include "random.h"
 #include "shading.h"

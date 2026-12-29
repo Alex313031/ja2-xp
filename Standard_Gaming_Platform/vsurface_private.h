@@ -9,10 +9,8 @@
 //
 // ***********************************************************************
 
-LPDIRECTDRAWSURFACE2 GetVideoSurfaceDDSurface( HVSURFACE hVSurface );
-LPDIRECTDRAWSURFACE  GetVideoSurfaceDDSurfaceOne( HVSURFACE hVSurface );
-LPDIRECTDRAWPALETTE  GetVideoSurfaceDDPalette( HVSURFACE hVSurface );
+DDSURFACE *GetVideoSurfaceDDSurface( HVSURFACE hVSurface );
 
-HVSURFACE CreateVideoSurfaceFromDDSurface( LPDIRECTDRAWSURFACE2 lpDDSurface );
+HVSURFACE CreateVideoSurfaceFromDDSurface( DDSURFACE *pSurface );
 
 #endif

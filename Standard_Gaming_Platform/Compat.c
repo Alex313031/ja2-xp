@@ -7,6 +7,15 @@
 #include <wctype.h>
 
 
+void SetRect( RECT *pRect, int32_t iLeft, int32_t iTop, int32_t iRight, int32_t iBottom )
+{
+	pRect->left = iLeft;
+	pRect->top = iTop;
+	pRect->right = iRight;
+	pRect->bottom = iBottom;
+}
+
+
 uint32_t SGPGetTickCount( void )
 {
 	return SDL_GetTicks();
@@ -73,6 +82,185 @@ wchar_t *SGPwcsupr( wchar_t *pString )
 	for ( p = pString; *p != L'\0'; p++ )
 		*p = (wchar_t)towupper( *p );
 	return pString;
+}
+
+
+///////////////////////////////////////////////////////////////////////////////
+// Wide character functions
+///////////////////////////////////////////////////////////////////////////////
+
+size_t SGPwcslen( const wchar_t *pString )
+{
+	const wchar_t *p = pString;
+
+	while ( *p != L'\0' )
+		p++;
+	return (size_t)( p - pString );
+}
+
+
+wchar_t *SGPwcscpy( wchar_t *pDest, const wchar_t *pSrc )
+{
+	wchar_t *p = pDest;
+
+	while ( ( *p++ = *pSrc++ ) != L'\0' )
+		;
+	return pDest;
+}
+
+
+wchar_t *SGPwcsncpy( wchar_t *pDest, const wchar_t *pSrc, size_t uiCount )
+{
+	size_t uiPos;
+
+	for ( uiPos = 0; uiPos < uiCount && pSrc[ uiPos ] != L'\0'; uiPos++ )
+		pDest[ uiPos ] = pSrc[ uiPos ];
+	for ( ; uiPos < uiCount; uiPos++ )
+		pDest[ uiPos ] = L'\0';
+	return pDest;
+}
+
+
+wchar_t *SGPwcscat( wchar_t *pDest, const wchar_t *pSrc )
+{
+	SGPwcscpy( pDest + SGPwcslen( pDest ), pSrc );
+	return pDest;
+}
+
+
+wchar_t *SGPwcsncat( wchar_t *pDest, const wchar_t *pSrc, size_t uiCount )
+{
+	wchar_t *p = pDest + SGPwcslen( pDest );
+
+	for ( ; uiCount != 0 && *pSrc != L'\0'; uiCount-- )
+		*p++ = *pSrc++;
+	*p = L'\0';
+	return pDest;
+}
+
+
+int SGPwcsncmp( const wchar_t *pString1, const wchar_t *pString2, size_t uiCount )
+{
+	for ( ; uiCount != 0; pString1++, pString2++, uiCount-- )
+	{
+		if ( *pString1 != *pString2 )
+			return *pString1 < *pString2 ? -1 : 1;
+		if ( *pString1 == L'\0' )
+			break;
+	}
+	return 0;
+}
+
+
+int SGPwcscmp( const wchar_t *pString1, const wchar_t *pString2 )
+{
+	return SGPwcsncmp( pString1, pString2, SIZE_MAX );
+}
+
+
+wchar_t *SGPwcschr( const wchar_t *pString, wchar_t Char )
+{
+	for ( ; *pString != Char; pString++ )
+	{
+		if ( *pString == L'\0' )
+			return NULL;
+	}
+	return (wchar_t *)pString;
+}
+
+
+wchar_t *SGPwcsstr( const wchar_t *pString, const wchar_t *pSearch )
+{
+	size_t uiLength = SGPwcslen( pSearch );
+
+	for ( ; SGPwcsncmp( pString, pSearch, uiLength ) != 0; pString++ )
+	{
+		if ( *pString == L'\0' )
+			return NULL;
+	}
+	return (wchar_t *)pString;
+}
+
+
+wchar_t *SGPwcstok( wchar_t *pString, const wchar_t *pDelimiters )
+{
+	static wchar_t *pNext = NULL;
+	wchar_t *pToken = pString != NULL ? pString : pNext;
+
+	if ( pToken == NULL )
+		return NULL;
+
+	while ( *pToken != L'\0' && SGPwcschr( pDelimiters, *pToken ) != NULL )
+		pToken++;
+	if ( *pToken == L'\0' )
+	{
+		pNext = NULL;
+		return NULL;
+	}
+
+	pNext = pToken;
+	while ( *pNext != L'\0' && SGPwcschr( pDelimiters, *pNext ) == NULL )
+		pNext++;
+	if ( *pNext != L'\0' )
+		*pNext++ = L'\0';
+	else
+		pNext = NULL;
+	return pToken;
+}
+
+
+static int IsWideSpace( wchar_t Char )
+{
+	return Char == L' ' || ( Char >= L'\t' && Char <= L'\r' );
+}
+
+
+int32_t SGPwcstol( const wchar_t *pString, wchar_t **ppEnd, int iBase )
+{
+	const wchar_t *p = pString;
+	const wchar_t *pEnd = pString;
+	int64_t llValue = 0;
+	int fNegative = 0;
+
+	(void)iBase;
+	while ( IsWideSpace( *p ) )
+		p++;
+	if ( *p == L'-' || *p == L'+' )
+		fNegative = ( *p++ == L'-' );
+	for ( ; *p >= L'0' && *p <= L'9'; p++ )
+	{
+		if ( llValue <= INT32_MAX )
+			llValue = llValue * 10 + ( *p - L'0' );
+		pEnd = p + 1;
+	}
+	if ( fNegative )
+		llValue = -llValue;
+	if ( ppEnd != NULL )
+		*ppEnd = (wchar_t *)pEnd;
+	return (int32_t)__max( INT32_MIN, __min( INT32_MAX, llValue ) );
+}
+
+
+int SGPswscanf( const wchar_t *pString, const wchar_t *pFormat, ... )
+{
+	va_list Args;
+	wchar_t *pEnd;
+	int32_t iValue = SGPwcstol( pString, &pEnd, 10 );
+
+	if ( pEnd == pString )
+	{
+		while ( IsWideSpace( *pString ) )
+			pString++;
+		return *pString == L'\0' ? -1 : 0;
+	}
+
+	va_start( Args, pFormat );
+	if ( SGPwcsncmp( pFormat, L"%hu", 3 ) == 0 )
+		*va_arg( Args, uint16_t * ) = (uint16_t)iValue;
+	else
+		*va_arg( Args, int32_t * ) = iValue;
+	va_end( Args );
+	return 1;
 }
 
 
@@ -162,7 +350,7 @@ static int FormatText( TEXT_BUFFER *pBuffer, const char *pNarrowFormat, const wc
 		}
 
 		// Flags
-		while ( ( Char = FormatChar( pNarrowFormat, pWideFormat, uiPos ) ) != L'\0' && wcschr( L"-+ #0", Char ) != NULL )
+		while ( ( Char = FormatChar( pNarrowFormat, pWideFormat, uiPos ) ) != L'\0' && SGPwcschr( L"-+ #0", Char ) != NULL )
 		{
 			if ( Char == L'-' )
 				fLeft = 1;

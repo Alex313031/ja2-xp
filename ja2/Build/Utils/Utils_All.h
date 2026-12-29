@@ -1,7 +1,6 @@
 #ifndef __UTILS_ALL_H
 #define __UTILS_ALL_H
 
-#pragma message("GENERATED PCH FOR UTILS PROJECT.")
 
 #include "Types.h"
 #include "Animated_ProgressBar.h"
@@ -63,7 +62,6 @@
 #include "WordWrap.h"
 #include "message.h"
 #include <string.h>
-#include "Mutex_Manager.h"
 #include "local.h"
 #include "Map_Screen_Interface_Bottom.h"
 #include "soundman.h"

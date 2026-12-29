@@ -12,7 +12,9 @@ static int giFailed = 0;
 		int n = SGPswprintf( z, lengthof( z ), __VA_ARGS__ ); \
 		if ( wcscmp( z, expected ) != 0 || n != (int)wcslen( expected ) ) \
 		{ \
-			printf( "line %d: got \"%ls\", expected \"%ls\"\n", __LINE__, z, expected ); \
+			char zLine[ 500 ]; \
+			SGPsprintf( zLine, lengthof( zLine ), "line %d: got \"%S\", expected \"%S\"", __LINE__, z, expected ); \
+			puts( zLine ); \
 			giFailed++; \
 		} \
 	} while ( 0 )
@@ -68,6 +70,30 @@ int main( void )
 
 	CHECK_TRUE( stricmp( "ABC", "abc" ) == 0 && stricmp( "ab", "abc" ) < 0 && strnicmp( "ABx", "aby", 2 ) == 0 );
 	CHECK_TRUE( wcsicmp( L"ABC", L"abc" ) == 0 && wcsicmp( L"b", L"A" ) > 0 );
+
+	// Wide character functions
+	{
+		wchar_t z[ 20 ] = L"\nab\n\nc";
+		int32_t iNumber = 0;
+		uint16_t usNumber[ 2 ] = { 0, 7 };
+		wchar_t *pEnd;
+
+		CHECK_TRUE( wcscmp( wcstok( z, L"\n" ), L"ab" ) == 0 );
+		CHECK_TRUE( wcscmp( wcstok( NULL, L"\n" ), L"c" ) == 0 );
+		CHECK_TRUE( wcstok( NULL, L"\n" ) == NULL );
+		wcscpy( z, L"abc" );
+		CHECK_TRUE( wcslen( wcscat( z, L"def" ) ) == 6 && wcscmp( z, L"abcdef" ) == 0 );
+		CHECK_TRUE( wcscmp( wcsncat( z, L"ghi", 2 ), L"abcdefgh" ) == 0 );
+		CHECK_TRUE( wcsstr( z, L"cd" ) == z + 2 && wcsstr( z, L"x" ) == NULL && wcsstr( z, L"" ) == z );
+		CHECK_TRUE( wcschr( z, L'b' ) == z + 1 && wcschr( z, L'x' ) == NULL );
+		wcsncpy( z, L"xy", 5 );
+		CHECK_TRUE( z[ 1 ] == L'y' && z[ 2 ] == 0 && z[ 4 ] == 0 && z[ 5 ] == L'f' );
+		CHECK_TRUE( wcstol( L" -12x", &pEnd, 10 ) == -12 && *pEnd == L'x' );
+		CHECK_TRUE( wcstol( L"99999999999", NULL, 10 ) == INT32_MAX );
+		CHECK_TRUE( swscanf( L"250,@", L"%d%*s", &iNumber ) == 1 && iNumber == 250 );
+		CHECK_TRUE( swscanf( L"75", L"%hu", &usNumber[ 0 ] ) == 1 && usNumber[ 0 ] == 75 && usNumber[ 1 ] == 7 );
+		CHECK_TRUE( swscanf( L"abc", L"%d", &iNumber ) == 0 && swscanf( L"", L"%d", &iNumber ) == -1 );
+	}
 
 	printf( "%d checks failed\n", giFailed );
 	return giFailed != 0;

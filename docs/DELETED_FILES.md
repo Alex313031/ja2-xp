@@ -12,6 +12,8 @@ Names as in the original. Paths starting with `SGP/` mean `Standard Gaming Platf
 | `SGP/RegInst.c/.h`, `Install.c/.h` | Windows registry access, the game stores nothing there |
 | `SGP/WinFont.c/.h` | Windows fonts, only used by the Taiwanese version (`WINFONTS` is not defined) |
 | `SGP/DbMan.c/.h` | Old database manager, not used by JA2 (replaced by `LibraryDataBase.c`) |
+| `SGP/Mutex Manager.c/.h` | Not used, all calls were commented out |
+| `SGP/video_private.h` | Access to DirectDraw objects, not used |
 | `SGP/Flic.c`, `flic.h` | FLIC video player, not part of the original project files |
 | `SGP/Compression.c/.h`, `ZLIB.H`, `ZCONF.H` | Only used without `NO_ZLIB_COMPRESSION`, which the original always defines. The zlib library itself was missing |
 | `ja2/Build/Utils/Win Util.c/.h`, `dsutil.c/.h` | Microsoft DirectSound sample code, not used |

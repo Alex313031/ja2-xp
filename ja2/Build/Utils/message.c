@@ -11,7 +11,6 @@
 	#include "Timer_Control.h"
 	#include "Render_Dirty.h"
 	#include "renderworld.h"
-	#include "Mutex_Manager.h"
 	#include "local.h"
 	#include "Interface.h"
 	#include "Map_Screen_Interface_Bottom.h"

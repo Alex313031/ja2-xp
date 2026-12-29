@@ -83,3 +83,8 @@ target_link_libraries(ja2 PRIVATE ${JA2_MODULES})
 if(NOT WIN32)
     target_link_libraries(ja2 PRIVATE m)
 endif()
+
+# --- Tests, run with "ctest" ---
+
+enable_testing()
+add_subdirectory(tests)

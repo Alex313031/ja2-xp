@@ -17,7 +17,6 @@ ja2_add_module(sgp
     line.c
     MemMan.c
     mousesystem.c
-    Mutex_Manager.c
     PCX.C
     Random.c
     sgp.c

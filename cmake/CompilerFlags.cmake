@@ -6,6 +6,9 @@ target_compile_options(ja2_flags INTERFACE
     -fsigned-char           # plain char is signed (it is unsigned on ARM)
     -fwrapv                 # signed integers wrap around on overflow
     -fno-strict-aliasing    # memory is accessed through different pointer types
+    -fshort-wchar           # wchar_t has 2 bytes like on Windows. The game mixes it
+                            # with UINT16 everywhere. The wide character functions of
+                            # the C library must not be used, see Compat.h
     -ffp-contract=off       # same float results on CPUs with fused multiply-add
 
     # These are always bugs, especially on 64-bit systems:
