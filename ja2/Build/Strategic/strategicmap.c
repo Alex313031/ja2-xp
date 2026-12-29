@@ -116,7 +116,7 @@ extern void CalculateNonPersistantPBIInfo();
 
 extern void MapScreenDefaultOkBoxCallback( UINT8 bExitValue );
 
-BOOLEAN		gfGettingNameFromSaveLoadScreen;
+extern BOOLEAN		gfGettingNameFromSaveLoadScreen;		// defined in SaveLoadScreen.c
 
 INT16			gWorldSectorX = 0;
 INT16			gWorldSectorY = 0;

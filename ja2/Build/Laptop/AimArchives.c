@@ -104,7 +104,7 @@ UINT32		guiOldAim;
 UINT32		guiPageButtons;
 UINT32		guiAlumniPopUp;
 UINT32		guiPopUpPic;
-UINT32		guiDoneButton;
+extern UINT32		guiDoneButton;		// defined in Options_Screen.c
 
 UINT8			gubPageNum;
 UINT8			gunAlumniButtonDown=255;

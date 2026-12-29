@@ -26,7 +26,7 @@ typedef struct
 } TILE_CACHE_STRUCT;
 
 
-TILE_CACHE_ELEMENT		*gpTileCache;
+extern TILE_CACHE_ELEMENT		*gpTileCache;
 
 
 

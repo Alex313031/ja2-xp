@@ -104,7 +104,7 @@ extern INT32 giTimeCompressSpeeds[ NUM_TIME_COMPRESS_SPEEDS ];
 
 
 // compress mode now in use
-INT32 giTimeCompressMode;
+extern INT32 giTimeCompressMode;
 
 
 enum

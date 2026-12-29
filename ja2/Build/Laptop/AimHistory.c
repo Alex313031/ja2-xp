@@ -52,11 +52,11 @@
 
 #define	AIM_HISTORY_SPACE_BETWEEN_PARAGRAPHS	8
 
-UINT32		guiBottomButton;
-UINT32		guiBottomButton2;
-UINT32		guiContentButton;
+extern UINT32		guiBottomButton;		// defined in aim.c
+extern UINT32		guiBottomButton2;		// defined in aim.c
+extern UINT32		guiContentButton;		// defined in AimPolicies.c
 
-UINT8			gubCurPageNum;
+extern UINT8			gubCurPageNum;		// defined in AimPolicies.c
 BOOLEAN		gfInToc =  FALSE;
 UINT8			gubAimHistoryMenuButtonDown=255;
 BOOLEAN		gfExitingAimHistory;

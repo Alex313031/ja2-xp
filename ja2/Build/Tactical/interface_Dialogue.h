@@ -45,7 +45,7 @@ typedef struct
 
 
 // GLOBAL NPC STRUCT
-NPC_DIALOGUE_TYPE		gTalkPanel;
+extern NPC_DIALOGUE_TYPE		gTalkPanel;
 
 
 
@@ -366,7 +366,7 @@ extern INT8 gbHospitalPriceModifier;
 extern UINT32 CalcPatientMedicalCost( SOLDIERTYPE * pSoldier );
 extern UINT32 CalcMedicalCost( UINT8 ubId );
 
-BOOLEAN							gfInTalkPanel;
+extern BOOLEAN							gfInTalkPanel;
 
 
 

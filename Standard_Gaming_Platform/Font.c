@@ -44,7 +44,7 @@
 //
 //*******************************************************
 
-SGPPaletteEntry gSgpPalette[256];
+extern SGPPaletteEntry gSgpPalette[256];		// defined in video.c
 
 typedef struct
 {

@@ -55,13 +55,13 @@
 #define BTN_Y 53
 
 // graphics handles
-UINT32 guiTITLE;
+extern UINT32 guiTITLE;		// defined in finances.c
 //UINT32 guiGREYFRAME;
-UINT32 guiTOP;
+extern UINT32 guiTOP;		// defined in finances.c
 //UINT32 guiMIDDLE;
 //UINT32 guiBOTTOM;
 //UINT32 guiLINE;
-UINT32 guiLONGLINE;
+extern UINT32 guiLONGLINE;		// defined in finances.c
 UINT32 guiSHADELINE;
 //UINT32 guiVERTLINE;
 //UINT32 guiBIGBOX;

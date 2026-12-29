@@ -100,6 +100,9 @@
 	#include "Arms_Dealer_Init.h"
 #endif
 
+// These were defined in Overhead.h
+TacticalStatusType gTacticalStatus;
+
 extern UINT8	gubAICounter;
 
 
@@ -155,7 +158,7 @@ extern BOOLEAN gfSurrendered;
 #define         START_DEMO_SCENE                3
 #define   NUM_RANDOM_SCENES   4
 
-INT8 gDebugStr[128];
+extern INT8 gDebugStr[128];		// defined in Sys_Globals.c
 
 #ifdef NETWORKED
 extern  BYTE                    gfAmIHost;

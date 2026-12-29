@@ -75,9 +75,9 @@ BOOLEAN fWaitAFrame = FALSE;
 BOOLEAN fNewFilesInFileViewer = FALSE;
 
 // graphics handles
-UINT32 guiTITLE;
+extern UINT32 guiTITLE;		// defined in finances.c
 UINT32 guiFileBack;
-UINT32 guiTOP;
+extern UINT32 guiTOP;		// defined in finances.c
 UINT32 guiHIGHLIGHT;
 
 

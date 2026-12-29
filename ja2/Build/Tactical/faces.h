@@ -155,7 +155,7 @@ typedef struct
 } FACETYPE;
 
 // GLOBAL FOR FACES LISTING
-FACETYPE	gFacesData[ NUM_FACE_SLOTS ];
+extern FACETYPE	gFacesData[ NUM_FACE_SLOTS ];
 
 // FACE HANDLING
 //

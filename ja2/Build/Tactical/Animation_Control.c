@@ -17,6 +17,9 @@
 	#include "Points.h"
 #endif
 
+// These were defined in Animation_Control.h
+ANI_SPEED_DEF gubAnimCrawlSpeeds[ TOTALBODYTYPES ];
+
 // Defines for Anim inst reading, taken from orig Jagged
 #define	ANIMFILENAME					"BINARYDATA\\ja2bin.dat"
 

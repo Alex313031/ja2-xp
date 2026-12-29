@@ -157,8 +157,8 @@ INT32		guiPoliciesMenuButtonImage;
 
 
 
-UINT32		guiBottomButton;
-UINT32		guiBottomButton2;
+extern UINT32		guiBottomButton;		// defined in aim.c
+extern UINT32		guiBottomButton2;		// defined in aim.c
 UINT8			gubCurPageNum;
 BOOLEAN		gfInPolicyToc =  FALSE;
 BOOLEAN		gfInAgreementPage = FALSE;

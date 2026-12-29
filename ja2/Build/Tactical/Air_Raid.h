@@ -25,7 +25,7 @@ extern BOOLEAN gfInAirRaid;
 // what ari raid mode are we in?
 extern UINT8 gubAirRaidMode;
 
-enum
+typedef enum
 {
 	AIR_RAID_TRYING_TO_START,
 	AIR_RAID_START,

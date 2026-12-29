@@ -3,7 +3,10 @@
 
 //ONLY ONE OF THESE CAN BE DEFINED AT A TIME!
 
-#define ENGLISH
+// The build system normally defines the language, see JA2_LANGUAGE in CMakeLists.txt
+#if !defined( ENGLISH ) && !defined( GERMAN ) && !defined( RUSSIAN ) && !defined( DUTCH ) && !defined( POLISH ) && !defined( FRENCH ) && !defined( ITALIAN )
+	#define ENGLISH
+#endif
 //#define GERMAN
 //#define RUSSIAN
 //#define DUTCH

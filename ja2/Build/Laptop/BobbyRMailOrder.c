@@ -277,8 +277,8 @@ INT32		guiBobbyRBackImage;
 
 //Home Button
 void BtnBobbyRHomeCallback(GUI_BUTTON *btn,INT32 reason);
-UINT32	guiBobbyRHome;
-INT32		guiBobbyRHomeImage;
+extern UINT32	guiBobbyRHome;		// defined in BobbyRGuns.c
+extern INT32		guiBobbyRHomeImage;		// defined in BobbyRGuns.c
 
 //Goto Shipment Page Button
 void BtnBobbyRGotoShipmentPageCallback(GUI_BUTTON *btn,INT32 reason);

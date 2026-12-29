@@ -10,6 +10,9 @@
 	#include "gameloop.h"
 #endif
 
+// These were defined in Sys_Globals.h
+UINT8 gubErrorText[ 200 ];
+
 
 // External globals
 UINT8					gubFilename[ 200 ];

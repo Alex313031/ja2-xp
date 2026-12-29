@@ -72,7 +72,7 @@ BOOLEAN gfRedrawFloristGallery=FALSE;
 BOOLEAN		FloristGallerySubPagesVisitedFlag[ 4 ];
 
 //Floral buttons
-INT32		guiGalleryButtonImage;
+extern INT32		guiGalleryButtonImage;		// defined in florist.c
 void		BtnGalleryFlowerButtonCallback(GUI_BUTTON *btn,INT32 reason);
 UINT32	guiGalleryButton[ FLOR_GALLERY_NUMBER_FLORAL_BUTTONS ];
 

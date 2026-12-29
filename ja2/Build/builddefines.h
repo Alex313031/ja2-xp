@@ -20,13 +20,19 @@
 
 // Do combinations
 #ifdef JA2TESTVERSION
-	#define JA2BETAVERSION
-	#define JA2EDITOR
+	#ifndef JA2BETAVERSION
+		#define JA2BETAVERSION
+	#endif
+	#ifndef JA2EDITOR
+		#define JA2EDITOR
+	#endif
 #endif
 
 #ifdef JA2BETAVERSION
 	#define SGP_DEBUG
-	#define	FORCE_ASSERTS_ON
+	#ifndef FORCE_ASSERTS_ON
+		#define FORCE_ASSERTS_ON
+	#endif
 	#define SGP_VIDEO_DEBUGGING
 #endif
 

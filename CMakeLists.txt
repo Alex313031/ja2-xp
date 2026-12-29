@@ -42,6 +42,7 @@ target_compile_definitions(ja2_common INTERFACE
     PRECOMPILEDHEADERS
     JA2_PRECOMPILED_HEADERS
     NO_ZLIB_COMPRESSION
+    $<$<CONFIG:Debug>:FORCE_ASSERTS_ON>
     ${JA2_LANGUAGE}
     $<$<BOOL:${JA2_DEMO}>:JA2DEMO>
     $<$<BOOL:${JA2_DEMO_ADS}>:JA2DEMOADS>
@@ -66,6 +67,8 @@ target_include_directories(ja2_common INTERFACE
 set(JA2_MODULES "" CACHE INTERNAL "")
 function(ja2_add_module name)
     add_library(ja2_${name} OBJECT ${ARGN})
+    # A few original files end in an upper case .C, which would mean C++
+    set_source_files_properties(${ARGN} PROPERTIES LANGUAGE C)
     target_link_libraries(ja2_${name} PUBLIC ja2_common)
     set(JA2_MODULES ${JA2_MODULES} ja2_${name} CACHE INTERNAL "")
 endfunction()
@@ -81,6 +84,7 @@ add_subdirectory(ja2/Build/Utils)
 add_subdirectory(ja2/Build/TacticalAI)
 
 add_executable(ja2 WIN32)
+set_target_properties(ja2 PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 target_link_libraries(ja2 PRIVATE ${JA2_MODULES})
 if(NOT WIN32)
     target_link_libraries(ja2 PRIVATE m)

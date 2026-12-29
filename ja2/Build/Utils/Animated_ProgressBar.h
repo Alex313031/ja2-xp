@@ -27,7 +27,7 @@ typedef struct PROGRESSBAR
 	double rLastActual;
 }PROGRESSBAR;
 
-PROGRESSBAR *pBar[ MAX_PROGRESSBARS ];
+extern PROGRESSBAR *pBar[ MAX_PROGRESSBARS ];
 
 void CreateLoadingScreenProgressBar();
 void RemoveLoadingScreenProgressBar();

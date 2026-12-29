@@ -301,7 +301,7 @@ POINT pPersonnelScreenPoints[]=
 
 
 UINT32 guiSCREEN;
-UINT32 guiTITLE;
+extern UINT32 guiTITLE;		// defined in finances.c
 UINT32 guiFACE;
 UINT32 guiDEPARTEDTEAM;
 UINT32 guiCURRENTTEAM;

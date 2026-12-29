@@ -84,6 +84,11 @@
 	#include "overhead_map.h"
 #endif
 
+// These were defined in Soldier_Control.h
+PaletteSubRangeType *gpPaletteSubRanges;
+PaletteReplacementType *gpPalRep;
+UINT8 *gubpNumReplacementsPerRange;
+
 extern INT16 DirIncrementer[8];
 
 #define		PALETTEFILENAME							"BINARYDATA\\ja2pal.dat"

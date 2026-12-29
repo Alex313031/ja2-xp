@@ -71,6 +71,11 @@
 	#include "MessageBoxScreen.h"
 #endif
 
+// These were defined in Interface_Panels.h
+INT8 gbNewItem[ NUM_INV_SLOTS ];
+MOUSE_REGION gSMPanelRegion;
+TEAM_PANEL_SLOTS_TYPE gTeamPanel[ NUM_TEAM_SLOTS ];
+
 
 
 

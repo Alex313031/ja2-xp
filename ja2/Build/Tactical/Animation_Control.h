@@ -123,7 +123,7 @@ typedef struct
 
 
 // Enumeration of animation states
-enum
+typedef enum
 {
 	WALKING = 0,
 	STANDING,
@@ -535,18 +535,18 @@ enum
  
 
 
-UINT16						gusAnimInst[ MAX_ANIMATIONS ][ MAX_FRAMES_PER_ANIM ];
-ANIMCONTROLTYPE		gAnimControl[ NUMANIMATIONSTATES ];
+extern UINT16						gusAnimInst[ MAX_ANIMATIONS ][ MAX_FRAMES_PER_ANIM ];
+extern ANIMCONTROLTYPE		gAnimControl[ NUMANIMATIONSTATES ];
 
-ANI_SPEED_DEF gubAnimWalkSpeeds[ TOTALBODYTYPES ];
-ANI_SPEED_DEF gubAnimRunSpeeds[ TOTALBODYTYPES ];
-ANI_SPEED_DEF gubAnimSwatSpeeds[ TOTALBODYTYPES ];
-ANI_SPEED_DEF gubAnimCrawlSpeeds[ TOTALBODYTYPES ];
-UINT8 gubMaxActionPoints[ TOTALBODYTYPES ];
+extern ANI_SPEED_DEF gubAnimWalkSpeeds[ TOTALBODYTYPES ];
+extern ANI_SPEED_DEF gubAnimRunSpeeds[ TOTALBODYTYPES ];
+extern ANI_SPEED_DEF gubAnimSwatSpeeds[ TOTALBODYTYPES ];
+extern ANI_SPEED_DEF gubAnimCrawlSpeeds[ TOTALBODYTYPES ];
+extern UINT8 gubMaxActionPoints[ TOTALBODYTYPES ];
 
 
 // OK, this array contains definitions for random animations based on bodytype, total # allowed, and what is in their hand....
-RANDOM_ANI_DEF	gRandomAnimDefs[ TOTALBODYTYPES ][ MAX_RANDOM_ANIMS_PER_BODYTYPE ];
+extern RANDOM_ANI_DEF	gRandomAnimDefs[ TOTALBODYTYPES ][ MAX_RANDOM_ANIMS_PER_BODYTYPE ];
 
 // Corpse Defines
 extern UINT16 gubAnimSurfaceCorpseID[ TOTALBODYTYPES ][ NUMANIMATIONSTATES ];

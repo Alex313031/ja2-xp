@@ -74,6 +74,15 @@
 	#include "LOS.h"
 #endif
 
+// These were defined in Handle_UI.h
+BOOLEAN gfUIBodyHitLocation;
+BOOLEAN gfUISelectiveTargetFound;
+UINT16 gusUISelectiveTargetID;
+UINT32 guiUISelectiveTargetFlags;
+BOOLEAN gfUIFullTargetFound;
+UINT16 gusUIFullTargetID;
+UINT32 guiUIFullTargetFlags;
+
 
 #define MAX_ON_DUTY_SOLDIERS 6
 

@@ -189,6 +189,6 @@ BOOLEAN TextInputMode();
 void InitClipboard();
 void KillClipboard();
 
-BOOLEAN gfNoScroll;
+extern BOOLEAN gfNoScroll;
 
 #endif

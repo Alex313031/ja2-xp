@@ -55,6 +55,9 @@
 	#include "GameSettings.h"
 #endif
 
+// These were defined in Interface.h
+UINT32 guiPORTRAITICONS;
+
 #define ARROWS_X_OFFSET			10
 #define	ARROWS_HEIGHT				20
 #define	ARROWS_WIDTH				20
@@ -195,7 +198,7 @@ typedef enum
 INT32					iActionIcons[ NUM_ICONS ];
 
 // GLOBAL INTERFACE SURFACES
-UINT32					guiRENDERBUFFER;
+extern UINT32					guiRENDERBUFFER;		// defined in sysutil.c
 UINT32					guiINTEXT;
 UINT32					guiCLOSE;
 UINT32					guiDEAD;

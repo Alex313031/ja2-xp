@@ -19,13 +19,13 @@
 #define	ADJUST_Y_FOR_HEIGHT( pos, y )				( y -= gpWorldLevelData[ pos ].sHeight )					
 
 
-UINT8 gOppositeDirection[ NUM_WORLD_DIRECTIONS ];
-UINT8 gTwoCCDirection[ NUM_WORLD_DIRECTIONS ];
-UINT8 gTwoCDirection[ NUM_WORLD_DIRECTIONS ];
-UINT8 gOneCDirection[ NUM_WORLD_DIRECTIONS ];
-UINT8 gOneCCDirection[ NUM_WORLD_DIRECTIONS ];
+extern UINT8 gOppositeDirection[ NUM_WORLD_DIRECTIONS ];
+extern UINT8 gTwoCCDirection[ NUM_WORLD_DIRECTIONS ];
+extern UINT8 gTwoCDirection[ NUM_WORLD_DIRECTIONS ];
+extern UINT8 gOneCDirection[ NUM_WORLD_DIRECTIONS ];
+extern UINT8 gOneCCDirection[ NUM_WORLD_DIRECTIONS ];
 
-UINT8 gPurpendicularDirection[ NUM_WORLD_DIRECTIONS ][ NUM_WORLD_DIRECTIONS ];
+extern UINT8 gPurpendicularDirection[ NUM_WORLD_DIRECTIONS ][ NUM_WORLD_DIRECTIONS ];
 
 // Macros
 

@@ -235,7 +235,7 @@ enum
 
 
 // Enumerate directions
-enum
+typedef enum
 {
 	NORTH = 0,
 	NORTHEAST,
@@ -302,7 +302,7 @@ enum
 
 
 // boxing state
-enum
+typedef enum
 {
 	NOT_BOXING = 0,
 	BOXING_WAITING_FOR_PLAYER,

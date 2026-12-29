@@ -16,7 +16,7 @@
 
 
 
-CHAR8 TileSurfaceFilenames[NUMBEROFTILETYPES][32];
+extern CHAR8 TileSurfaceFilenames[NUMBEROFTILETYPES][32];		// defined in worlddef.c
 BOOLEAN gfForceBuildShadeTables = FALSE;
 
 #ifdef JA2TESTVERSION

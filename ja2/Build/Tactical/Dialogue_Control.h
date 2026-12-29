@@ -5,7 +5,7 @@
 #include "gamescreen.h"
 
 // An enumeration for dialog quotes
-enum
+typedef enum
 {
 	// 0
 	QUOTE_SEE_ENEMY = 0,

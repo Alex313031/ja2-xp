@@ -14,8 +14,8 @@
 #endif
 
 
-UINT8			gubCurrentSortMode;
-UINT8			gubCurrentListMode;
+extern UINT8			gubCurrentSortMode;		// defined in AimSort.c
+extern UINT8			gubCurrentListMode;		// defined in AimSort.c
 extern UINT8			gbCurrentIndex;
 
 

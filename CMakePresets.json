@@ -1,0 +1,142 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 21,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}"
+        },
+        {
+            "name": "linux-debug",
+            "inherits": "base",
+            "displayName": "Linux debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "linux-asan",
+            "inherits": "base",
+            "displayName": "Linux debug with sanitizers",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "JA2_SANITIZE": "ON"
+            }
+        },
+        {
+            "name": "linux-release",
+            "inherits": "base",
+            "displayName": "Linux release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "windows-release",
+            "inherits": "base",
+            "displayName": "Windows release (MinGW-w64)",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_SYSTEM_NAME": "Windows",
+                "CMAKE_C_COMPILER": "x86_64-w64-mingw32-gcc",
+                "CMAKE_RC_COMPILER": "x86_64-w64-mingw32-windres"
+            }
+        },
+        {
+            "name": "macos-release",
+            "inherits": "base",
+            "displayName": "macOS release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "linux-debug-demo",
+            "inherits": "linux-debug",
+            "displayName": "Linux debug, demo version",
+            "cacheVariables": {
+                "JA2_DEMO": "ON"
+            }
+        },
+        {
+            "name": "linux-asan-demo",
+            "inherits": "linux-asan",
+            "displayName": "Linux debug with sanitizers, demo version",
+            "cacheVariables": {
+                "JA2_DEMO": "ON"
+            }
+        },
+        {
+            "name": "linux-release-demo",
+            "inherits": "linux-release",
+            "displayName": "Linux release, demo version",
+            "cacheVariables": {
+                "JA2_DEMO": "ON"
+            }
+        },
+        {
+            "name": "windows-release-demo",
+            "inherits": "windows-release",
+            "displayName": "Windows release (MinGW-w64), demo version",
+            "cacheVariables": {
+                "JA2_DEMO": "ON"
+            }
+        },
+        {
+            "name": "macos-release-demo",
+            "inherits": "macos-release",
+            "displayName": "macOS release, demo version",
+            "cacheVariables": {
+                "JA2_DEMO": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "linux-debug",
+            "configurePreset": "linux-debug"
+        },
+        {
+            "name": "linux-asan",
+            "configurePreset": "linux-asan"
+        },
+        {
+            "name": "linux-release",
+            "configurePreset": "linux-release"
+        },
+        {
+            "name": "windows-release",
+            "configurePreset": "windows-release"
+        },
+        {
+            "name": "macos-release",
+            "configurePreset": "macos-release"
+        },
+        {
+            "name": "linux-debug-demo",
+            "configurePreset": "linux-debug-demo"
+        },
+        {
+            "name": "linux-asan-demo",
+            "configurePreset": "linux-asan-demo"
+        },
+        {
+            "name": "linux-release-demo",
+            "configurePreset": "linux-release-demo"
+        },
+        {
+            "name": "windows-release-demo",
+            "configurePreset": "windows-release-demo"
+        },
+        {
+            "name": "macos-release-demo",
+            "configurePreset": "macos-release-demo"
+        }
+    ]
+}

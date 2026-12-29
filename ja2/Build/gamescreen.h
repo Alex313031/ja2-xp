@@ -14,9 +14,9 @@ void FadeOutGameScreen( );
 typedef void (*MODAL_HOOK)( void );	
 
 
-BOOLEAN	gfGameScreenLocateToSoldier;
-BOOLEAN	gfEnteringMapScreen;
-UINT8		gubPreferredInitialSelectedGuy;
+extern BOOLEAN	gfGameScreenLocateToSoldier;
+extern BOOLEAN	gfEnteringMapScreen;
+extern UINT8		gubPreferredInitialSelectedGuy;
 
 
 void EnterMapScreen( );

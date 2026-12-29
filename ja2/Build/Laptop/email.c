@@ -210,7 +210,7 @@ BOOLEAN gfPageButtonsWereCreated = FALSE;
 
 // mouse regions
 MOUSE_REGION pEmailRegions[MAX_MESSAGES_PAGE];
-MOUSE_REGION pScreenMask;
+extern MOUSE_REGION pScreenMask;		// defined in laptop.c
 MOUSE_REGION pDeleteScreenMask;
 
 // the email info struct to speed up email

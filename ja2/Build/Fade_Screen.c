@@ -16,7 +16,7 @@
 
 #define  SQUARE_STEP			8
 
-UINT32	guiExitScreen;
+extern UINT32	guiExitScreen;		// defined in laptop.c
 BOOLEAN	gfFadeInitialized = FALSE;
 INT8		gbFadeValue;
 INT16		gsFadeLimit;

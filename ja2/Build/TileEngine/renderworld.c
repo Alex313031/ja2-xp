@@ -55,6 +55,9 @@
 
 #include "ETRLE_Blit.h"
 
+// These were defined in renderworld.h
+INT16 gCenterWorldX, gCenterWorldY;
+
 
 extern INT8 gDebugStr[128];
 extern BOOLEAN fLandLayerDirty = TRUE;

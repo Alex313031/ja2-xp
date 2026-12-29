@@ -1148,20 +1148,6 @@ BOOLEAN ExternalSaveMap( UINT16 *szFilename )
 #include "Types.h"
 #include "screenids.h"
 
-UINT32 LoadSaveScreenInit()
-{
-	return TRUE ;
-}
-
-UINT32	LoadSaveScreenHandle( )
-{
-	//If this screen ever gets set, then this is a bad thing -- endless loop
-	return ERROR_SCREEN ;
-}
-
-UINT32 LoadSaveScreenShutdown( )
-{
-	return TRUE ;
-}
+// see jascreens.c
 
 #endif

@@ -15,7 +15,7 @@ extern INT16 gsCoverValue[WORLD_MAX];
 
 // AI actions
 
-enum
+typedef enum
 {
 	CALL_NONE = 0,
 	CALL_1_PREY,
@@ -95,7 +95,7 @@ typedef enum
 } ActionType;
 
 
-enum
+typedef enum
 {
 	QUOTE_ACTION_ID_CHECKFORDEST = 1,
 	QUOTE_ACTION_ID_TURNTOWARDSPLAYER,

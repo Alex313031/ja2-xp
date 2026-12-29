@@ -229,19 +229,19 @@ typedef struct
 
 
 // World Data
-MAP_ELEMENT			*gpWorldLevelData;
+extern MAP_ELEMENT			*gpWorldLevelData;
 
 // World Movement Costs
-UINT8						gubWorldMovementCosts[ WORLD_MAX ][MAXDIR][2];
+extern UINT8						gubWorldMovementCosts[ WORLD_MAX ][MAXDIR][2];
 
 
-UINT8						gubCurrentLevel;
-INT32						giCurrentTilesetID;
+extern UINT8						gubCurrentLevel;
+extern INT32						giCurrentTilesetID;
 
-HVOBJECT				hRenderVObject;
-UINT32					gSurfaceMemUsage;
+extern HVOBJECT				hRenderVObject;
+extern UINT32					gSurfaceMemUsage;
 
-CHAR8						gzLastLoadedFile[ 260 ];
+extern CHAR8						gzLastLoadedFile[ 260 ];
 
 extern INT16		gsRecompileAreaTop;
 extern INT16		gsRecompileAreaLeft;

@@ -610,8 +610,8 @@ MOUSE_REGION gTeamListDestinationRegion[ MAX_CHARACTER_COUNT ];
 MOUSE_REGION gTeamListContractRegion[ MAX_CHARACTER_COUNT ];
 
 
-OBJECTTYPE		gItemPointer;
-SOLDIERTYPE		*gpItemPointerSoldier;
+extern OBJECTTYPE		gItemPointer;		// defined in Interface_Items.c
+extern SOLDIERTYPE		*gpItemPointerSoldier;		// defined in Interface_Items.c
 
 PathStPtr gpCharacterPreviousMercPath[ MAX_CHARACTER_COUNT ];
 PathStPtr gpHelicopterPreviousMercPath = NULL;

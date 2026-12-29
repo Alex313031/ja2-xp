@@ -3816,20 +3816,6 @@ void ReloadMap()
 #include "Types.h"
 #include "screenids.h"
 
-UINT32 EditScreenInit()
-{
-	return TRUE ;
-}
-
-UINT32	EditScreenHandle( )
-{
-	//If this screen ever gets set, then this is a bad thing -- endless loop
-	return ERROR_SCREEN ;
-}
-
-UINT32 EditScreenShutdown( )
-{
-	return TRUE ;
-}
+// see jascreens.c
 
 #endif

@@ -174,7 +174,7 @@ UINT32		guiCurrentlySelectedFlowerImage;
 UINT32		guiNameBox;
 UINT32		guiPersonalSentiments;
 UINT32		guiFlowerOrderCheckBoxButtonImage;
-UINT32		guiDropDownBorder;
+extern UINT32		guiDropDownBorder;		// defined in BobbyRMailOrder.c
 
 
 BOOLEAN		gfFLoristCheckBox0Down = FALSE;			// next day delviery

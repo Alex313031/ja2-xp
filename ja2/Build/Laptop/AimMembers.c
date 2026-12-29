@@ -390,7 +390,7 @@ BOOLEAN		gfVideoFaceActive=FALSE;
 
 UINT8			gubPopUpBoxAction = AIM_POPUP_NOTHING;
 BOOLEAN		gfRedrawScreen = FALSE;
-UINT8			gubContractLength;
+extern UINT8			gubContractLength;		// defined in Merc_Contract.c
 BOOLEAN		gfBuyEquipment;
 INT32			giContractAmount=0;
 INT32			giMercFaceIndex;

@@ -22,7 +22,7 @@ typedef INT32 FIXEDPT;
 
 #define	OK_CHANCE_TO_GET_THROUGH		10
 
-enum
+typedef enum
 {
 	COLLISION_NONE,
 	COLLISION_GROUND,
