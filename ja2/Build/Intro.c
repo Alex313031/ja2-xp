@@ -504,6 +504,13 @@ void DisplaySirtechSplashScreen()
 	FilenameForBPP("INTERFACE\\SirtechSplash.sti", VObjectDesc.ImageFile);
 
 //	FilenameForBPP("INTERFACE\\TShold.sti", VObjectDesc.ImageFile);
+
+#ifdef JA2DEMO
+	// The data of the demo has no such picture
+	if( !FileExists( VObjectDesc.ImageFile ) )
+		return;
+#endif
+
 	if( !AddVideoObject(&VObjectDesc, &uiLogoID) )
 	{	
 		AssertMsg( 0, String( "Failed to load %s", VObjectDesc.ImageFile ) );

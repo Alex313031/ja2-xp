@@ -643,9 +643,9 @@ void			DisplayTheSkiDropItemToGroundString();
 
 UINT32		EvaluateInvSlot( INVENTORY_IN_SLOT *pInvSlot );
 
-void			BuildItemHelpTextString( wchar_t sString[], INVENTORY_IN_SLOT *pInv, UINT8 ubScreenArea );
-void			BuildRepairTimeString( wchar_t sString[], UINT32 uiTimeInMinutesToFixItem );
-void			BuildDoneWhenTimeString( wchar_t sString[], UINT8 ubArmsDealer, UINT16 usItemIndex, UINT8 ubElement );
+void			BuildItemHelpTextString( wchar_t sString[], UINT32 uiLength, INVENTORY_IN_SLOT *pInv, UINT8 ubScreenArea );
+void			BuildRepairTimeString( wchar_t sString[], UINT32 uiLength, UINT32 uiTimeInMinutesToFixItem );
+void			BuildDoneWhenTimeString( wchar_t sString[], UINT32 uiLength, UINT8 ubArmsDealer, UINT16 usItemIndex, UINT8 ubElement );
 
 void DisableAllDealersInventorySlots( void );
 void EnableAllDealersInventorySlots( void );
@@ -2672,7 +2672,7 @@ UINT32 DisplayInvSlot( UINT8 ubSlotNum, UINT16 usItemIndex, UINT16 usPosX, UINT1
 			Assert( gpTempDealersInventory[ ubSlotNum ].sSpecialItemElement != -1);
 			ubElement = (UINT8) gpTempDealersInventory[ ubSlotNum ].sSpecialItemElement;
 
-			BuildDoneWhenTimeString( zTemp, gbSelectedArmsDealerID, usItemIndex, ubElement );
+			BuildDoneWhenTimeString( zTemp, lengthof( zTemp ), gbSelectedArmsDealerID, usItemIndex, ubElement );
 			DrawTextToScreen( zTemp, (UINT16)(usPosX+SKI_INV_PRICE_OFFSET_X), (UINT16)(usPosY+SKI_INV_PRICE_OFFSET_Y), SKI_INV_SLOT_WIDTH, SKI_ITEM_DESC_FONT, SKI_ITEM_PRICE_COLOR, FONT_MCOLOR_BLACK, FALSE, CENTER_JUSTIFIED );
 
 			//if the item belongs to a merc
@@ -3398,7 +3398,7 @@ void SetSkiRegionHelpText( INVENTORY_IN_SLOT *pInv, MOUSE_REGION *pRegion, UINT8
 
 	Assert( pRegion );
 
-	BuildItemHelpTextString( zHelpText, pInv, ubScreenArea );
+	BuildItemHelpTextString( zHelpText, lengthof( zHelpText ), pInv, ubScreenArea );
 
 	SetRegionFastHelpText( pRegion, zHelpText );
 	SetRegionHelpEndCallback( pRegion, SkiHelpTextDoneCallBack );
@@ -3415,7 +3415,7 @@ void SetSkiFaceRegionHelpText( INVENTORY_IN_SLOT *pInv, MOUSE_REGION *pRegion, U
 	//if the item isn't NULL, and is owned by a merc
 	if( ( pInv != NULL ) && ( pInv->ubIdOfMercWhoOwnsTheItem != NO_PROFILE ) )
 	{
-		BuildItemHelpTextString( zTempText, pInv, ubScreenArea );
+		BuildItemHelpTextString( zTempText, lengthof( zTempText ), pInv, ubScreenArea );
 		// add who owns it
 		swprintf( zHelpText, lengthof( zHelpText ), L"%s%s %s", gMercProfiles[ pInv->ubIdOfMercWhoOwnsTheItem ].zNickname, pMessageStrings[ MSG_DASH_S ], zTempText );
 	}
@@ -7592,7 +7592,7 @@ UINT32 EvaluateInvSlot( INVENTORY_IN_SLOT *pInvSlot )
 #define REPAIR_MINUTES_INTERVAL	15
 
 
-void BuildRepairTimeString( wchar_t sString[], UINT32 uiTimeInMinutesToFixItem )
+void BuildRepairTimeString( wchar_t sString[], UINT32 uiLength, UINT32 uiTimeInMinutesToFixItem )
 {
 	UINT16	usNumberOfHoursToFixItem = 0;
 
@@ -7616,7 +7616,7 @@ void BuildRepairTimeString( wchar_t sString[], UINT32 uiTimeInMinutesToFixItem )
 	if ( uiTimeInMinutesToFixItem <= 90 )
 	{
 		// show minutes
-		swprintf( sString, lengthof( sString ), SKI_Text[ SKI_TEXT_MINUTES ], uiTimeInMinutesToFixItem );
+		swprintf( sString, uiLength, SKI_Text[ SKI_TEXT_MINUTES ], uiTimeInMinutesToFixItem );
 	}
 	else
 	{
@@ -7627,7 +7627,7 @@ void BuildRepairTimeString( wchar_t sString[], UINT32 uiTimeInMinutesToFixItem )
 
 		if ( usNumberOfHoursToFixItem > 1 )
 		{
-			swprintf( sString, lengthof( sString ), SKI_Text[ SKI_TEXT_PLURAL_HOURS ], usNumberOfHoursToFixItem );
+			swprintf( sString, uiLength, SKI_Text[ SKI_TEXT_PLURAL_HOURS ], usNumberOfHoursToFixItem );
 		}
 		else
 		{
@@ -7638,7 +7638,7 @@ void BuildRepairTimeString( wchar_t sString[], UINT32 uiTimeInMinutesToFixItem )
 
 
 
-void BuildDoneWhenTimeString( wchar_t sString[], UINT8 ubArmsDealer, UINT16 usItemIndex, UINT8 ubElement )
+void BuildDoneWhenTimeString( wchar_t sString[], UINT32 uiLength, UINT8 ubArmsDealer, UINT16 usItemIndex, UINT8 ubElement )
 {
 	UINT32 uiDoneTime;
 	UINT32 uiDay, uiHour, uiMin;
@@ -7676,16 +7676,16 @@ void BuildDoneWhenTimeString( wchar_t sString[], UINT8 ubArmsDealer, UINT16 usIt
 	// only show day if it's gonna take overnight
 	if ( GetWorldDay() != uiDay )
 	{
-		swprintf( sString, lengthof( sString ), L"%s %d %02d:%02d", pDayStrings[ 0 ], uiDay, uiHour, uiMin );
+		swprintf( sString, uiLength, L"%s %d %02d:%02d", pDayStrings[ 0 ], uiDay, uiHour, uiMin );
 	}
 	else
 	{
-		swprintf( sString, lengthof( sString ), L"%02d:%02d", uiHour, uiMin );
+		swprintf( sString, uiLength, L"%02d:%02d", uiHour, uiMin );
 	}
 }
 
 
-void BuildItemHelpTextString( wchar_t sString[], INVENTORY_IN_SLOT *pInv, UINT8 ubScreenArea )
+void BuildItemHelpTextString( wchar_t sString[], UINT32 uiLength, INVENTORY_IN_SLOT *pInv, UINT8 ubScreenArea )
 {
 	CHAR16 zHelpText[ 512 ];
 	CHAR16 zRepairTime[ 64 ];
@@ -7698,8 +7698,8 @@ void BuildItemHelpTextString( wchar_t sString[], INVENTORY_IN_SLOT *pInv, UINT8 
 		if ( ( ubScreenArea == ARMS_DEALER_OFFER_AREA ) &&
 				 ( ArmsDealerInfo[ gbSelectedArmsDealerID ].ubTypeOfArmsDealer == ARMS_DEALER_REPAIRS ) )
 		{
-			BuildRepairTimeString( zRepairTime, CalculateObjectItemRepairTime( gbSelectedArmsDealerID, &( pInv->ItemObject ) ) );
-			swprintf( sString, lengthof( sString ), L"%s\n(%s: %s)", zHelpText, gzLateLocalizedString[ 44 ], zRepairTime );
+			BuildRepairTimeString( zRepairTime, lengthof( zRepairTime ), CalculateObjectItemRepairTime( gbSelectedArmsDealerID, &( pInv->ItemObject ) ) );
+			swprintf( sString, uiLength, L"%s\n(%s: %s)", zHelpText, gzLateLocalizedString[ 44 ], zRepairTime );
 		}
 		else
 		{

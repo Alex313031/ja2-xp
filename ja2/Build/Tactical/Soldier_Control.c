@@ -5451,7 +5451,7 @@ BOOLEAN CreateSoldierPalettes( SOLDIERTYPE *pSoldier )
 		if ( usPaletteAnimSurface != INVALID_ANIMATION_SURFACE )
 		{
 			// Use palette from HVOBJECT, then use substitution for pants, etc
-			memcpy( pSoldier->p8BPPPalette, gAnimSurfaceDatabase[ usPaletteAnimSurface ].hVideoObject->pPaletteEntry, sizeof( pSoldier->p8BPPPalette ) * 256 );
+			memcpy( pSoldier->p8BPPPalette, gAnimSurfaceDatabase[ usPaletteAnimSurface ].hVideoObject->pPaletteEntry, sizeof( *pSoldier->p8BPPPalette ) * 256 );
 
 			// Substitute based on head, etc
 			SetPaletteReplacement( pSoldier->p8BPPPalette, pSoldier->HeadPal );
@@ -5463,7 +5463,7 @@ BOOLEAN CreateSoldierPalettes( SOLDIERTYPE *pSoldier )
 	else if ( bBodyTypePalette == 0 )
 	{
 		// Use palette from hvobject
-		memcpy( pSoldier->p8BPPPalette, gAnimSurfaceDatabase[ usAnimSurface ].hVideoObject->pPaletteEntry, sizeof( pSoldier->p8BPPPalette ) * 256 );
+		memcpy( pSoldier->p8BPPPalette, gAnimSurfaceDatabase[ usAnimSurface ].hVideoObject->pPaletteEntry, sizeof( *pSoldier->p8BPPPalette ) * 256 );
 	}
 	else
 	{
@@ -5471,12 +5471,12 @@ BOOLEAN CreateSoldierPalettes( SOLDIERTYPE *pSoldier )
 		if ( CreateSGPPaletteFromCOLFile( Temp8BPPPalette, zColFilename ) )
 		{
 			// Copy into palette
-			memcpy( pSoldier->p8BPPPalette,		Temp8BPPPalette, sizeof( pSoldier->p8BPPPalette ) * 256 );
+			memcpy( pSoldier->p8BPPPalette,		Temp8BPPPalette, sizeof( *pSoldier->p8BPPPalette ) * 256 );
 		}
 		else
 		{
 			// Use palette from hvobject
-			memcpy( pSoldier->p8BPPPalette, gAnimSurfaceDatabase[ usAnimSurface ].hVideoObject->pPaletteEntry, sizeof( pSoldier->p8BPPPalette ) * 256 );
+			memcpy( pSoldier->p8BPPPalette, gAnimSurfaceDatabase[ usAnimSurface ].hVideoObject->pPaletteEntry, sizeof( *pSoldier->p8BPPPalette ) * 256 );
 		}
 	}
 

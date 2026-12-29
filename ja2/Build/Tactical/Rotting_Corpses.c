@@ -709,7 +709,7 @@ BOOLEAN CreateCorpsePalette( ROTTING_CORPSE *pCorpse )
 	if ( bBodyTypePalette == -1  )
 	{
 		// Use palette from HVOBJECT, then use substitution for pants, etc
-		memcpy( pCorpse->p8BPPPalette, gpTileCache[ pCorpse->iCachedTileID ].pImagery->vo->pPaletteEntry, sizeof( pCorpse->p8BPPPalette ) * 256 );
+		memcpy( pCorpse->p8BPPPalette, gpTileCache[ pCorpse->iCachedTileID ].pImagery->vo->pPaletteEntry, sizeof( *pCorpse->p8BPPPalette ) * 256 );
 
 		// Substitute based on head, etc
 		SetPaletteReplacement( pCorpse->p8BPPPalette, pCorpse->def.HeadPal );
@@ -720,7 +720,7 @@ BOOLEAN CreateCorpsePalette( ROTTING_CORPSE *pCorpse )
 	else if ( bBodyTypePalette == 0 )
 	{
 		// Use palette from hvobject
-		memcpy( pCorpse->p8BPPPalette, gpTileCache[ pCorpse->iCachedTileID ].pImagery->vo->pPaletteEntry, sizeof( pCorpse->p8BPPPalette ) * 256 );
+		memcpy( pCorpse->p8BPPPalette, gpTileCache[ pCorpse->iCachedTileID ].pImagery->vo->pPaletteEntry, sizeof( *pCorpse->p8BPPPalette ) * 256 );
 	}
 	else
 	{
@@ -728,12 +728,12 @@ BOOLEAN CreateCorpsePalette( ROTTING_CORPSE *pCorpse )
 		if ( CreateSGPPaletteFromCOLFile( Temp8BPPPalette, zColFilename ) )
 		{
 			// Copy into palette
-			memcpy( pCorpse->p8BPPPalette,		Temp8BPPPalette, sizeof( pCorpse->p8BPPPalette ) * 256 );
+			memcpy( pCorpse->p8BPPPalette,		Temp8BPPPalette, sizeof( *pCorpse->p8BPPPalette ) * 256 );
 		}
 		else
 		{
 			// Use palette from hvobject
-			memcpy( pCorpse->p8BPPPalette, gpTileCache[ pCorpse->iCachedTileID ].pImagery->vo->pPaletteEntry, sizeof( pCorpse->p8BPPPalette ) * 256 );
+			memcpy( pCorpse->p8BPPPalette, gpTileCache[ pCorpse->iCachedTileID ].pImagery->vo->pPaletteEntry, sizeof( *pCorpse->p8BPPPalette ) * 256 );
 		}
 	}
 

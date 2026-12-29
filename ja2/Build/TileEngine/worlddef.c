@@ -1384,7 +1384,7 @@ void CompileTileMovementCosts( UINT16 usGridNo )
 
 void RecompileLocalMovementCosts( INT16 sCentreGridNo )
 {
-	INT16		usGridNo;
+	UINT16		usGridNo;
 	INT16		sGridX, sGridY;
 	INT16		sCentreGridX, sCentreGridY;
 	INT8		bDirLoop;		
@@ -1426,7 +1426,7 @@ void RecompileLocalMovementCosts( INT16 sCentreGridNo )
 
 void RecompileLocalMovementCostsFromRadius( INT16 sCentreGridNo, INT8 bRadius )
 {
-	INT16		usGridNo;
+	UINT16		usGridNo;
 	INT16		sGridX, sGridY;
 	INT16		sCentreGridX, sCentreGridY;
 	INT8		bDirLoop;		
@@ -1521,7 +1521,7 @@ void AddTileToRecompileArea( INT16 sGridNo )
 
 void RecompileLocalMovementCostsInAreaWithFlags( void )
 {
-	INT16		usGridNo;
+	UINT16		usGridNo;
 	INT16		sGridX, sGridY;
 	INT8		bDirLoop;		
 

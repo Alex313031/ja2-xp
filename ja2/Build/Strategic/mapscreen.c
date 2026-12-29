@@ -984,9 +984,9 @@ void BullsEyeOrChopperSelectionPopupCallback( UINT8 ubExitValue );
 void WakeUpAnySleepingSelectedMercsOnFootOrDriving( void );
 
 void GetMapscreenMercAssignmentString( SOLDIERTYPE *pSoldier, wchar_t sString[] );
-void GetMapscreenMercLocationString( SOLDIERTYPE *pSoldier, wchar_t sString[] );
-void GetMapscreenMercDestinationString( SOLDIERTYPE *pSoldier, wchar_t sString[] );
-void GetMapscreenMercDepartureString( SOLDIERTYPE *pSoldier, wchar_t sString[], UINT8 *pubFontColor );
+void GetMapscreenMercLocationString( SOLDIERTYPE *pSoldier, wchar_t sString[], UINT32 uiLength );
+void GetMapscreenMercDestinationString( SOLDIERTYPE *pSoldier, wchar_t sString[], UINT32 uiLength );
+void GetMapscreenMercDepartureString( SOLDIERTYPE *pSoldier, wchar_t sString[], UINT32 uiLength, UINT8 *pubFontColor );
 
 void InitPreviousPaths( void );
 void RememberPreviousPathForAllSelectedChars( void );
@@ -2066,7 +2066,7 @@ void DrawCharacterInfo(INT16 sCharNumber)
 	else
 	{
 		// show location
-		GetMapscreenMercLocationString( pSoldier, sString );
+		GetMapscreenMercLocationString( pSoldier, sString, lengthof( sString ) );
 	}
 
 	if ( wcslen( sString ) > 0 )
@@ -4261,7 +4261,7 @@ void DrawLocation(INT16 sCharNumber, INT16 sRowIndex, INT32 iFont)
 	UINT16 usY=0;
 	wchar_t sString[32];
 
-	GetMapscreenMercLocationString( MercPtrs[ gCharactersList[ sCharNumber ].usSolID ], sString );
+	GetMapscreenMercLocationString( MercPtrs[ gCharactersList[ sCharNumber ].usSolID ], sString, lengthof( sString ) );
 
 	if( sRowIndex < FIRST_VEHICLE )
 	{
@@ -4286,7 +4286,7 @@ void DrawDestination(INT16 sCharNumber, INT16 sRowIndex, INT32 iFont)
 	UINT16 usY=0;
 	wchar_t sString[32];
 
-	GetMapscreenMercDestinationString( MercPtrs[ gCharactersList[ sCharNumber ].usSolID ], sString );
+	GetMapscreenMercDestinationString( MercPtrs[ gCharactersList[ sCharNumber ].usSolID ], sString, lengthof( sString ) );
 
 	if ( wcslen( sString ) == 0 )
 	{
@@ -4315,7 +4315,7 @@ void DrawTimeRemaining( INT16 sCharNumber, INT32 iFont, UINT8 ubFontColor )
 	wchar_t sString[32];
 
 
-	GetMapscreenMercDepartureString( MercPtrs[ gCharactersList[ sCharNumber ].usSolID ], sString, &ubFontColor );
+	GetMapscreenMercDepartureString( MercPtrs[ gCharactersList[ sCharNumber ].usSolID ], sString, lengthof( sString ), &ubFontColor );
 
 	// if merc is highlighted, override the color decided above with bright white
 	if( sCharNumber == ( INT16 ) giHighLine )
@@ -12457,7 +12457,7 @@ void GetMapscreenMercAssignmentString( SOLDIERTYPE *pSoldier, wchar_t sString[] 
 }
 
 
-void GetMapscreenMercLocationString( SOLDIERTYPE *pSoldier, wchar_t sString[] )
+void GetMapscreenMercLocationString( SOLDIERTYPE *pSoldier, wchar_t sString[], UINT32 uiLength )
 {
 	wchar_t pTempString[32];
 
@@ -12472,7 +12472,7 @@ void GetMapscreenMercLocationString( SOLDIERTYPE *pSoldier, wchar_t sString[] )
 		if( pSoldier->bAssignment == ASSIGNMENT_POW )
 		{
 			// POW - location unknown
-			swprintf( sString, lengthof( sString ), L"%s", pPOWStrings[ 1 ] );
+			swprintf( sString, uiLength, L"%s", pPOWStrings[ 1 ] );
 		}
 		else
 		{
@@ -12482,7 +12482,7 @@ void GetMapscreenMercLocationString( SOLDIERTYPE *pSoldier, wchar_t sString[] )
 			if ( pSoldier->fBetweenSectors )
 			{
 				// put brackets around it when he's between sectors!		
-				swprintf( sString, lengthof( sString ), L"(%s)", pTempString );
+				swprintf( sString, uiLength, L"(%s)", pTempString );
 			}
 			else
 			{
@@ -12493,7 +12493,7 @@ void GetMapscreenMercLocationString( SOLDIERTYPE *pSoldier, wchar_t sString[] )
 }
 
 
-void GetMapscreenMercDestinationString( SOLDIERTYPE *pSoldier, wchar_t sString[] )
+void GetMapscreenMercDestinationString( SOLDIERTYPE *pSoldier, wchar_t sString[], UINT32 uiLength )
 {
 	INT32 iSectorX, iSectorY;
 	INT16 sSector=0;
@@ -12547,11 +12547,11 @@ void GetMapscreenMercDestinationString( SOLDIERTYPE *pSoldier, wchar_t sString[]
 	}
 
 
-	swprintf( sString, lengthof( sString ), L"%s%s", pMapVertIndex[ iSectorY ], pMapHortIndex[ iSectorX ] );
+	swprintf( sString, uiLength, L"%s%s", pMapVertIndex[ iSectorY ], pMapHortIndex[ iSectorX ] );
 }
 
 
-void GetMapscreenMercDepartureString( SOLDIERTYPE *pSoldier, wchar_t sString[], UINT8 *pubFontColor )
+void GetMapscreenMercDepartureString( SOLDIERTYPE *pSoldier, wchar_t sString[], UINT32 uiLength, UINT8 *pubFontColor )
 {
 	INT32 iMinsRemaining = 0;
 	INT32 iDaysRemaining = 0;
@@ -12560,7 +12560,7 @@ void GetMapscreenMercDepartureString( SOLDIERTYPE *pSoldier, wchar_t sString[], 
 
 	if( ( pSoldier->ubWhatKindOfMercAmI != MERC_TYPE__AIM_MERC && pSoldier->ubProfile != SLAY ) || pSoldier->bLife == 0 )
 	{
-		swprintf( sString, lengthof( sString ), L"%s", gpStrategicString[ STR_PB_NOTAPPLICABLE_ABBREVIATION ] );
+		swprintf( sString, uiLength, L"%s", gpStrategicString[ STR_PB_NOTAPPLICABLE_ABBREVIATION ] );
 	}
 	else
 	{
@@ -12583,7 +12583,7 @@ void GetMapscreenMercDepartureString( SOLDIERTYPE *pSoldier, wchar_t sString[], 
 
 			*pubFontColor = FONT_LTGREEN;
 
-			swprintf(sString, lengthof( sString ), L"%d%s", iDaysRemaining, gpStrategicString[ STR_PB_DAYS_ABBREVIATION ] ); 
+			swprintf(sString, uiLength, L"%d%s", iDaysRemaining, gpStrategicString[ STR_PB_DAYS_ABBREVIATION ] ); 
 		}
 		else	// less than 3 days
 		{
@@ -12606,7 +12606,7 @@ void GetMapscreenMercDepartureString( SOLDIERTYPE *pSoldier, wchar_t sString[], 
 			 *pubFontColor = FONT_RED;
 		 }
 
-		 swprintf(sString, lengthof( sString ), L"%d%s", iHoursRemaining, gpStrategicString[ STR_PB_HOURS_ABBREVIATION ] );
+		 swprintf(sString, uiLength, L"%d%s", iHoursRemaining, gpStrategicString[ STR_PB_HOURS_ABBREVIATION ] );
 		}
 	}
 }

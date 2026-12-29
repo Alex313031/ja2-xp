@@ -7834,7 +7834,7 @@ void	DoneFadeOutDemoCreatureLevel( void )
 }
 
 
-void DemoEndOKCallback( INT8 bExitCode )
+void DemoEndOKCallback( UINT8 bExitCode )
 {
 	#ifdef JA2DEMO
 	// Check if gabby is alive...

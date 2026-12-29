@@ -9,6 +9,9 @@ BOOLEAN GetMLGFilename( SGPFILENAME filename, UINT16 usMLGGraphicID )
 			case MLG_AIMSYMBOL:
 				sprintf( filename, "LAPTOP\\AimSymbol.sti" );
 				return TRUE;
+			case MLG_AVAILABLE:
+				sprintf( filename, "DemoAds\\available.sti" );
+				return TRUE;
 			case MLG_BOBBYNAME:
 				sprintf( filename, "LAPTOP\\BobbyName.sti" );
 				return TRUE;
@@ -20,6 +23,9 @@ BOOLEAN GetMLGFilename( SGPFILENAME filename, UINT16 usMLGGraphicID )
 				return TRUE;
 			case MLG_CLOSED:
 				sprintf( filename, "LAPTOP\\Closed.sti" );
+				return TRUE;
+			case MLG_COLLAGE:
+				sprintf( filename, "DemoAds\\collage.sti" );
 				return TRUE;
 			case MLG_CONFIRMORDER:
 				sprintf( filename, "LAPTOP\\ConfirmOrder.sti" );
@@ -114,6 +120,9 @@ BOOLEAN GetMLGFilename( SGPFILENAME filename, UINT16 usMLGGraphicID )
 				//Same graphic (no translation needed)
 				sprintf( filename, "LAPTOP\\AimSymbol.sti" );
 				return TRUE;
+			case MLG_AVAILABLE:
+				sprintf( filename, "DemoAds\\available.sti" );
+				return TRUE;
 			case MLG_BOBBYNAME:
 				//Same graphic (no translation needed)
 				sprintf( filename, "LAPTOP\\BobbyName.sti" );
@@ -127,6 +136,9 @@ BOOLEAN GetMLGFilename( SGPFILENAME filename, UINT16 usMLGGraphicID )
 				return TRUE;
 			case MLG_CLOSED:
 				sprintf( filename, "GERMAN\\Closed_german.sti" );
+				return TRUE;
+			case MLG_COLLAGE:
+				sprintf( filename, "DemoAds\\collage.sti" );
 				return TRUE;
 			case MLG_CONFIRMORDER:
 				sprintf( filename, "GERMAN\\ConfirmOrder_german.sti" );
@@ -256,6 +268,9 @@ BOOLEAN GetMLGFilename( SGPFILENAME filename, UINT16 usMLGGraphicID )
 			case MLG_AIMSYMBOL:
 				sprintf( filename, "%s\\AimSymbol_%s.sti", zLanguage, zLanguage );
 				return TRUE;
+			case MLG_AVAILABLE:
+				sprintf( filename, "DemoAds\\available.sti" );
+				return TRUE;
 			case MLG_BOBBYNAME:
 				sprintf( filename, "%s\\BobbyName_%s.sti", zLanguage, zLanguage );
 				return TRUE;
@@ -267,6 +282,9 @@ BOOLEAN GetMLGFilename( SGPFILENAME filename, UINT16 usMLGGraphicID )
 				return TRUE;
 			case MLG_CLOSED:
 				sprintf( filename, "%s\\Closed_%s.sti", zLanguage, zLanguage );
+				return TRUE;
+			case MLG_COLLAGE:
+				sprintf( filename, "DemoAds\\collage.sti" );
 				return TRUE;
 			case MLG_CONFIRMORDER:
 				sprintf( filename, "%s\\ConfirmOrder_%s.sti", zLanguage, zLanguage );

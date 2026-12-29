@@ -3980,7 +3980,7 @@ void MoveBullet( INT32 iBullet )
 				{
 					iAdjGridNo = iGridNo + DirIncrementer[bDir];
 
-					if ( gubWorldMovementCosts[ iAdjGridNo ][ sDesiredLevel ][ bDir ] < TRAVELCOST_BLOCKED)
+					if ( ( &gubWorldMovementCosts[ iAdjGridNo ][ 0 ][ 0 ] )[ sDesiredLevel * 2 + bDir ] < TRAVELCOST_BLOCKED)
 					{
 						ubTargetID = WhoIsThere2( (INT16) iAdjGridNo, (INT8) sDesiredLevel );
 						if (ubTargetID != NOBODY)

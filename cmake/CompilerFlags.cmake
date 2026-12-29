@@ -20,6 +20,7 @@ target_compile_options(ja2_flags INTERFACE
     -Werror=pointer-to-int-cast
     -Werror=return-type
     -Werror=sizeof-pointer-div      # lengthof() of a pointer
+    -Werror=sizeof-array-argument   # lengthof() of an array parameter
 )
 
 option(JA2_SANITIZE "Build with address and undefined behaviour sanitizers" OFF)
