@@ -3,14 +3,15 @@
 	#include "_Ja25EnglishText.h"
 #else
 	#include "Language_Defines.h"
-	#ifdef ENGLISH
+	#ifndef GERMAN
 		#include "Text.h"
 		#include "FileMan.h"
 		#include "JA2_Demo_Ads.h"
 	#endif
 #endif
 
-#ifdef ENGLISH
+// There is only a german translation, all other languages use these texts
+#ifndef GERMAN
 
 // VERY TRUNCATED FILE COPIED FROM JA2.5 FOR ITS FEATURES FOR JA2 GOLD
 

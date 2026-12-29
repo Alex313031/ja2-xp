@@ -49,3 +49,13 @@ fixing them could change the game. Paths are relative to `ja2/Build/`, `SGP/` me
 | `Strategic/Town_Militia.c` | One text gets more parameters than it uses |
 | Several screens | Global variables with the same name are shared between unrelated screens |
 | Glow around the buttons of the demo map | One pixel off |
+
+## Translations
+
+`tools/check_languages.py` compares the tables of all languages. These differences are left, they only show a wrong text:
+
+- German: the help text for the fuel of vehicles only says "Fahrer" (driver)
+- Polish: the message about a captured SAM site does not name the sector
+- Russian: the name is missing in one message about leaving equipment, some door actions have the text of another one,
+  and the town is missing in one history entry
+- Dutch: "No Skills" has the text of "Skills"

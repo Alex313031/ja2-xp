@@ -4043,6 +4043,8 @@ STR16 gzLateLocalizedString[] =
 	L"Eskortować Johna i Mary?",
 	
   L"Przełącznik aktywowany.",
+
+	L"Płyty ceramiczne (%s) zostały roztrzaskane!",
 };
 
 

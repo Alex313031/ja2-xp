@@ -692,6 +692,7 @@ STR16 pPersonnelScreenStrings[] =
 	L"Hulp: ", // number of assists on kills by merc
 	L"Dag. Kosten:", // daily cost of merc
 	L"Huidige Tot. Kosten:", // total cost of merc
+	L"Contract:", // cost of current contract
 	L"Huidige Tot. Service:", // total service rendered by merc
 	L"Salaris Tegoed:", // amount left on MERC merc to be paid
 	L"Trefzekerheid:", // percentage of shots that hit target
@@ -4064,6 +4065,8 @@ STR16 gzLateLocalizedString[] =
 	L"John en Mary escorteren?",
 	
 	L"Schakelaar geactiveerd.",
+
+	L"%s's keramische platen zijn verbrijzeld!",
 };
 
 

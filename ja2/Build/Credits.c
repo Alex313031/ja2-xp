@@ -1251,16 +1251,24 @@ UINT32	GetAndHandleCreditCodeFromCodeString( STR16 pzCode )
 
 	else if( pzCode[0] == CRDT_TITLE_FONT_COLOR )
 	{
+		UINT32	uiColor=0;
+
 		//Get the new color for the title
-		swscanf( &pzCode[1], L"%d%*s", &gubCreditScreenTitleColor );
+		swscanf( &pzCode[1], L"%d%*s", &uiColor );
+
+		gubCreditScreenTitleColor = (UINT8)uiColor;
 
 		return( CRDT_NODE_NONE );
 	}
 
 	else if( pzCode[0] == CRDT_ACTIVE_FONT_COLOR )
 	{
+		UINT32	uiColor=0;
+
 		//Get the new color for the active text
-		swscanf( &pzCode[1], L"%d%*s", &gubCreditScreenActiveColor );
+		swscanf( &pzCode[1], L"%d%*s", &uiColor );
+
+		gubCreditScreenActiveColor = (UINT8)uiColor;
 
 		return( CRDT_NODE_NONE );
 	}

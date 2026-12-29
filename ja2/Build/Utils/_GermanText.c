@@ -1182,7 +1182,7 @@ UINT16 TacticalStr[][ MED_STRING_LENGTH ] =
 
 	// In the next string, %s is a name
 
-	L"%s wird eskortiert von Trupp %d.",
+	L"%s wurde rekrutiert.",
 
 	// Here %s is a name and %d is a number
 
@@ -3852,6 +3852,7 @@ STR16 gzLateLocalizedString[] =
 
   L"Switch Activated.",
 
+	L"%ss Keramikplatten wurden zertrümmert!",
 };
 
 #endif //GERMAN

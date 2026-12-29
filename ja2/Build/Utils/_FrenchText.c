@@ -1189,7 +1189,7 @@ UINT16 TacticalStr[][ MED_STRING_LENGTH ] =
 	// In the next 2 strings, %s is a name
 
 	L"%s a été payé.",
-	L"%d dus à %s.",
+	L"%s attend toujours ses %d $.",
 	L"Choisissez la fréquence :",  	//in this case, frequency refers to a radio signal
 	L"Nombre de tours avant explosion :",	//how much time, in turns, until the bomb blows
 	L"Définir fréquence :", 	//in this case, frequency refers to a radio signal
@@ -1218,7 +1218,7 @@ UINT16 TacticalStr[][ MED_STRING_LENGTH ] =
 
 	// Here %s is a name and %d is a number
 
-	L"Vous devez %d $ à %s.",
+	L"Vous devez à %s %d $.",
 
 	// In the next string, %s is a name
 
@@ -4047,6 +4047,8 @@ STR16 gzLateLocalizedString[] =
 	L"Escorter John et Mary ?",
 	
   L"Interrupteur activé.",
+
+	L"Les plaques de céramique de %s ont été brisées !",
 };
 
 #endif //FRENCH
