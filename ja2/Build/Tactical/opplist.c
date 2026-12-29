@@ -2643,8 +2643,8 @@ void UpdatePublic(UINT8 ubTeam, UINT8 ubID, INT8 bNewOpplist, INT16 sGridno, INT
  pbPublOL = &(gbPublicOpplist[ubTeam][ubID]);
 
  // if new opplist is more up-to-date, or we are just wiping it for some reason
- if ((gubKnowledgeValue[*pbPublOL - OLDEST_HEARD_VALUE][bNewOpplist - OLDEST_HEARD_VALUE] > 0) ||
-     (bNewOpplist == NOT_HEARD_OR_SEEN))
+ if ((bNewOpplist == NOT_HEARD_OR_SEEN) ||
+     (gubKnowledgeValue[*pbPublOL - OLDEST_HEARD_VALUE][bNewOpplist - OLDEST_HEARD_VALUE] > 0))
   {
    // if this team is becoming aware of a soldier it wasn't previously aware of
    if ((bNewOpplist != NOT_HEARD_OR_SEEN) && (*pbPublOL == NOT_HEARD_OR_SEEN))
@@ -2706,8 +2706,8 @@ void UpdatePersonal(SOLDIERTYPE *pSoldier, UINT8 ubID, INT8 bNewOpplist, INT16 s
 
 
  // if new opplist is more up-to-date, or we are just wiping it for some reason
- if ((gubKnowledgeValue[pSoldier->bOppList[ubID] - OLDEST_HEARD_VALUE][bNewOpplist - OLDEST_HEARD_VALUE] > 0) ||
-     (bNewOpplist == NOT_HEARD_OR_SEEN))
+ if ((bNewOpplist == NOT_HEARD_OR_SEEN) ||
+     (gubKnowledgeValue[pSoldier->bOppList[ubID] - OLDEST_HEARD_VALUE][bNewOpplist - OLDEST_HEARD_VALUE] > 0))
   {
    pSoldier->bOppList[ubID] = bNewOpplist;
   }

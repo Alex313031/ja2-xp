@@ -1502,7 +1502,7 @@ BOOLEAN GuySawEnemyThisTurnOrBefore( SOLDIERTYPE * pSoldier )
 	UINT8		ubTeamLoop;
 	UINT8		ubIDLoop;
 
-	for ( ubTeamLoop = 0; ubTeamLoop < MAXTEAMS; ubTeamLoop++ )
+	for ( ubTeamLoop = 0; ubTeamLoop <= LAST_TEAM; ubTeamLoop++ )
 	{
 		if ( gTacticalStatus.Team[ ubTeamLoop ].bSide != pSoldier->bSide )
 		{
