@@ -4359,7 +4359,7 @@ BOOLEAN PlayerTeamHasTwoSpotsLeft( )
 	UINT32					cnt, uiCount = 0;
 	SOLDIERTYPE		 *pSoldier;
 
-	for ( cnt = gTacticalStatus.Team[ gbPlayerNum ].bFirstID, pSoldier = MercPtrs[ cnt ]; cnt <= (UINT32)( gTacticalStatus.Team[ gbPlayerNum ].bLastID - 2 ); cnt++, pSoldier++ )
+	for ( cnt = gTacticalStatus.Team[ gbPlayerNum ].bFirstID, pSoldier = MercPtrs[ cnt ]; cnt <= (UINT32)( gTacticalStatus.Team[ gbPlayerNum ].bLastID ); cnt++, pSoldier++ )
 	{
 		if ( pSoldier->bActive )
 		{
@@ -4367,7 +4367,7 @@ BOOLEAN PlayerTeamHasTwoSpotsLeft( )
 		}
 	}
 
-	if ( uiCount <= (UINT32) (gTacticalStatus.Team[ gbPlayerNum ].bLastID - 2) - 2 )
+	if ( uiCount <= (UINT32) (gTacticalStatus.Team[ gbPlayerNum ].bLastID - 1) )
 	{
 		return( TRUE );
 	}
@@ -4481,11 +4481,11 @@ void DialogueMessageBoxCallBack( UINT8 ubExitValue )
 				}
 				else
 				{
-					if ( ubProfile == JOHN )
+					if ( ubProfile == JOHN || ubProfile == MARY )
 					{
-						// Mary might be alive, and if so we need to ensure two places
-						pSoldier = FindSoldierByProfileID( MARY, TRUE );
-						if ( pSoldier && !PlayerTeamHasTwoSpotsLeft() )
+						// Mary (or John) might be alive, and if so we need to ensure two places
+						pSoldier = FindSoldierByProfileID( (UINT8)( ubProfile == JOHN ? MARY : JOHN ), FALSE );
+						if ( pSoldier && pSoldier->bTeam != gbPlayerNum && !PlayerTeamHasTwoSpotsLeft() )
 						{
 							ScreenMsg( FONT_MCOLOR_LTYELLOW, MSG_UI_FEEDBACK, TacticalStr[ CANNOT_RECRUIT_TEAM_FULL ] );							
 							break;

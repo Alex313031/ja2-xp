@@ -239,16 +239,23 @@ def abandon():
         go_back()
 
 
-@full_only
-def tourists_full_team():
-    """John and Mary, when there is only one free place in the team"""
-    leave_sector()
-    until(15)
+def _tourists(people, vehicles, fits):
+    """John and Mary are asked to come along, with so many people and vehicles in the team"""
+    for name, model in (('F12', 'ICECREAM'), ('L10', 'HUMMER'))[:vehicles]:
+        call('SetFactTrue(FACT_OK_USE_%s)' % model)
+        clear_sector(name)
+        visit(name)
+        car = next(i for i in range(156) if m(i, 'bActive') and m(i, 'ubProfile') == const('PROF_' + model))
+        check(flag('PutSoldierInVehicle(&%s,%d)' % (merc(5), m(car, 'bVehicleID'))), 'cannot get into the car')
+        seconds(2)
+        check(flag('ExitVehicle(&%s)' % merc(5)), 'cannot get out')
+        seconds(2)
+        map_screen()
     visit('A2')
     _friend()
     who = mercs()[0]
     for profile in list(range(0, 40)):
-        if v('CountNonVehiclesOnPlayerTeam()') >= 17:
+        if v('CountNonVehiclesOnPlayerTeam()') >= people:
             break
         if v('gMercProfiles[%d].bMercStatus' % profile) != 0 or _on_team_anywhere(profile):
             continue
@@ -259,7 +266,10 @@ def tourists_full_team():
         call('HireMerc(%s)' % address)
         answer()
     frames(20)
-    say('team', v('CountNonVehiclesOnPlayerTeam()'))
+    slots = [i for i in range(20) if m(i, 'bActive')]
+    cars = [i for i in slots if m(i, 'uiStatusFlags') & const('SOLDIER_VEHICLE')]
+    say('team', v('CountNonVehiclesOnPlayerTeam()'), 'cars', cars)
+    check(len(slots) == people + vehicles and len(cars) == vehicles, 'slots', slots)
     remember()
     for profile, records_ in ((118, 10), (119, 16)):
         force(who, profile, records_)
@@ -267,7 +277,34 @@ def tourists_full_team():
         silence()
         say(name_of(profile), 'team', v('CountNonVehiclesOnPlayerTeam()'), 'John', _in_team(118), 'Mary', _in_team(119))
         check(_in_team(118) == _in_team(119), 'only one of the two is in the team')
+        check(bool(_in_team(118)) == fits, 'John in the team', _in_team(118), 'but there is room:', fits)
+        check(person(118) is not None and person(119) is not None, 'one of the two is gone')
+        screenshot('asked_%d' % profile)
         go_back()
+
+
+@full_only
+def tourists_full_team():
+    """John and Mary, when there is only one free place in the team"""
+    leave_sector()
+    until(15)
+    _tourists(17, 0, True)
+
+
+@full_only
+def tourists_vehicles():
+    """John and Mary, 16 people and two vehicles: the last two places"""
+    leave_sector()
+    until(15)
+    _tourists(16, 2, True)
+
+
+@full_only
+def tourists_no_place():
+    """John and Mary, 17 people and two vehicles: only one place"""
+    leave_sector()
+    until(15)
+    _tourists(17, 2, False)
 
 
 @full_only

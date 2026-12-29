@@ -73,6 +73,7 @@ Paths are relative to `src/`.
 | `Strategic/Strategic_AI.c`, `ValidateGroup` | When the queen sends soldiers from the palace to the palace itself, they join its garrison at once and the group is deleted. The next check then read the deleted group and crashed. It happened when the queen woke up while the palace had lost soldiers | Nothing is checked if there is no group any more |
 | `Strategic/Queen_Command.c`, `EnemyCapturesPlayerSoldier` | The robot can be captured together with three mercs, but the lists of places in the prisons only had three entries | A fourth entry, the same place as the third |
 | `Strategic/Auto_Resolve.c`, `RemoveAutoResolveInterface` | After an automatic battle against creatures the next sector was entered as if creatures were still attacking, but with none left. The game ended with an error | The attack is over after the battle |
+| `Tactical/Interface_Dialogue.c`, `DialogueMessageBoxCallBack`, `PlayerTeamHasTwoSpotsLeft` | John and Mary need two places in the team. The check looked for Mary in the team, where she never is, and was missing when Mary was asked. With 17 people and two vehicles there was no place for the second one, and the game ended | The other one is searched in the sector, and all places of the team are counted. Only a team without two free places is refused, with the message of the full team |
 
 ## Hangs
 
