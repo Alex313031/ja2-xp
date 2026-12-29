@@ -12,3 +12,7 @@ add_test(NAME realfile COMMAND test_realfile ${CMAKE_CURRENT_BINARY_DIR}/realfil
 add_executable(test_stored_structs test_stored_structs.c ../ja2/Build/StoredStructs.c)
 target_link_libraries(test_stored_structs PRIVATE ja2_common)
 add_test(NAME stored_structs COMMAND test_stored_structs)
+
+add_executable(test_mixer test_mixer.c ../Standard_Gaming_Platform/Compat.c)
+target_link_libraries(test_mixer PRIVATE ja2_common)
+add_test(NAME mixer COMMAND test_mixer)
