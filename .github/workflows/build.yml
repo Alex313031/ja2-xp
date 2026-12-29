@@ -139,7 +139,7 @@ jobs:
       - name: Start the packed programs
         run: |
           for file in dist/*.zip; do
-            unzip -q "$file"
+            /c/Windows/System32/tar.exe -xf "$file"     # Git Bash has no unzip, its own tar knows no .zip
             folder=$(basename "$file" .zip)
             ls -l "$folder"
             "$folder"/ja2*.exe --version > version.txt
