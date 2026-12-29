@@ -24,8 +24,10 @@ try:
 except game.Stop as error:
     if str(error):
         game.fail(error)
-except Exception:
-    game.fail(traceback.format_exc())
+except Exception as error:
+    game.fail(type(error).__name__ + ':', error)
+    for frame in traceback.extract_tb(error.__traceback__):
+        game.say('  %s:%d %s' % (os.path.basename(frame.filename), frame.lineno, frame.line))
     if gdb.selected_inferior().pid:
         game.screenshot('end')
 if gdb.selected_inferior().pid:

@@ -165,6 +165,16 @@ def _guard(action, what, limit=60):
     return result
 
 
+class _Assertions(gdb.Breakpoint):
+    """Remembers where an assertion failed, the error screen shows only the line"""
+    stack = ''
+
+    def stop(self):
+        if not _Assertions.stack:
+            _Assertions.stack = gdb.execute('backtrace 8', to_string=True)
+        return False
+
+
 def frames(count=1):
     """Runs the game for some frames. Unexpected assertions and exits stop the test"""
     put('giDriverFrames', count)
@@ -172,6 +182,7 @@ def frames(count=1):
            60 + count / 10)
     if on('ERROR_SCREEN'):
         fail('ERROR SCREEN:', value('(char*)gubErrorText').string(errors='replace'))
+        say(_Assertions.stack)
         raise Stop
 
 
@@ -258,7 +269,11 @@ def answer(yes=True):
     """Closes a message box"""
     if not on('MSG_BOX_SCREEN'):
         return
-    put('gMsgBox.bHandled', const('MSG_BOX_RETURN_YES' if yes else 'MSG_BOX_RETURN_NO'))
+    if v('gMsgBox.usFlags') & (const('MSG_BOX_FLAG_YESNO') | const('MSG_BOX_FLAG_YESNOCONTRACT')):
+        result = 'MSG_BOX_RETURN_YES' if yes else 'MSG_BOX_RETURN_NO'
+    else:
+        result = 'MSG_BOX_RETURN_OK'
+    put('gMsgBox.bHandled', const(result))
     frames(10)
 
 
@@ -281,6 +296,7 @@ def start_program():
         gdb.execute(command, to_string=True)
     put('uiSeed', os.environ.get('JA2_TEST_SEED', '1'))
     gdb.Breakpoint('DriverStop').silent = True
+    _Assertions('_FailMessage')
     gdb.execute('continue', to_string=True)
     if gdb.selected_inferior().pid == 0:
         raise Stop('the game did not start, see game.log')
@@ -411,28 +427,32 @@ def pass_time(minutes, each=None):
     result ends the waiting. Returns True if the time has passed.
     """
     end = v('guiGameClock') + minutes * 60
-    stopped = 0
+    last, stopped = 0, 0
     while v('guiGameClock') < end:
+        now = v('guiGameClock')
+        stopped, last = (0 if now > last else stopped + 1), now
+        if stopped > 20 and not any(m(i, 'bActive') and m(i, 'bLife') for i in range(20)):
+            return False        # without mercs the game does not let time pass
+        if stopped > 200:
+            screenshot('stuck')
+            fail('STUCK: time does not pass, screen', screen_name(), 'day', *day_hour(), 'paused', v('gfGamePaused'),
+                 'locked', v('gfLockPauseState'), v('guiLockPauseStateLastReasonId'))
+            raise Stop
         if each and each():
             return False
         if on('MSG_BOX_SCREEN'):
             answer()
         elif not on('MAP_SCREEN') or v('gfPreBattleInterfaceActive'):
             return False
-        elif v('giTimeCompressMode') < const('TIME_COMPRESS_5MINS'):
-            before = v('guiGameClock')
+        elif not v('gfTimeCompressionOn') or v('gfGamePaused') or v('giTimeCompressMode') < const('TIME_COMPRESS_5MINS'):
             call('RequestIncreaseInTimeCompression()')
-            left = end - before
+            left = end - now
             for level, speed in (('TIME_COMPRESS_60MINS', 7200), ('TIME_COMPRESS_30MINS', 3600),
                                  ('TIME_COMPRESS_5MINS', 0)):
                 if left > speed and v('giTimeCompressMode'):
                     call('SetGameTimeCompressionLevel(%s)' % level)
                     break
             frames(10)
-            stopped = 0 if v('guiGameClock') > before else stopped + 1
-            if stopped > 40:
-                fail('STUCK: time does not pass, screen', screen_name(), 'day', *day_hour())
-                return False
         else:
             frames(5)
     return True

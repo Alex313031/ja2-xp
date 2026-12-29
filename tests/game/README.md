@@ -34,6 +34,9 @@ in `user` the saved games.
   the next frame, so the tests are faster than playing and can be repeated exactly.
 - `game.py` runs inside of `gdb` and gives the tests access to the game: let time pass, click, press keys, read and change
   values, call functions of the game.
+- `state.py` compares the whole state of a campaign before saving and after loading.
+- `campaign_tools.py` plays on the map screen: travelling, battles, days of game time.
+- Reports of bugs that are described in `docs/KNOWN_ISSUES.md` do not count (`KNOWN` in `run.py`).
 - The program itself contains no code for the tests.
 
 ## A new test

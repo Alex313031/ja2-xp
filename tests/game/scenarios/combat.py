@@ -367,3 +367,20 @@ def deaths():
             seconds(1)
             answer()
         check(m(who, 'bLife') <= 0 or not m(who, 'bActive') or m(who, 'bLife') < 15, 'merc', who, 'is still well')
+
+
+def many_corpses():
+    """The list of corpses is full, then more people die"""
+    enemies = team(const('ENEMY_TEAM')) or mercs()[1:4]     # the demo starts without enemies
+    _hit(enemies[0])
+    check(v('giNumRottingCorpse') > 0, 'no corpse')
+    while v('giNumRottingCorpse') < const('MAX_ROTTING_CORPSES'):
+        call('AddRottingCorpse(&gRottingCorpse[0].def)')
+    for who in enemies[1:]:
+        _hit(who)
+        check(not m(who, 'bActive') or not m(who, 'bLife'), 'enemy', who, 'lives')
+
+
+def _hit(who):
+    call('EVENT_SoldierGotHit(&%s,1,200,0,%d,0,0,%d,0,0,0)' % (merc(who), m(who, 'bDirection'), mercs()[0]))
+    seconds(6)
