@@ -60,6 +60,8 @@ ctest --test-dir build/linux-asan
 python3 tools/check_languages.py
 ```
 
+Tests that play the real game are described in [tests/game](tests/game/README.md).
+
 ## Documentation
 
 - [PORTING](docs/PORTING.md): what was replaced and why

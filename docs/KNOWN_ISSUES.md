@@ -49,6 +49,7 @@ fixing them could change the game. Paths are relative to `src/`.
 | `Strategic/Town_Militia.c` | One text gets more parameters than it uses |
 | `TileEngine/Render_Fun.c`, `SetTileRangeRoomNum` | Editor only: a selection beyond the edge of the map writes outside of the table |
 | `SGP/Debug.c`, `DbgTopicRegistration` | Writes outside of the table if there are too many debug topics, which never happens |
+| `Tactical/Bullets.c`, flamethrower | The weapon was never finished, its graphic `FLMTHR2.STI` does not exist. The game ends when it is fired, but only cheats can create it |
 | Several screens | Global variables with the same name are shared between unrelated screens |
 | Glow around the buttons of the demo map | One pixel off |
 

@@ -16,3 +16,13 @@ add_test(NAME stored_structs COMMAND test_stored_structs)
 add_executable(test_mixer test_mixer.c ../src/SGP/Compat.c)
 target_link_libraries(test_mixer PRIVATE ja2_common)
 add_test(NAME mixer COMMAND test_mixer)
+
+# Library for the automatic game tests, see tests/game/README.md.
+# Not part of a normal build: cmake --build <folder> --target ja2driver
+if(UNIX AND NOT APPLE)
+    add_library(ja2driver SHARED EXCLUDE_FROM_ALL game/driver.c)
+    target_include_directories(ja2driver PRIVATE ${SDL2_INCLUDE_DIRS})
+    target_compile_options(ja2driver PRIVATE -g -Wall)
+    target_link_libraries(ja2driver PRIVATE SDL2::SDL2 ${CMAKE_DL_LIBS})
+    set_target_properties(ja2driver PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+endif()
