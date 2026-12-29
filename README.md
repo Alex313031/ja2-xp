@@ -8,10 +8,16 @@ source are kept.
 |---|---|
 | Linux (64 bit) | Works, demo and full game |
 | Windows (64 bit, MinGW-w64) | Works in Wine 11, demo and full game. Not tested on a real Windows PC yet |
-| macOS | Prepared, not built or tested yet |
+| macOS 11 or newer (Intel and Apple processors) | Builds, not played yet |
 | Android, Web | Planned |
 
-## What you need
+## Download
+
+Finished programs are on the [release page](https://github.com/midzer/ja2-cealed/releases), in English, for the full
+game (`ja2-cealed-…`) and for the demo (`ja2-cealed-demo-…`). You also need the data of the original game. `README.txt` in
+each archive explains how to start. For other languages build the program yourself, as described below.
+
+## What you need to build it
 
 - The data of the original game: a folder that contains `Data` with the `.slf` files. The source has no game data.
 - CMake 3.21 or newer, Ninja, GCC or Clang, and SDL2.
@@ -38,9 +44,14 @@ cmake --preset windows-release -DCMAKE_PREFIX_PATH=$HOME/mingw/SDL2-2.32.10/x86_
 cmake --build --preset windows-release
 ```
 
-The result is a single file, `build/windows-release/bin/ja2.exe`. Copy it into the folder that contains `Data` and
-start it. For the demo use `windows-release-demo`. With `-DCMAKE_CROSSCOMPILING_EMULATOR=/usr/bin/wine` in the first
+The results are `ja2.exe` and `SDL2.dll` in `build/windows-release/bin`. Copy both into the folder that contains `Data`
+and start `ja2.exe`. For the demo use `windows-release-demo`. With `-DCMAKE_CROSSCOMPILING_EMULATOR=/usr/bin/wine` in the first
 command `ctest --test-dir build/windows-release` runs the small tests in Wine.
+
+### For macOS
+
+Needs the command line tools of Xcode, CMake, Ninja and SDL2, for example from Homebrew: `brew install cmake ninja sdl2`.
+Then use the presets `macos-release` and `macos-release-demo` like on Linux.
 
 ### Program options
 
@@ -51,12 +62,14 @@ command `ctest --test-dir build/windows-release` runs the small tests in Wine.
 | `--fullscreen` | Full screen |
 | `--window` | Window, this is the default. It starts with 640x480 and can be resized |
 | `/NOSOUND` | No sound and music |
+| `--version` | Shows the version of this port |
 
 The map scrolls when the mouse touches the outermost pixel of the picture. In a window the mouse can slip out before it
 does, the arrow keys always work.
 
 Without `--userdir` the files are stored where SDL puts them, on Linux in `~/.local/share/ja2-cealed/`,
-on Windows in `%APPDATA%\ja2-cealed\`. Saved games are the same on both.
+on Windows in `%APPDATA%\ja2-cealed\`, on macOS in `~/Library/Application Support/ja2-cealed/`.
+Saved games are the same on all systems.
 
 ## Build options
 
@@ -68,6 +81,7 @@ Give them to the first command, for example `cmake --preset linux-release -DJA2_
 | `JA2_DEMO`, `JA2_DEMO_ADS` | Demo version, and its advertisements |
 | `JA2_TEST` | Test version with cheats, debug screens and the map editor. The program option `-EDITOR` starts the editor |
 | `JA2_BETA`, `JA2_EDITOR` | Parts of the test version. The editor alone cannot be started without `JA2_BETA` |
+| `JA2_STATIC_SDL` | Puts SDL2 into the program, needs its static library. The downloads for Linux and macOS use it |
 | `JA2_SANITIZE` | Finds memory errors while playing, slower |
 
 The editor needs its own graphics (`Data/Editor`), which are not part of the normal game data.
@@ -84,8 +98,24 @@ python3 tools/check_languages.py
 
 Tests that play the real game are described in [tests/game](tests/game/README.md).
 
+## Releases
+
+GitHub builds every change on `main` for all systems (`.github/workflows/build.yml`). For a release:
+
+1. Set `JA2_VERSION` in `CMakeLists.txt` and describe the changes in [CHANGELOG](docs/CHANGELOG.md) under the same number.
+2. Push `main` and wait until all builds are green.
+3. `git tag v1.0.0`, `git push origin v1.0.0`, with the same number.
+4. GitHub makes a draft with all files. Look at it on the release page and publish it. Numbers with `-rc.1` at the end
+   become a pre-release.
+
+The last number changes for fixes, the middle one for new systems or options, the first one when old saved games or
+options do not work any more. The game itself still shows the number of the original, 1.12, which is part of the saved games.
+
+`tools/package.sh build/linux-release linux-x86_64` makes such an archive by hand.
+
 ## Documentation
 
+- [CHANGELOG](docs/CHANGELOG.md): what is new in each version
 - [PORTING](docs/PORTING.md): what was replaced and why
 - [BUGFIXES](docs/BUGFIXES.md): fixed bugs of the original
 - [KNOWN_ISSUES](docs/KNOWN_ISSUES.md): bugs of the original that were left as they are
@@ -99,4 +129,5 @@ Tests that play the real game are described in [tests/game](tests/game/README.md
 date. The first commit is the unchanged original.
 
 The game source is covered by [SFI_Source_Code_license_agreement.txt](SFI_Source_Code_license_agreement.txt) (no commercial use),
-libsmacker by the [LGPL 2.1 or later](third_party/libsmacker/LICENSE.txt).
+libsmacker by the [LGPL 2.1 or later](third_party/libsmacker/LICENSE.txt), SDL2 in the downloads by the
+[zlib license](third_party/SDL2-LICENSE.txt).

@@ -1,0 +1,262 @@
+# Builds the full game and the demo for all systems. A tag like v1.0.0 also makes
+# a draft of a release, see "Releases" in README.md.
+# There is no game data here, so only the small tests run.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SDL_VERSION: 2.32.10
+  SDL_SOURCE_SHA256: 5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165
+  SDL_MINGW_SHA256: 83a5d74012311edc3c0d40ea6faecbe57ad692aa033fa5dc273cc937e3938ff2
+  SDL_URL: https://github.com/libsdl-org/SDL/releases/download/release-2.32.10
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04     # the programs need the glibc of this system (2.35) or a newer one
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # SDL loads the libraries of the desktop when it starts, and only knows those it was built with
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libasound2-dev libpulse-dev libpipewire-0.3-dev \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev \
+            libwayland-dev libxkbcommon-dev libdecor-0-dev libdrm-dev libgbm-dev libgl1-mesa-dev \
+            libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libudev-dev
+
+      - name: Restore SDL2
+        id: sdl
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: sdl2
+          key: sdl2-linux-${{ hashFiles('.github/workflows/build.yml') }}
+
+      - name: Build SDL2
+        if: steps.sdl.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 -o sdl.tar.gz "$SDL_URL/SDL2-$SDL_VERSION.tar.gz"
+          echo "$SDL_SOURCE_SHA256  sdl.tar.gz" | sha256sum -c
+          mkdir build && tar -xzf sdl.tar.gz -C build
+          cmake -G Ninja -S "build/SDL2-$SDL_VERSION" -B build/sdl -DCMAKE_BUILD_TYPE=Release \
+            -DSDL_SHARED=OFF -DSDL_STATIC=ON -DCMAKE_INSTALL_PREFIX="$PWD/sdl2"
+          cmake --build build/sdl
+          cmake --install build/sdl
+
+      - name: Build, test and pack
+        run: |
+          for preset in linux-release linux-release-demo; do
+            cmake --preset $preset -DJA2_STATIC_SDL=ON -DCMAKE_PREFIX_PATH="$PWD/sdl2"
+            cmake --build --preset $preset
+            ctest --test-dir build/$preset --output-on-failure
+            build/$preset/bin/ja2 --version
+            ldd build/$preset/bin/ja2
+            if ldd build/$preset/bin/ja2 | grep -i sdl; then exit 1; fi
+            tools/package.sh build/$preset linux-x86_64 dist
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-x86_64
+          path: dist/*
+          if-no-files-found: error
+
+  windows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build gcc-mingw-w64-x86-64 zip
+
+      # The SDL2.dll of the official release goes into the downloads unchanged
+      - name: Get SDL2
+        run: |
+          curl -fsSL --retry 3 -o sdl.tar.gz "$SDL_URL/SDL2-devel-$SDL_VERSION-mingw.tar.gz"
+          echo "$SDL_MINGW_SHA256  sdl.tar.gz" | sha256sum -c
+          tar -xzf sdl.tar.gz
+
+      - name: Build and pack
+        run: |
+          for preset in windows-release windows-release-demo; do
+            cmake --preset $preset -DCMAKE_PREFIX_PATH="$PWD/SDL2-$SDL_VERSION/x86_64-w64-mingw32"
+            cmake --build --preset $preset
+            tools/package.sh build/$preset windows-x86_64 dist
+            mkdir -p tests-windows/$preset
+            cp build/$preset/tests/*.exe build/$preset/tests/SDL2.dll tests-windows/$preset
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-x86_64
+          path: dist/*
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tests-windows
+          path: tests-windows
+          if-no-files-found: error
+          retention-days: 1
+
+  windows-test:
+    needs: windows
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-x86_64
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tests-windows
+          path: tests-windows
+
+      - name: Small tests
+        run: |
+          for dir in tests-windows/*; do
+            echo "$dir"
+            "$dir/test_format.exe"
+            "$dir/test_realfile.exe" "$dir/realfile_data"
+            "$dir/test_stored_structs.exe"
+            "$dir/test_mixer.exe"
+          done
+
+      - name: Start the packed programs
+        run: |
+          for file in dist/*.zip; do
+            unzip -q "$file"
+            folder=$(basename "$file" .zip)
+            ls -l "$folder"
+            "$folder"/ja2*.exe --version > version.txt
+            cat version.txt
+            grep -q '^ja2-cealed ' version.txt
+          done
+
+  macos:
+    runs-on: macos-15
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '11.0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Ninja
+        run: command -v ninja || brew install ninja
+
+      - name: Restore SDL2
+        id: sdl
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: sdl2
+          key: sdl2-macos-${{ hashFiles('.github/workflows/build.yml') }}
+
+      # Built once for each processor, because SDL checks at configure time what the processor can do
+      - name: Build SDL2
+        if: steps.sdl.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 -o sdl.tar.gz "$SDL_URL/SDL2-$SDL_VERSION.tar.gz"
+          echo "$SDL_SOURCE_SHA256  sdl.tar.gz" | shasum -a 256 -c
+          mkdir build && tar -xzf sdl.tar.gz -C build
+          for arch in arm64 x86_64; do
+            cmake -G Ninja -S "build/SDL2-$SDL_VERSION" -B build/sdl-$arch -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_OSX_ARCHITECTURES=$arch -DSDL_SHARED=OFF -DSDL_STATIC=ON -DCMAKE_INSTALL_PREFIX="$PWD/sdl2-$arch"
+            cmake --build build/sdl-$arch
+            cmake --install build/sdl-$arch
+          done
+          mv sdl2-arm64 sdl2
+          for lib in libSDL2.a libSDL2main.a; do
+            lipo -create sdl2/lib/$lib sdl2-x86_64/lib/$lib -output $lib
+            mv $lib sdl2/lib/$lib
+          done
+
+      - name: Build, test and pack
+        run: |
+          for preset in macos-release macos-release-demo; do
+            cmake --preset $preset -DJA2_STATIC_SDL=ON -DCMAKE_PREFIX_PATH="$PWD/sdl2" \
+              "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
+            cmake --build --preset $preset
+            ctest --test-dir build/$preset --output-on-failure
+            lipo -info build/$preset/bin/ja2
+            otool -L build/$preset/bin/ja2
+            if otool -L build/$preset/bin/ja2 | grep -E 'homebrew|/usr/local|@rpath'; then exit 1; fi
+            tools/package.sh build/$preset macos-universal dist
+          done
+
+      # The runner has an Apple processor, Rosetta runs the part for Intel
+      - name: Start the packed programs
+        run: |
+          for file in dist/*.tar.gz; do
+            tar -xzf "$file"
+            folder=$(basename "$file" .tar.gz)
+            ls -l "$folder"
+            codesign --verify --verbose "$folder"/ja2*
+            "$folder"/ja2* --version
+            arch -x86_64 "$folder"/ja2* --version
+          done
+          for dir in build/macos-release*/tests; do
+            arch -x86_64 "$dir/test_format"
+            arch -x86_64 "$dir/test_realfile" "$dir/realfile_data"
+            arch -x86_64 "$dir/test_stored_structs"
+            arch -x86_64 "$dir/test_mixer"
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-universal
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows, windows-test, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write         # only this job may change something on GitHub
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: '*-*64'
+          path: dist
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: macos-universal
+          path: dist
+
+      - name: Make a draft of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's/^set(JA2_VERSION "\(.*\)").*/\1/p' CMakeLists.txt)
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::The tag is $TAG, but JA2_VERSION in CMakeLists.txt is $version"
+            exit 1
+          fi
+          # The part of the changelog for this version
+          awk -v head="## $version" '/^## /{on = index($0 " ", head " ") == 1; next} on' docs/CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::docs/CHANGELOG.md has no text for $version"; exit 1; }
+          cd dist
+          ls -l
+          [ "$(ls | wc -l)" -eq 6 ]
+          sha256sum * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+          prerelease=
+          case $version in *-*) prerelease=--prerelease ;; esac
+          gh release create "$TAG" --draft $prerelease --verify-tag --title "ja2-cealed $version" --notes-file ../notes.md *
