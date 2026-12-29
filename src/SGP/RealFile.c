@@ -67,7 +67,16 @@ static BOOLEAN ToWide( const char *pPath, WCHAR *pWide )
 static BOOLEAN HostStat( const char *pPath, HOST_STAT *pStat )
 {
 	WCHAR wzPath[ HOST_PATH_LEN ];
-	return ToWide( pPath, wzPath ) && _wstat64( wzPath, pStat ) == 0;
+	size_t uiLen;
+
+	if ( !ToWide( pPath, wzPath ) )
+		return FALSE;
+
+	// A folder is not found with a slash at the end, except for "\\" and "C:\\"
+	for ( uiLen = wcslen( wzPath ); uiLen > 1 && ( wzPath[ uiLen - 1 ] == '\\' || wzPath[ uiLen - 1 ] == '/' ) &&
+																	wzPath[ uiLen - 2 ] != ':'; uiLen-- )
+		wzPath[ uiLen - 1 ] = '\0';
+	return _wstat64( wzPath, pStat ) == 0;
 }
 
 static FILE *HostOpen( const char *pPath, const char *pMode )

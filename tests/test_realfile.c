@@ -50,7 +50,12 @@ int main( int argc, char **argv )
 	WriteText( "\\Data\\Temp\\old.tmp", "w", "old" );
 	WriteText( "\\test.ini", "w", "; x\r\n[a]\r\nkey=1\r\n[ B ]\r\n Key = two words \r\n" );
 
+	// SDL returns folders with a slash at the end
+	strcat( zGame, "/" );
+	strcat( zUser, "/" );
 	CHECK_TRUE( InitializeRealFiles( zGame, zUser ) );
+	CHECK_TRUE( InitializeRealFiles( zGame, zUser ) );	// now the user folder exists
+	CHECK_TRUE( RealFileSetCurrentDirectory( "\\" ) );
 	CHECK_TRUE( RealFileSetCurrentDirectory( "\\data" ) );
 	CHECK_TRUE( RealFileGetCurrentDirectory( z, sizeof( z ) ) && _stricmp( z, "\\Data" ) == 0 );
 	CHECK_TRUE( !RealFileSetCurrentDirectory( "nothing" ) );
