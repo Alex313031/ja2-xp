@@ -362,15 +362,18 @@ def queen_first_then_creatures():
 def bosses():
     """Every important enemy dies, with people around"""
     leave_sector()
-    for name, profile in (('D5', 'KINGPIN'), ('L11', None), ('N7', 'WARDEN'), ('O3', 'JOE'), ('P3', 'ELLIOT')):
+    for name, *bosses_here in (('D5', 'KINGPIN'), ('L11',), ('J9', 'WARDEN'), ('P3', 'JOE', 'ELLIOT')):
         clear_sector(name)
         teleport(m_first(), name)
         enter_sector(name)
         silence()
         here = people()
         say(name, 'people', sorted(here))
-        if profile and const(profile) in here:
+        for profile in bosses_here:
             _kill(const(profile))
+            i = person(const(profile))
+            check(wait(lambda: v('gMercProfiles[%d].bMercStatus' % const(profile)) == const('MERC_IS_DEAD'), 20), profile, 'is not dead', i,
+                  i is not None and m(i, 'bLife'), v('gMercProfiles[%d].bMercStatus' % const(profile)), v('gMercProfiles[%d].bLife' % const(profile)))
             silence()
             _rounds(2)
         for i in mercs():
