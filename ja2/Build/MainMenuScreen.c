@@ -277,13 +277,21 @@ BOOLEAN InitMainMenu( )
 
 	// load background graphic and add it
 	VObjectDesc.fCreateFlags=VOBJECT_CREATE_FROMFILE;
+#ifdef JA2DEMO
+	FilenameForBPP("INTERFACE\\MainMenuBackGround.sti", VObjectDesc.ImageFile);
+#else
 	FilenameForBPP("LOADSCREENS\\MainMenuBackGround.sti", VObjectDesc.ImageFile);
+#endif
 	CHECKF(AddVideoObject(&VObjectDesc, &guiMainMenuBackGroundImage ));
 
 	// load ja2 logo graphic and add it
 	VObjectDesc.fCreateFlags=VOBJECT_CREATE_FROMFILE;
 //	FilenameForBPP("INTERFACE\\Ja2_2.sti", VObjectDesc.ImageFile);
+#ifdef JA2DEMO
+	FilenameForBPP("INTERFACE\\Ja2Logo.sti", VObjectDesc.ImageFile);
+#else
 	FilenameForBPP("LOADSCREENS\\Ja2Logo.sti", VObjectDesc.ImageFile);
+#endif
 	CHECKF(AddVideoObject(&VObjectDesc, &guiJa2LogoImage ));
 
 /*
@@ -303,6 +311,9 @@ BOOLEAN InitMainMenu( )
 
 
 //	DisableButton( iMenuButtons[ CREDITS ] );
+#ifdef JA2DEMO		// the demo data has no credits
+	DisableButton( iMenuButtons[ CREDITS ] );
+#endif
 //	DisableButton( iMenuButtons[ TITLE ] );
 
 	gbHandledMainMenu = 0;
@@ -551,7 +562,7 @@ BOOLEAN CreateDestroyMainMenuButtons( BOOLEAN fCreate )
 	SGPFILENAME filename;
 	INT16 sSlot;
 	INT32	iStartLoc=0;
-#ifndef _DEBUG
+#if !defined( _DEBUG ) && !defined( JA2DEMO )
 	CHAR16	zText[512];
 #endif
 
@@ -604,7 +615,7 @@ BOOLEAN CreateDestroyMainMenuButtons( BOOLEAN fCreate )
 			}
 			ButtonList[ iMenuButtons[ cnt ] ]->UserData[0] = cnt;
 
-			#ifndef _DEBUG
+			#if !defined( _DEBUG ) && !defined( JA2DEMO )
 				//load up some info from the 'mainmenu.edt' file.  This makes sure the file is present.  The file is
 				// 'marked' with a code that identifies the testers
 				iStartLoc = MAINMENU_RECORD_SIZE * cnt;

@@ -3192,9 +3192,11 @@ UINT32 MapScreenHandle(void)
 		 FilenameForBPP("INTERFACE\\mapinv.sti", VObjectDesc.ImageFile);
 		 CHECKF(AddVideoObject(&VObjectDesc, &guiMAPINV));
 
+#ifndef JA2DEMO
 		 VObjectDesc.fCreateFlags=VOBJECT_CREATE_FROMFILE;
 		 FilenameForBPP("INTERFACE\\map_inv_2nd_gun_cover.sti", VObjectDesc.ImageFile);
 		 CHECKF(AddVideoObject(&VObjectDesc, &guiMapInvSecondHandBlockout));
+#endif
 
 		 // the upper left corner piece icons
 		 VObjectDesc.fCreateFlags=VOBJECT_CREATE_FROMFILE;
@@ -3253,9 +3255,11 @@ UINT32 MapScreenHandle(void)
 			sprintf( VObjectDesc.ImageFile, "INTERFACE\\hilite.sti" );
 			AddVideoObject( &VObjectDesc, &guiSectorLocatorGraphicID );
 
+#ifndef JA2DEMO
 			VObjectDesc.fCreateFlags=VOBJECT_CREATE_FROMFILE;
 			FilenameForBPP("INTERFACE\\BullsEye.sti", VObjectDesc.ImageFile);
 			CHECKF(AddVideoObject(&VObjectDesc, &guiBULLSEYE));
+#endif
 
 			HandleLoadOfMapBottomGraphics( );
 
@@ -3265,10 +3269,12 @@ UINT32 MapScreenHandle(void)
 				// graphic for pool inventory
 				LoadInventoryPoolGraphic( );
 
+#ifndef JA2DEMO
 			//Kris:  Added this because I need to blink the icons button.
 			VObjectDesc.fCreateFlags = VOBJECT_CREATE_FROMFILE;
 			sprintf( VObjectDesc.ImageFile, "INTERFACE\\newemail.sti" );
 			AddVideoObject( &VObjectDesc, &guiNewMailIcons );
+#endif
 		}
 
 
@@ -6022,7 +6028,9 @@ void EndMapScreen( BOOLEAN fDuringFade )
 		DeleteVideoObjectFromIndex(guiSAMICON);
 #endif
 		DeleteVideoObjectFromIndex(guiMAPINV);
+#ifndef JA2DEMO
 		DeleteVideoObjectFromIndex(guiMapInvSecondHandBlockout);
+#endif
 		DeleteVideoObjectFromIndex(guiULICONS);
 		DeleteVideoObjectFromIndex(guiORTAICON);
 		DeleteVideoObjectFromIndex(guiTIXAICON);
@@ -6038,7 +6046,9 @@ void EndMapScreen( BOOLEAN fDuringFade )
 		DeleteVideoObjectFromIndex( guiMINEICON );
 		DeleteVideoObjectFromIndex( guiSectorLocatorGraphicID );
 
+#ifndef JA2DEMO
 		DeleteVideoObjectFromIndex( guiBULLSEYE );
+#endif
 	
 		// remove the militia pop up box
 		RemoveMilitiaPopUpBox( );
@@ -6049,8 +6059,10 @@ void EndMapScreen( BOOLEAN fDuringFade )
 		// get rid of border stuff
 		DeleteMapBorderGraphics( );
 
+#ifndef JA2DEMO
 		//Kris:  Remove the email icons.
 		DeleteVideoObjectFromIndex( guiNewMailIcons );
+#endif
 	}
 
 	DeleteVideoObjectFromIndex( guiBrownBackgroundForTeamPanel );
@@ -10203,8 +10215,10 @@ BOOLEAN HandlePreloadOfMapGraphics( void )
 	fPreLoadedMapGraphics = TRUE;
 
 	vs_desc.fCreateFlags = VSURFACE_CREATE_FROMFILE | VSURFACE_SYSTEM_MEM_USAGE;
+#ifndef JA2DEMO
 	strcpy(vs_desc.ImageFile, "INTERFACE\\b_map.pcx");
 	CHECKF(AddVideoSurface(&vs_desc, &guiBIGMAP));
+#endif
 	//strcpy(vs_desc.ImageFile, "INTERFACE\\popupbackground.pcx");
 	//CHECKF(AddVideoSurface(&vs_desc, &guiPOPUPTEX));
 
@@ -10212,9 +10226,11 @@ BOOLEAN HandlePreloadOfMapGraphics( void )
 	FilenameForBPP("INTERFACE\\mapcursr.sti", VObjectDesc.ImageFile);
 	CHECKF(AddVideoObject(&VObjectDesc, &guiMAPCURSORS));
 
+#ifndef JA2DEMO
 	VObjectDesc.fCreateFlags=VOBJECT_CREATE_FROMFILE;
 	FilenameForBPP("INTERFACE\\SAM.sti", VObjectDesc.ImageFile);
 	CHECKF(AddVideoObject(&VObjectDesc, &guiSAMICON));
+#endif
 
 	// VObjectDesc.fCreateFlags = VOBJECT_CREATE_FROMFILE;
 	// FilenameForBPP("INTERFACE\\s_map.sti", VObjectDesc.ImageFile);
@@ -10278,9 +10294,11 @@ BOOLEAN HandlePreloadOfMapGraphics( void )
 	FilenameForBPP("INTERFACE\\mapinv.sti", VObjectDesc.ImageFile);
 	CHECKF(AddVideoObject(&VObjectDesc, &guiMAPINV));
 
+#ifndef JA2DEMO
 	VObjectDesc.fCreateFlags=VOBJECT_CREATE_FROMFILE;
 	FilenameForBPP("INTERFACE\\map_inv_2nd_gun_cover.sti", VObjectDesc.ImageFile);
 	CHECKF(AddVideoObject(&VObjectDesc, &guiMapInvSecondHandBlockout));
+#endif
 
 	// the upper left corner piece icons
 	VObjectDesc.fCreateFlags=VOBJECT_CREATE_FROMFILE;
@@ -10342,6 +10360,7 @@ BOOLEAN HandlePreloadOfMapGraphics( void )
 	sprintf( VObjectDesc.ImageFile, "INTERFACE\\hilite.sti" );
 	AddVideoObject( &VObjectDesc, &guiSectorLocatorGraphicID );
 
+#ifndef JA2DEMO
 	//Kris:  Added this because I need to blink the icons button.
 	VObjectDesc.fCreateFlags = VOBJECT_CREATE_FROMFILE;
 	sprintf( VObjectDesc.ImageFile, "INTERFACE\\newemail.sti" );
@@ -10350,6 +10369,7 @@ BOOLEAN HandlePreloadOfMapGraphics( void )
 	VObjectDesc.fCreateFlags=VOBJECT_CREATE_FROMFILE;
 	FilenameForBPP("INTERFACE\\BullsEye.sti", VObjectDesc.ImageFile);
 	CHECKF(AddVideoObject(&VObjectDesc, &guiBULLSEYE));
+#endif
 
 
 	// graphic for pool inventory
@@ -10384,15 +10404,19 @@ void HandleRemovalOfPreLoadedMapGraphics( void )
 		DeleteVideoObjectFromIndex(guiCROSS);
 #ifndef JA2DEMO
 		DeleteVideoSurfaceFromIndex(guiBIGMAP);
+#endif
 		DeleteVideoObjectFromIndex(guiSubLevel1);
 		DeleteVideoObjectFromIndex(guiSubLevel2);
 		DeleteVideoObjectFromIndex(guiSubLevel3);
 
+#ifndef JA2DEMO
 	//	DeleteVideoSurfaceFromIndex(guiPOPUPTEX);
 		DeleteVideoObjectFromIndex(guiSAMICON);
 #endif
 		DeleteVideoObjectFromIndex(guiMAPINV);
+#ifndef JA2DEMO
 		DeleteVideoObjectFromIndex(guiMapInvSecondHandBlockout);
+#endif
 		DeleteVideoObjectFromIndex(guiULICONS);
 		DeleteVideoObjectFromIndex(guiORTAICON);
 		DeleteVideoObjectFromIndex(guiTIXAICON);
@@ -10407,10 +10431,12 @@ void HandleRemovalOfPreLoadedMapGraphics( void )
 		DeleteVideoObjectFromIndex( guiMINEICON );
 		DeleteVideoObjectFromIndex( guiSectorLocatorGraphicID );
 
+#ifndef JA2DEMO
 		//Kris:  Remove the email icons.
 		DeleteVideoObjectFromIndex( guiNewMailIcons );
 
 		DeleteVideoObjectFromIndex( guiBULLSEYE );
+#endif
 
 
 		// remove the graphic for the militia pop up box 
@@ -11218,6 +11244,7 @@ void DisplayExitToTacticalGlowDuringDemo( void )
 //       mapscreen and we have new email to read.
 void CheckForAndRenderNewMailOverlay()
 {
+#ifndef JA2DEMO		// the demo data has no graphic for this
 	if( fNewMailFlag )
 	{
 		if( GetJA2Clock() % 1000 < 667 )
@@ -11249,6 +11276,7 @@ void CheckForAndRenderNewMailOverlay()
 			MarkAButtonDirty( guiMapBottomExitButtons[ MAP_EXIT_TO_LAPTOP ] );
 		}
 	}
+#endif
 }
 
 

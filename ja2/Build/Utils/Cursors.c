@@ -105,7 +105,11 @@ CursorFileData CursorFileDatabase[] =
 	{ "CURSORS\\cur_x.sti"												 , FALSE, 0, 0, 0, NULL },
 	{ "CURSORS\\can_01.sti"												 , FALSE, 0, 0, 0, NULL },
 	{ "CURSORS\\can_02.sti"												 , FALSE, 0, 0, 0, NULL },
+#ifdef JA2DEMO		// the demo data has no cur_swit.sti
+	{ "CURSORS\\cursor.sti"												 , FALSE, 0, 0, 0, NULL },
+#else
 	{ "CURSORS\\cur_swit.sti"											 , FALSE, 0, 0, 0, NULL },
+#endif
 	{ "CURSORS\\bullseye.sti"											 , FALSE, 0, 0, 0, NULL },
 	{ "CURSORS\\deadleap.sti"											 , FALSE, 0, 0, 0, NULL },
 	{ "CURSORS\\can_01.sti"												 , FALSE, 0, 0, 0, NULL },

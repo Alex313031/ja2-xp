@@ -458,10 +458,12 @@ void UpdateOldVersionMap()
 		//layer only.
 	}
 #endif //end of MAJOR VERSION 3.0 obsolete code
+#ifndef JA2DEMO		//The demo has maps of version 13, for which nothing has to be converted
 	if( gMapInformation.ubMapVersion < 15 )
 	{ 
 		AssertMsg( 0, "Map is less than minimum supported version." );
 	}
+#endif
 	if( gMapInformation.ubMapVersion < 16 )
 	{
 		gMapInformation.ubMapVersion = 16;

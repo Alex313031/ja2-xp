@@ -2706,7 +2706,14 @@ BOOLEAN LoadWorld( UINT8	*puiFilename )
 		}
 	#endif
 
-	LOADDATA( &ubMinorMapVersion, pBuffer, sizeof( UINT8 ) );
+	if( dMajorMapVersion >= 4.00 )
+	{
+		LOADDATA( &ubMinorMapVersion, pBuffer, sizeof( UINT8 ) );
+	}
+	else
+	{ //The maps of the demo are older
+		ubMinorMapVersion = 0;
+	}
 	
 	// CHECK FOR NON-COMPATIBLE VERSIONS!
 	// CHECK FOR MAJOR MAP VERSION INCOMPATIBLITIES
@@ -2812,7 +2819,7 @@ BOOLEAN LoadWorld( UINT8	*puiFilename )
 	SetRelativeStartAndEndPercentage( 0, 43, 46, L"Loading object layer...");
 	RenderProgressBar( 0, 100 );
 
-	if( 0 )
+	if( dMajorMapVersion < 4.00 )
 	{ //Old loads 
 		for ( cnt = 0; cnt < WORLD_MAX; cnt++ )
 		{

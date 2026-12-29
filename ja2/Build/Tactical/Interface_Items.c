@@ -1069,8 +1069,12 @@ void INVRenderINVPanelItem( SOLDIERTYPE *pSoldier, INT16 sPocket, UINT8 fDirtyLe
 			}
 			else
 			{
+#ifdef JA2DEMO		// the demo data has no graphic for this
+				fHatchItOut = TRUE;
+#else
 				BltVideoObjectFromIndex( guiSAVEBUFFER, guiMapInvSecondHandBlockout, 0, 14, 218, VO_BLT_SRCTRANSPARENCY, NULL );
 				RestoreExternBackgroundRect( 14, 218, 102, 24 );
+#endif
 			}
 		}		
 	}

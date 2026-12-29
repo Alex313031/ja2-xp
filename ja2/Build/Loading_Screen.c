@@ -157,7 +157,9 @@ UINT8 GetLoadScreenID( INT16 sSectorX, INT16 sSectorY, INT8 bSectorZ )
 					}
 					return LOADINGSCREEN_DAYTROPICAL;
 				default:
+#ifndef JA2DEMO
 					Assert( 0 );
+#endif
 					if( fNight )
 					{
 						return LOADINGSCREEN_NIGHTGENERIC;
@@ -174,6 +176,9 @@ UINT8 GetLoadScreenID( INT16 sSectorX, INT16 sSectorY, INT8 bSectorZ )
 				case SEC_K4:	//Orta weapons plant
 				case SEC_O3:  //Meduna 
 				case SEC_P3:  //Meduna 
+#ifdef JA2DEMO
+				case SEC_P1:	//Demoville
+#endif
 					return LOADINGSCREEN_BASEMENT;
 				default:			//rest are mines
 					return LOADINGSCREEN_MINE;
@@ -207,6 +212,24 @@ void DisplayLoadScreenWithID( UINT8 ubLoadScreenID )
 
 	vs_desc.fCreateFlags = VSURFACE_CREATE_FROMFILE | VSURFACE_SYSTEM_MEM_USAGE;
 
+#ifdef JA2DEMO
+	// the demo data has only a few screens
+	switch( ubLoadScreenID )
+	{
+		case LOADINGSCREEN_NIGHTGENERIC:
+			strcpy(vs_desc.ImageFile, "INTERFACE\\loadscreen2.sti");
+			break;
+		case LOADINGSCREEN_BASEMENT:
+			strcpy(vs_desc.ImageFile, "INTERFACE\\loadscreen4.sti");
+			break;
+		case LOADINGSCREEN_CAVE:
+			strcpy(vs_desc.ImageFile, "INTERFACE\\loadscreen5.sti");
+			break;
+		default:
+			strcpy(vs_desc.ImageFile, "INTERFACE\\loadscreen1.sti");
+			break;
+	}
+#else
 	switch( ubLoadScreenID )
 	{
 		case LOADINGSCREEN_NOTHING:
@@ -342,6 +365,7 @@ void DisplayLoadScreenWithID( UINT8 ubLoadScreenID )
 			strcpy(vs_desc.ImageFile, "LOADSCREENS\\LS_Heli.sti");
 			break;
 	}
+#endif
 
 	if( gfSchedulesHosed )
 	{

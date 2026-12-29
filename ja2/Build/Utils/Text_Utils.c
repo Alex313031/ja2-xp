@@ -197,7 +197,11 @@ void LoadAllItemNames( void )
 {
 	UINT16 usLoop;
 
+#ifdef JA2DEMO		// the demo data has no names for the last items
+	for (usLoop = 0; usLoop < SILVER_PLATTER; usLoop++)
+#else
 	for (usLoop = 0; usLoop < MAXITEMS; usLoop++)
+#endif
 	{
 		LoadItemInfo( usLoop, ItemNames[usLoop], NULL );
 
@@ -205,6 +209,14 @@ void LoadAllItemNames( void )
 		LoadShortNameItemInfo( usLoop, ShortItemNames[usLoop] );
 
 	}
+
+#ifdef JA2DEMO
+	for (; usLoop < MAXITEMS; usLoop++)
+	{
+		wcscpy( ItemNames[usLoop], L"<unknown>" );
+		wcscpy( ShortItemNames[usLoop], L"<unknown>" );
+	}
+#endif
 }
 
 void LoadAllExternalText( void )

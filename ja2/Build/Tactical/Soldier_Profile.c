@@ -205,6 +205,48 @@ extern SOLDIERTYPE			*gpSMCurrentMerc;
 extern BOOLEAN	gfRerenderInterfaceFromHelpText;
 
 
+#ifdef JA2DEMO
+
+// The profiles in the demo data are from an earlier version. They are not
+// encrypted, some fields at the end are missing and some have changed places.
+#define DEMO_PROFILE_SIZE		696
+
+static void SwapProfileFields( INT8 *pbField1, INT8 *pbField2 )
+{
+	INT8	bTemp = *pbField1;
+
+	*pbField1 = *pbField2;
+	*pbField2 = bTemp;
+}
+
+static BOOLEAN ReadDemoMercProfile( HWFILE hFile, MERCPROFILESTRUCT *pProfile )
+{
+	UINT32	uiNumBytesRead;
+
+	memset( pProfile, 0, sizeof( MERCPROFILESTRUCT ) );
+	if ( !FileRead( hFile, pProfile, DEMO_PROFILE_SIZE, &uiNumBytesRead ) )
+	{
+		return( FALSE );
+	}
+
+	SwapProfileFields( &pProfile->bLife, &pProfile->bSex );
+	SwapProfileFields( &pProfile->bAgility, &pProfile->bArmourAttractiveness );
+	SwapProfileFields( &pProfile->bLeadership, (INT8 *)&pProfile->ubMiscFlags2 );
+	SwapProfileFields( &pProfile->bDexterity, &pProfile->bEvolution );
+	SwapProfileFields( &pProfile->bStrength, (INT8 *)&pProfile->ubMiscFlags );
+	SwapProfileFields( &pProfile->bWisdom, &pProfile->bSexist );
+	SwapProfileFields( &pProfile->bExpLevel, &pProfile->bLearnToHate );
+	SwapProfileFields( &pProfile->bMarksmanship, &pProfile->bStealRate );
+	SwapProfileFields( &pProfile->bMedical, &pProfile->bVocalVolume );
+	SwapProfileFields( &pProfile->bMechanical, (INT8 *)&pProfile->ubQuoteRecord );
+	SwapProfileFields( &pProfile->bExplosive, &pProfile->bDeathRate );
+
+	return( TRUE );
+}
+
+#endif
+
+
 BOOLEAN LoadMercProfiles(void)
 {
 //	FILE *fptr;
@@ -212,7 +254,9 @@ BOOLEAN LoadMercProfiles(void)
 	char *pFileName = "BINARYDATA\\Prof.dat";
 	UINT32 uiLoop, uiLoop2, uiLoop3;
 	UINT16 usItem, usNewGun, usAmmo, usNewAmmo;
+#ifndef JA2DEMO
 	UINT32	uiNumBytesRead;
+#endif
 
 
 	fptr = FileOpen(pFileName, FILE_ACCESS_READ, FALSE );
@@ -224,7 +268,11 @@ BOOLEAN LoadMercProfiles(void)
 
 	for(uiLoop=0; uiLoop< NUM_PROFILES; uiLoop++)
 	{
+#ifdef JA2DEMO
+		if( !ReadDemoMercProfile( fptr, &gMercProfiles[uiLoop] ) )
+#else
 		if( JA2EncryptedFileRead( fptr, &gMercProfiles[uiLoop], sizeof( MERCPROFILESTRUCT ), &uiNumBytesRead )  != 1)
+#endif
 		{
 			DebugMsg( TOPIC_JA2, DBG_LEVEL_3, String("FAILED to Read Merc Profiles from File %d %s",uiLoop, pFileName) );
 			FileClose( fptr );

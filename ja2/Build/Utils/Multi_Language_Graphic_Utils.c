@@ -82,7 +82,11 @@ BOOLEAN GetMLGFilename( SGPFILENAME filename, UINT16 usMLGGraphicID )
 				sprintf( filename, "LAPTOP\\BobbyStorePlaque.sti" );
 				return TRUE;
 			case MLG_TITLETEXT:
+#ifdef JA2DEMO
+				sprintf( filename, "INTERFACE\\titletext.sti" );
+#else
 				sprintf( filename, "LOADSCREENS\\titletext.sti" );
+#endif
 				return TRUE;
 			case MLG_TOALUMNI:
 				sprintf( filename, "LAPTOP\\ToAlumni.sti" );
