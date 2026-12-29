@@ -7,7 +7,8 @@ source are kept.
 | System | State |
 |---|---|
 | Linux (64 bit) | Works, demo and full game |
-| Windows (MinGW-w64), macOS | Prepared, not built or tested yet |
+| Windows (64 bit, MinGW-w64) | Works in Wine 11, demo and full game. Not tested on a real Windows PC yet |
+| macOS | Prepared, not built or tested yet |
 | Android, Web | Planned |
 
 ## What you need
@@ -27,6 +28,22 @@ build/linux-release/bin/ja2 --datadir /path/to/game
 `/path/to/game` is the folder that contains `Data`. For the demo use the preset `linux-release-demo`, it only works
 with the data of the demo. `cmake --list-presets` shows all presets.
 
+### For Windows, built on Linux
+
+Needs `gcc-mingw-w64-x86-64` and the MinGW development package of SDL2 (`SDL2-devel-2.x.x-mingw.tar.gz` from the SDL
+releases on GitHub). The path is the folder `x86_64-w64-mingw32` in it:
+
+```
+cmake --preset windows-release -DCMAKE_PREFIX_PATH=$HOME/mingw/SDL2-2.32.10/x86_64-w64-mingw32
+cmake --build --preset windows-release
+```
+
+The result is a single file, `build/windows-release/bin/ja2.exe`. Copy it into the folder that contains `Data` and
+start it. For the demo use `windows-release-demo`. With `-DCMAKE_CROSSCOMPILING_EMULATOR=/usr/bin/wine` in the first
+command `ctest --test-dir build/windows-release` runs the small tests in Wine.
+
+### Program options
+
 | Program option | Meaning |
 |---|---|
 | `--datadir <folder>` | Folder that contains `Data`, only read and never changed. Default: the folder of the program, then the current one |
@@ -34,7 +51,8 @@ with the data of the demo. `cmake --list-presets` shows all presets.
 | `--window` | Window instead of full screen |
 | `/NOSOUND` | No sound and music |
 
-Without `--userdir` the files are stored where SDL puts them, on Linux in `~/.local/share/ja2-cealed/`.
+Without `--userdir` the files are stored where SDL puts them, on Linux in `~/.local/share/ja2-cealed/`,
+on Windows in `%APPDATA%\ja2-cealed\`. Saved games are the same on both.
 
 ## Build options
 
