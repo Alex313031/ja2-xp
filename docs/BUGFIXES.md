@@ -43,6 +43,7 @@ Paths are relative to `src/`.
 | `Utils/Cinematics.c`, `SmkCloseFlic` | A missing video, or one that had already ended, was closed again (`Intro.c`) | The state is checked first |
 | `Strategic/Creature_Spreading.c`, `InitCreatureQuest` | Wrong constants (`DRASSEN_MINE` = 23 instead of `MINE_DRASSEN` = 1) read far past the table of the six mines. Random memory decided which mines the creatures can infest | Right constants |
 | `Credits.c`, `GetAndHandleCreditCodeFromCodeString` | Text colours were read as 4 bytes into variables of 1 byte, which overwrote the variables behind them | Read into a proper variable first |
+| `Tactical/Overhead.c`, `WeSawSomeoneThisTurn` | At the end of a turn the list of seen soldiers was read 8 entries (planning mode) past its end | `MAX_NUM_SOLDIERS` as limit, the size of the list |
 | Personality test (`Laptop/IMP_*.c`) | One character was measured through the address of a temporary value | Measure a proper string |
 | Texts of all languages except English, `gzLateLocalizedString` | The last text ("ceramic plates have been smashed") was missing, the game read past the table when a bullet destroyed them | Added |
 | `Utils/_DutchText.c`, `pPersonnelScreenStrings` | One text was missing, the ones behind it were wrong and the last one was outside of the table | Added |

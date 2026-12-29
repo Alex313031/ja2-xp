@@ -298,6 +298,9 @@ def main_menu():
 
 def save(slot=1, name='test'):
     """Saves the game like DoQuickSave(), but into any slot"""
+    # The game does not accept keys while the interface is locked, for example when somebody speaks
+    if not wait(lambda: not v('gfDisableRegionActive') and not v('gfUserTurnRegionActive'), 90):
+        fail('the interface stays locked')
     put('guiPreviousOptionScreen', screen())
     return flag('SaveGame(%d,%s)' % (slot, wide(name)))
 
@@ -312,6 +315,45 @@ def load(slot=1):
         raise Stop('the saved game was not loaded, screen ' + screen_name())
     no_help()
     seconds(3)
+
+
+def begin_load(slot):
+    """Loads a game like load(), but stops when all values are read and before the game goes on"""
+    main_menu()
+    put('gGameSettings.bLastSavedGameSlot', slot)
+    put('gfLoadGameUponEntry', 1)
+    stop = gdb.Breakpoint('LoadSavedGame', internal=True)
+    press_only = v('iMenuButtons[1]')
+    # press() would report the stop as a crash
+    area = 'ButtonList[%d]->Area.' % press_only
+    call('DriverMouse(%d,%d)' % (v(area + 'RegionTopLeftX') + 9, v(area + 'RegionTopLeftY') + 9))
+    frames(3)
+    call('DriverButton(1,1)')
+    frames(4)
+    call('DriverButton(1,0)')
+    put('giDriverFrames', 2000)
+    gdb.execute('continue', to_string=True)
+    stop.delete()
+    if gdb.newest_frame().name() != 'LoadSavedGame':
+        raise Stop('loading did not begin, screen ' + screen_name())
+    gdb.execute('finish', to_string=True)
+
+
+def end_load():
+    """Lets the game go on after begin_load()"""
+    put('giDriverFrames', 5)
+    _guard(lambda: gdb.execute('continue', to_string=True), 'end of loading')
+    if not wait(lambda: (on('GAME_SCREEN') or on('MAP_SCREEN')) and v('gfProgramIsRunning'), 60):
+        raise Stop('the saved game was not loaded, screen ' + screen_name())
+    no_help()
+    seconds(3)
+
+
+def restart():
+    """Ends the program and starts it again"""
+    gdb.execute('kill', to_string=True)
+    gdb.execute('delete', to_string=True)
+    start_program()
 
 
 def new_game():
@@ -448,6 +490,13 @@ def give(number, slot, item, count=1):
     # The interface does this too, for example it ends the burst mode
     call('HandleTacticalEffectsOfEquipmentChange(&%s,%d,%d,%d)' % (merc(number), slot, old, item))
     return item
+
+
+def new_object(item, condition=100):
+    """Address of a new item that belongs to nobody"""
+    address = '((OBJECTTYPE*)%d)' % v('(unsigned long)calloc(1,sizeof(OBJECTTYPE))')
+    call('CreateItem(%d,%d,%s)' % (const(item) if isinstance(item, str) else item, condition, address))
+    return address
 
 
 def busy(number=None):

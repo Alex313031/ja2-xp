@@ -5659,7 +5659,7 @@ BOOLEAN WeSawSomeoneThisTurn( void )
 		{
 			if ( pSoldier->bTeam == gbPlayerNum ) 
 			{
-				for ( uiLoop2 = gTacticalStatus.Team[ ENEMY_TEAM ].bFirstID; uiLoop2 < TOTAL_SOLDIERS; uiLoop2++ )
+				for ( uiLoop2 = gTacticalStatus.Team[ ENEMY_TEAM ].bFirstID; uiLoop2 < MAX_NUM_SOLDIERS; uiLoop2++ )
 				{
 					if ( pSoldier->bOppList[ uiLoop2 ] == SEEN_THIS_TURN )
 					{
