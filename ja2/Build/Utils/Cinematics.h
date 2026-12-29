@@ -1,7 +1,6 @@
 #ifndef _CINEMATICS_H_
 #define _CINEMATICS_H_
 
-#include "SMACK.H"
 
 typedef struct {
 

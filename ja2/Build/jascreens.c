@@ -24,7 +24,6 @@
 	#include "worlddef.h"
 	#include "editscreen.h"
 	#include <wchar.h>
-	#include <tchar.h>
 	#include "Timer_Control.h"     
 	#include "Sys_Globals.h"
 	#include "Interface.h"

@@ -2,8 +2,6 @@
 	#include "Utils_All.h"
   #include "Interface_Control.h"
 #else
-	#include <windows.h>
-	#include <mmsystem.h>
 	#include <string.h>
 	#include "WCheck.h"
 	#include "stdlib.h"

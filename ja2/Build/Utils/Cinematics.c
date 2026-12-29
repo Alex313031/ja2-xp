@@ -10,21 +10,15 @@
 
 #include "Types.h"
 #include <stdio.h>
-#include <io.h>
 #include <string.h>
 #include <fcntl.h>
-#include <share.h>
 #include <sys/types.h>
 #include <sys/stat.h>
-#include <malloc.h>
+#include <stdlib.h>
 #include <stdlib.h>
 
 #include "DEBUG.H"
 #include "FileMan.h"
-#include "SMACK.H"
-#include "ddraw.h"
-#include "Mss.h"
-#include "DirectX_Common.h"
 #include "DirectDraw_Calls.h"
 #include "Cinematics.h"
 #include "soundman.h"
@@ -43,7 +37,6 @@
 #include "RADMALW.I"
 
 
-#include <crtdbg.h>
 
 //-Structures----------------------------------------------------------------------
 

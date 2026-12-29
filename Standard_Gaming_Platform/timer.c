@@ -4,7 +4,6 @@
 	#include "WIZ8 SGP ALL.H"
 #else
 	#include "Types.h"
-	#include <windows.h>
 	#if defined( JA2 ) || defined( UTIL )
 		#include "video.h"
 	#else

@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Strategic_All.h"
 #else
-	#include <memory.h>
+	#include <string.h>
 	#include "Strategic_Status.h"
 	#include "Inventory_Choosing.h"
 	#include "FileMan.h"

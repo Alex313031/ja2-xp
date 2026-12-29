@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "TileEngine_All.h"
 #else
-	#include <memory.h>
+	#include <string.h>
 	#include "Map_Edgepoints.h"
 	#include "Soldier_Control.h"
 	#include "PATHAI.H"

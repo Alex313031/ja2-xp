@@ -3,7 +3,7 @@
 #else
 	#include <stdio.h>
 
-	#include <memory.h>
+	#include <string.h>
 	#include <math.h>
 	#include "WCheck.h"
 	#include "Isometric_Utils.h"

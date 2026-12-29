@@ -10,7 +10,6 @@
 //external
 #include "Types.h"
 #include <stdio.h>
-#include <windows.h>
 #include "Action_Items.h"
 #include "Button_System.h"
 #include "DEBUG.H"
@@ -78,7 +77,7 @@
 #include "Game_Init.h"
 #include "Map_Edgepoints.h"
 #include "Music_Control.h"
-#include <memory.h>
+#include <string.h>
 #include "Item_Types.h"
 #include "Items.h"
 #include "Handle_Items.h"

@@ -28,21 +28,15 @@
 #include <stdarg.h>
 #include "DEBUG.H"
 #ifndef NO_ZLIB_COMPRESSION
-	#include "ZLIB.H"
-	#include "Compression.h"
 #endif
 #include "Types.h"
 #include <stdlib.h>
-#include <malloc.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include "Container.h"
-#include <iostream.h>
 #include "Cursor_Control.h"
 #include "WCheck.h"
 #include "FileMan.h"
-#include "DbMan.h"
-#include <windows.h>
-#include <ddeml.h>
 #include "TopicIDs.h"
 #include "TopicOps.h"
 #include "WizShare.h"
@@ -50,13 +44,9 @@
 #include "Sys_Globals.h"
 #include "jascreens.h"
 #include "gameloop.h"
-#include "DirectX_Common.h"
 #include "DirectDraw_Calls.h"
 #include "video_private.h"
-#include <direct.h>
-#include "RegInst.h"
 #include "LibraryDataBase.h"
-#include "io.h"
 #include <wchar.h>
 #include "sgp.h"
 #include "pcx.h"
@@ -66,22 +56,17 @@
 #include <string.h>
 #include "impTGA.h"
 #include "STCI.h"
-#include <memory.h>
+#include <string.h>
 #include "local.h"
-#include <tchar.h>
 #include <assert.h>
-#include "Install.h"
 #include	"GameSettings.h"
 #ifdef _DEBUG
-	#include <crtdbg.h>
 #endif
 #include "mousesystem.h"
 #include "Mutex_Manager.h"
 #include "random.h"
-#include <windowsx.h>
 #include "vobject_private.h"
 #include "shading.h"
-#include "Mss.h"
 #include "imgfmt.h"
 #include "timer.h"
 #include "renderworld.h"

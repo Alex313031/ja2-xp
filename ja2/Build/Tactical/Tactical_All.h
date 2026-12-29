@@ -161,7 +161,7 @@
 #include "Map_Screen_Interface_Map_Inventory.h"
 #include "overhead_map.h"
 #include "Options_Screen.h"
-#include <memory.h>
+#include <string.h>
 #include "Inventory_Choosing.h"
 #include "Smoothing_Utils.h"
 #include "TileDat.h"
@@ -193,7 +193,6 @@
 #include "ShopKeeper_Quotes.h"
 #include "personnel.h"
 #include "pits.h"
-#include "Win_Util.h"
 #include "SmokeEffects.h"
 #include "SaveLoadGame.h"
 #include "Scheduling.h"

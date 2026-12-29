@@ -1,6 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Utils_All.h"
-  #include "WinFont.h"
 #else
 	#include "WordWrap.h"
 	#include "sgp.h"

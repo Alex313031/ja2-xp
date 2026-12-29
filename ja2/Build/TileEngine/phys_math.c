@@ -2,7 +2,7 @@
 	#include "TileEngine_All.h"
 #else
 	#include "phys_math.h"
-	#include <memory.h>
+	#include <string.h>
 #endif
 
 vector_3	VSetEqual( vector_3 *a )

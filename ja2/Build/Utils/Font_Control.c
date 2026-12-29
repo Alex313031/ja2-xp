@@ -1,6 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Utils_All.h"
-  #include "WinFont.h"
 #else
 	#include <stdio.h>
 	#include <stdarg.h>

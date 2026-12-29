@@ -1,7 +1,6 @@
 #ifndef __MUTEX_
 #define __MUTEX_
 
-#include <process.h>
 #include "Types.h"
 #include "local.h"
 

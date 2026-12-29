@@ -2,7 +2,6 @@
 #define __SOUNDMAN_
 
 #include "Types.h"
-#include "Mss.h"
 
 #ifdef __cplusplus
 extern "C" {

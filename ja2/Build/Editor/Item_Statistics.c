@@ -7,7 +7,7 @@
 #ifdef JA2EDITOR
 
 #ifndef PRECOMPILEDHEADERS
-	#include <memory.h>
+	#include <string.h>
 	#include <stdio.h>
 	#include "Types.h"
 	#include "mousesystem.h"

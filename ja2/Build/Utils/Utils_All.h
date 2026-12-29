@@ -62,8 +62,7 @@
 #include "Utilities.h"
 #include "WordWrap.h"
 #include "message.h"
-#include <memory.h>
-#include "mbstring.h"
+#include <string.h>
 #include "Mutex_Manager.h"
 #include "local.h"
 #include "Map_Screen_Interface_Bottom.h"
@@ -91,7 +90,6 @@
 #include "Isometric_Utils.h"
 #include <stdlib.h>
 #include <string.h>
-#include "Compression.h"
 #include "imgfmt.h"
 #include "pcx.h"
 #include "impTGA.h"

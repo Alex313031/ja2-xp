@@ -1,7 +1,7 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "Tactical_All.h"
 #else
-	#include <memory.h>
+	#include <string.h>
 	#include "Inventory_Choosing.h"
 	#include "Animation_Data.h"
 	#include "Items.h"

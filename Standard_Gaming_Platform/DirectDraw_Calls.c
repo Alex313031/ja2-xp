@@ -3,10 +3,8 @@
 #elif defined( WIZ8_PRECOMPILED_HEADERS )
 	#include "WIZ8 SGP ALL.H"
 #else
-	#include "DirectX_Common.h"
 	#include "DirectDraw_Calls.h"
 
-	#include <ddraw.h>
 	#include "DEBUG.H"
 	#include "video_private.h"
 #endif

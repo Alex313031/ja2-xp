@@ -25,8 +25,6 @@
 	#include "WIZ8 SGP ALL.H"
 #else
 	#include "Types.h"
-	#include <windows.h>
-	#include <ddeml.h>
 	#include <stdio.h>
 	#include "DEBUG.H"
 	#include "WCheck.h"

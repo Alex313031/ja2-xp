@@ -4,9 +4,8 @@
 	#include "WIZ8 SGP ALL.H"
 #else
 	#include "Types.h"
-	#include <windows.h>
 	#include <stdio.h>
-	#include <memory.h>
+	#include <string.h>
 	#include "DEBUG.H"
 	#include "input.h"
 	#include "MemMan.h"
@@ -19,7 +18,6 @@
 	#include "local.h"
 #endif
 
-#include "zmouse.h"
 
 // Make sure to refer to the translation table which is within one of the following files (depending
 // on the language used). ENGLISH.C, JAPANESE.C, FRENCH.C, GERMAN.C, SPANISH.C, etc...

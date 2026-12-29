@@ -105,7 +105,7 @@
 #include "Render_Dirty.h"
 #include "Structure_Internals.h"
 #include "Shade_Table_Util.h"
-#include <memory.h>
+#include <string.h>
 #include "Map_Edgepoints.h"
 #include "Map_Information.h"
 #include "vobject.h"

@@ -152,7 +152,6 @@
 #include <time.h> 
 #include "SCREENS.H"
 #include <wchar.h>
-#include <tchar.h>
 #include "Interface_Cursors.h" 
 #include "Interface_Panels.h"  
 #include "Sys_Globals.h"
@@ -206,12 +205,11 @@
 #include "interface_Dialogue.h"
 #include "Render_Fun.h"
 #include "Boxing.h"
-#include <memory.h>
+#include <string.h>
 #include "Keys.h"
 #include "Structure_Wrap.h"
 #include "SaveLoadMap.h"
 #include "aim.h"
-#include <windows.h>
 #include "Inventory_Choosing.h"
 #include "LOS.h"
 #include "Tactical_Turns.h"

@@ -28,7 +28,6 @@
 	#include "Interface_Utils.h"
 	#include "lighting.h"
 	#include <wchar.h>
-	#include <tchar.h>
 	#include "Cursors.h"
 	#include "Soldier_Profile.h"
 	#include "Interface_Cursors.h"

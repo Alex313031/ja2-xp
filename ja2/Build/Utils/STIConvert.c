@@ -5,7 +5,6 @@
 	#include <stdlib.h>
 	#include <string.h>
 	#include "Types.h"
-	#include "Compression.h"
 	#include "DEBUG.H"
 	#include "FileMan.h"
 	#include "imgfmt.h"

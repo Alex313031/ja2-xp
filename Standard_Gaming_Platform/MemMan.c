@@ -24,15 +24,13 @@
 //	#include "WIZ8 SGP ALL.H"
 //#else
 	#include "Types.h"
-	#include <windows.h>
-	#include <malloc.h>
+	#include <stdlib.h>
 	#include <stdlib.h>
 	#include <string.h>
 	#include "MemMan.h"
 	#include "DEBUG.H"
 	#include <stdio.h>
 	#ifdef _DEBUG
-		#include <crtdbg.h>
 	#endif
 //#endif
 

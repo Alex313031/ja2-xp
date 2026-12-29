@@ -28,7 +28,6 @@
 	#include "Interface.h"
 	#include "Handle_UI.h"
 	#include <wchar.h>
-	#include <tchar.h>
 	#include "Cursors.h"    
 	#include "vobject_blitters.h"
 	#include "Button_System.h"

@@ -6,13 +6,10 @@
 	#include "WIZ8 SGP ALL.H"
 #else
 	#include "Types.h"
-	#include <windows.h>
-	#include <windowsx.h>
 	#include <stdio.h>
 	#include <stdarg.h>
 	#include <string.h>
 	#include "sgp.h"
-	#include "RegInst.h"
 	#include "vobject.h"
 	#include "Font.h"
 	#include "local.h"
@@ -31,13 +28,10 @@
 #endif
 
 	#include "input.h"
-	#include "zmouse.h"
 
 
 
-#include "ExceptionHandling.h"
 
-#include "dbt.h"
 
 #ifdef JA2
 	#include "builddefines.h"

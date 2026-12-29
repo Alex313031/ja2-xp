@@ -10,9 +10,8 @@
 	#include "WIZ8 SGP ALL.H"
 #else
 	#include "Types.h"
-	#include <windows.h>
 	#include <stdio.h>
-	#include <memory.h>
+	#include <string.h>
 	#include "DEBUG.H"
 	#include "input.h"
 	#include "MemMan.h"

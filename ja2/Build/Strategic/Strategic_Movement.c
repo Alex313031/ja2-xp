@@ -2,7 +2,7 @@
 	#include "Strategic_All.h"
 #else
 	#include <stdlib.h>
-	#include <memory.h>
+	#include <string.h>
 	#include "Strategic_Movement.h"
 	#include "MemMan.h"
 	#include "DEBUG.H"

@@ -3,7 +3,7 @@
 	#include "Enemy_Soldier_Save.h"
 #else
 	#include <stdio.h>
-	#include <memory.h>
+	#include <string.h>
 
 	#include "Types.h"
 

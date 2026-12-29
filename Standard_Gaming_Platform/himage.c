@@ -14,7 +14,6 @@
 	#include "pcx.h"
 	#include "STCI.h"
 	#include "WCheck.h"
-	#include "Compression.h"
 	#include "vobject.h"
 #endif
 

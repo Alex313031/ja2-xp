@@ -1,9 +1,6 @@
 #ifndef __VIDEO_
 #define __VIDEO_
 
-#include <windows.h>
-#include <ddraw.h>
-#include <process.h> 
 
 #include "local.h"
 #include "DEBUG.H"

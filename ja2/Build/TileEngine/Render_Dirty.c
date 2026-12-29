@@ -1,6 +1,5 @@
 #ifdef PRECOMPILEDHEADERS
 	#include "TileEngine_All.h"
-  #include "WinFont.h"
 
 #else
 	#include "math.h"

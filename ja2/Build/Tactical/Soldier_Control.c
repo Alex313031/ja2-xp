@@ -25,7 +25,6 @@
 	#include "Sys_Globals.h"
 	#include "video.h"
 	#include "Points.h"
-	#include "Win_Util.h"
 	#include "Sound_Control.h" 
 	#include "Weapons.h"
 	#include "vobject_blitters.h"

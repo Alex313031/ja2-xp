@@ -32,7 +32,6 @@
 	#include "Interface.h"
 	#include "Soldier_Ani.h"
 	#include <wchar.h>
-	#include <tchar.h>
 	#include "english.h"
 	#include "FileMan.h"
 	#include "MessageBoxScreen.h"

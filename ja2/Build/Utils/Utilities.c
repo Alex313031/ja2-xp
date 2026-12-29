@@ -3,7 +3,6 @@
 #else
 	#include "Types.h"
 	#include <stdio.h>
-	#include <windows.h>
 	#include "sgp.h"
 	#include "time.h"
 	#include "vobject.h"

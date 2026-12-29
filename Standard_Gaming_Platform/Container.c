@@ -26,13 +26,11 @@
 #else
 	#include "Types.h"
 	#include <stdlib.h>
-	#include <malloc.h>
+	#include <stdlib.h>
 	#include <stdio.h>
-	#include "windows.h"
 	#include "MemMan.h"
 	#include "DEBUG.H"
 	#include "Container.h"
-	#include <iostream.h>
 #endif
 
 

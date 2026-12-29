@@ -2,7 +2,7 @@
 	#include "Tactical_All.h"
 #else
 	#include <stdio.h>
-	#include <memory.h>
+	#include <string.h>
 
 	#include "Types.h"
 	#include "Soldier_Control.h"
