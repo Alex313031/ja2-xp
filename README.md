@@ -7,7 +7,8 @@ source are kept.
 | System | State |
 |---|---|
 | Linux (64 bit) | Works, demo and full game |
-| Windows (64 bit, MinGW-w64) | Works in Wine 11, demo and full game. Not tested on a real Windows PC yet |
+| Windows XP x64 or newer (64 bit, MinGW-w64) | Works in Wine 11, demo and full game. Not tested on a real Windows PC yet |
+| Windows XP or newer (32 bit, MinGW-w64, processor with SSE2) | Builds, the small tests pass in Wine 11. Not played and not tested on Windows XP yet |
 | macOS 11 or newer (Intel and Apple processors) | Builds, not played yet |
 | Android, Web | Planned |
 
@@ -48,6 +49,15 @@ The results are `ja2.exe` and `SDL2.dll` in `build/windows-release/bin`. Copy bo
 and start `ja2.exe`. For the demo use `windows-release-demo`. With `-DCMAKE_CROSSCOMPILING_EMULATOR=/usr/bin/wine` in the first
 command `ctest --test-dir build/windows-release` runs the small tests in Wine.
 
+This program needs a 64 bit Windows, XP x64 or newer. The presets `windows-x86-release` and `windows-x86-release-demo`
+build a 32 bit program for Windows XP and newer. They need `gcc-mingw-w64-i686`, and the path is the folder
+`i686-w64-mingw32` of the SDL2 package:
+
+```
+cmake --preset windows-x86-release -DCMAKE_PREFIX_PATH=$HOME/mingw/SDL2-2.32.10/i686-w64-mingw32
+cmake --build --preset windows-x86-release
+```
+
 ### For macOS
 
 Needs the command line tools of Xcode, CMake, Ninja and SDL2, for example from Homebrew: `brew install cmake ninja sdl2`.
@@ -83,6 +93,7 @@ Give them to the first command, for example `cmake --preset linux-release -DJA2_
 | `JA2_BETA`, `JA2_EDITOR` | Parts of the test version. The editor alone cannot be started without `JA2_BETA` |
 | `JA2_STATIC_SDL` | Puts SDL2 into the program, needs its static library. The downloads for Linux and macOS use it |
 | `JA2_SANITIZE` | Finds memory errors while playing, slower |
+| `JA2_WIN32_WINNT`, `JA2_SUBSYSTEM_VERSION` | Oldest Windows the program runs on. Default: `0x0501` and `5.1` (XP) for 32 bit, `0x0502` and `5.2` (XP x64, Server 2003) for 64 bit |
 
 The editor needs its own graphics (`Data/Editor`), which are not part of the normal game data.
 Polish and Russian letters are not shown correctly, see [KNOWN_ISSUES](docs/KNOWN_ISSUES.md).
