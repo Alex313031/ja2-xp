@@ -31,6 +31,12 @@ if(JA2_DEMO_ADS AND NOT JA2_DEMO)
 endif()
 
 include(cmake/CompilerFlags.cmake)
+# Release builds without debug information and symbols, debug builds optimized as far as
+# the debugger allows. After the options of CMake for the build type, so these win
+add_compile_options("$<$<CONFIG:Release>:-O3;-g0>" "$<$<CONFIG:Debug>:-Og;-g>")
+if(NOT APPLE)
+    add_link_options($<$<CONFIG:Release>:-s>)   # the linker of Apple does not know it
+endif()
 set(SDL2_NO_MWINDOWS ON)    # the tests are console programs
 find_package(SDL2 REQUIRED CONFIG)
 
@@ -68,9 +74,6 @@ if(WIN32)
     if(CMAKE_SIZEOF_VOID_P EQUAL 4)
         add_compile_options(-mfpmath=sse -mstackrealign)
     endif()
-    # After the options of CMake for the build type, so these win
-    add_compile_options("$<$<CONFIG:Release>:-O3;-g0>" "$<$<CONFIG:Debug>:-Og;-g>")
-    add_link_options($<$<CONFIG:Release>:-s>)
     add_link_options(-static)   # no DLLs of the compiler, SDL2.dll is the only one
     if(NOT JA2_STATIC_SDL)
         # Windows looks for it in the folder of the program

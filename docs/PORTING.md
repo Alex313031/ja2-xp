@@ -22,6 +22,8 @@ through different pointer types and a `wchar_t` with 2 bytes. GCC and Clang get 
 Optimizing Clang replaces the loop in `SGPwcslen` by a call of `wcslen` of the system, which expects characters with
 4 bytes. `-fno-builtin-wcslen` prevents it.
 
+Release builds use `-O3 -g0 -s` and debug builds `-Og -g`. macOS has no `-s`, the linker of Apple does not know it.
+
 ## Windows (MinGW-w64)
 
 - The libraries of the compiler are linked into `ja2.exe`. `SDL2.dll` is the only DLL, the build copies it next to the
@@ -35,7 +37,6 @@ Optimizing Clang replaces the loop in `SGPwcslen` by a call of `wcslen` of the s
 - Both programs calculate with SSE2 (`-msse2`, for 32 bit also `-mfpmath=sse`), so they give the same floating point
   results. The 32 bit one needs a Pentium 4, Athlon 64 or newer. `-mstackrealign` is there because Windows and SDL
   call it with a stack aligned to 4 bytes.
-- Release builds use `-O3 -g0 -s`, debug builds `-Og -g`.
 - `_wstat64` does not find a folder with a slash at the end, but SDL returns folders like that. `HostStat` removes it.
 
 ## macOS
